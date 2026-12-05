@@ -3,7 +3,7 @@ import path from "node:path";
 
 import * as cheerio from "cheerio";
 
-const outputDir = path.join(process.cwd(), "data");
+const outputDir = path.join(process.cwd(), "data", "catalog");
 
 async function fetchText(url) {
   const response = await fetch(url, {
@@ -19,46 +19,8 @@ async function fetchText(url) {
   return response.text();
 }
 
-function absoluteMarvelUrl(relativeUrl) {
-  return relativeUrl.startsWith("http") ? relativeUrl : `https://www.marvel.com${relativeUrl}`;
-}
-
 function absoluteImageUrl(url) {
   return url.startsWith("http") ? url : `https://imagecomics.com${url}`;
-}
-
-function parseMarvelRunFromIssuePage(html, seriesPrefix) {
-  const issuePattern =
-    /\{"id":"(?<id>\d+)","image":\{"filename":"(?<image>[^"]+)","alt":"[^"]*"\},"link":\{"link":"(?<link>[^"]+)"\}.*?"headline":"(?<headline>[^"]+)".*?"isVariant":(?<variant>[01]).*?"releaseDate":"(?<releaseDate>[^"]+)"/g;
-  const issues = [];
-
-  for (const match of html.matchAll(issuePattern)) {
-    const groups = match.groups;
-
-    if (!groups) {
-      continue;
-    }
-
-    const issueNumberMatch = groups.headline.match(/#(\d+)/);
-
-    if (!issueNumberMatch) {
-      continue;
-    }
-
-    if (!groups.headline.startsWith(seriesPrefix) || groups.variant !== "0") {
-      continue;
-    }
-
-    issues.push({
-      issueNumber: Number.parseInt(issueNumberMatch[1], 10),
-      title: groups.headline,
-      releaseDate: groups.releaseDate,
-      imageUrl: groups.image,
-      issueUrl: absoluteMarvelUrl(groups.link)
-    });
-  }
-
-  return dedupeAndSortIssues(issues);
 }
 
 function parseImageIssuePage(html, issueUrl) {
@@ -93,15 +55,6 @@ function dedupeAndSortIssues(issues) {
   return [...byNumber.values()].sort((left, right) => left.issueNumber - right.issueNumber);
 }
 
-async function syncStrangeAcademy() {
-  const html = await fetchText("https://www.marvel.com/comics/issue/79798/strange_academy_2020_1");
-  const issues = parseMarvelRunFromIssuePage(html, "Strange Academy (2020)");
-  return {
-    fileName: "strange-academy-issues.json",
-    issues
-  };
-}
-
 async function syncAManAmongYe() {
   const html = await fetchText("https://imagecomics.com/comics/series/a-man-among-ye");
   const $ = cheerio.load(html);
@@ -124,7 +77,7 @@ async function syncAManAmongYe() {
   }
 
   return {
-    fileName: "a-man-among-ye-issues.json",
+    fileName: "a-man-among-ye.json",
     issues: dedupeAndSortIssues(issues)
   };
 }
@@ -132,7 +85,7 @@ async function syncAManAmongYe() {
 async function main() {
   await mkdir(outputDir, { recursive: true });
 
-  const datasets = await Promise.all([syncStrangeAcademy(), syncAManAmongYe()]);
+  const datasets = [await syncAManAmongYe()];
 
   for (const dataset of datasets) {
     const targetFile = path.join(outputDir, dataset.fileName);
