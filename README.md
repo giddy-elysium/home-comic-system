@@ -1,5 +1,11 @@
 # Comic Collection Portal
 
+[![CI](https://github.com/giddy-elysium/home-comic-system/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/giddy-elysium/home-comic-system/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/tag/giddy-elysium/home-comic-system?label=version&sort=semver)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Node.js 24](https://img.shields.io/badge/node-%E2%89%A524.13.1-339933?logo=node.js&logoColor=white)](.nvmrc)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025E8C?logo=dependabot&logoColor=white)](.github/dependabot.yml)
 [![Keep a Changelog v2.0.0](https://img.shields.io/badge/changelog-Keep%20a%20Changelog%20v2.0.0-%23E05735)](CHANGELOG.md)
 
 Comic Collection Portal is a comic collection workspace focused on helping track owned issues, spot gaps in a run, and guide future back-issue hunting.

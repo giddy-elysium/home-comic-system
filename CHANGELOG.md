@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Dependabot checks weekly for npm package and GitHub Actions updates.
+- README badges for CI status, version, license, Node.js, Next.js and Dependabot.
+
+### Changed
+
+- Cover images are now resized and optimized by Next.js, so pages load smaller images.
+- The license now names Desmond Collins as copyright holder.
+
 ## [0.3.0] - 2026-12-05
 
 ### Added

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState, useSyncExternalStore } from "react";
 
 import type { CatalogSeries } from "@/lib/catalog";
@@ -193,7 +194,14 @@ export function Dashboard({ series }: DashboardProps) {
 
             <div className="heroBody">
               <div className="coverStage">
-                <img className="coverImage" src={selectedIssue.imageUrl} alt={selectedIssue.title} />
+                <Image
+                  className="coverImage"
+                  src={selectedIssue.imageUrl}
+                  alt={selectedIssue.title}
+                  width={800}
+                  height={1200}
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                />
               </div>
 
               <div className="controlStage">
@@ -282,7 +290,7 @@ export function Dashboard({ series }: DashboardProps) {
                     onClick={() => setSelectedIssueNumber(issue.issueNumber)}
                     type="button"
                   >
-                    <img src={issue.imageUrl} alt={issue.title} />
+                    <Image src={issue.imageUrl} alt={issue.title} width={400} height={600} sizes="200px" />
                     <div className="coverMeta">
                       <strong>#{issue.issueNumber}</strong>
                       <span>{status ?? "unmarked"}</span>
