@@ -11,6 +11,7 @@ type DashboardProps = {
   series: CatalogSeries[];
 };
 
+// Legacy key from the app's original name; kept so existing saved marks are not lost.
 const storageKey = "back-issue-radar-collection-v1";
 const storageListeners = new Set<() => void>();
 
@@ -111,7 +112,7 @@ export function Dashboard({ series }: DashboardProps) {
         <header className="topBar">
           <div>
             <p className="topLabel">Collection Console</p>
-            <h1>Back Issue Radar</h1>
+            <h1>Comic Collection Portal</h1>
             <p className="topCopy">Developer-portal style planning board for cover runs, gaps, and future buying flows.</p>
           </div>
           <div className="topStats">
