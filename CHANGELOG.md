@@ -13,12 +13,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - `DATABASE_PATH` setting to choose where the collection database is stored.
 - Documentation in `docs/` covering the app's architecture and database.
 - `npm run sync:series` to refresh series data.
+- Contributing guide in `docs/CONTRIBUTING.md`, covering pull request titles, the changelog and releasing.
+- Pull request titles are checked for a Keep a Changelog type.
+- Pushing a version tag creates a GitHub Release with that version's changelog notes.
 
 ### Changed
 
 - Cover images are now resized and optimized by Next.js, so pages load smaller images.
 - The license now names Desmond Collins as copyright holder.
 - Clearer wording on the main screen, written for collectors rather than developers.
+- Source code now lives in `src/`, with the database schema, migrations and series data together in `src/db/`.
+- CI cancels outdated runs and caches Next.js build output.
 - **Breaking:** Your collection is now stored in a SQLite database on the server (`data/collection.db`) instead of the browser, so it is kept when browser data is cleared and is the same in every browser. Marks already saved in a browser are moved to the database automatically the first time that browser opens the app.
 
 ### Removed

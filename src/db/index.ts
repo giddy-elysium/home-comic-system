@@ -22,7 +22,7 @@ function openDb(): Db {
   sqlite.pragma("journal_mode = WAL");
 
   const db = drizzle(sqlite, { schema });
-  migrate(db, { migrationsFolder: path.join(projectRoot, "drizzle") });
+  migrate(db, { migrationsFolder: path.join(projectRoot, "src", "db", "migrations") });
   return db;
 }
 
