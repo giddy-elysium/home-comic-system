@@ -58,6 +58,10 @@ npm run sync:series
 
 See [docs/](docs/README.md) for how the app is organised and how the database works.
 
+## Roadmap
+
+Planned work is tracked on the [roadmap board](https://github.com/users/giddy-elysium/projects/2), with one [milestone](https://github.com/giddy-elysium/home-comic-system/milestones) per version.
+
 ## Contributing
 
 Pull request titles and commit messages start with a [Keep a Changelog](https://keepachangelog.com/en/2.0.0/) change type, such as `Added:` or `Fixed:`, and every change gets a [changelog](CHANGELOG.md) entry. See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for the workflow and how to release.
