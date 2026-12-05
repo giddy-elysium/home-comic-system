@@ -1,6 +1,11 @@
-import { catalog } from "@/lib/catalog";
-import { Dashboard } from "@/components/dashboard";
+import { connection } from "next/server";
 
-export default function HomePage() {
-  return <Dashboard series={catalog} />;
+import { Dashboard } from "@/components/dashboard";
+import { catalog } from "@/lib/catalog";
+import { readCollection } from "@/lib/collection-store";
+
+export default async function HomePage() {
+  await connection();
+
+  return <Dashboard series={catalog} collection={readCollection()} />;
 }

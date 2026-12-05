@@ -1,55 +1,52 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useOptimistic, useState, useTransition } from "react";
 
+import { importBrowserMarks, setIssueStatus } from "@/app/actions";
 import type { CatalogSeries } from "@/lib/catalog";
-
-type IssueStatus = "owned" | "wanted";
-type CollectionState = Record<string, Record<number, IssueStatus>>;
+import type { CollectionState, IssueStatus } from "@/lib/collection";
 
 type DashboardProps = {
   series: CatalogSeries[];
+  collection: CollectionState;
 };
 
-const storageKey = "back-issue-radar-collection-v1";
-const storageListeners = new Set<() => void>();
+type StatusChange = {
+  seriesId: string;
+  issueNumber: number;
+  status: IssueStatus | null;
+};
 
-function subscribeToCollection(listener: () => void) {
-  storageListeners.add(listener);
-  window.addEventListener("storage", listener);
-  return () => {
-    storageListeners.delete(listener);
-    window.removeEventListener("storage", listener);
-  };
-}
+const legacyStorageKey = "back-issue-radar-collection-v1";
 
-function readSavedCollection() {
-  return window.localStorage.getItem(storageKey);
-}
+function applyStatusChange(state: CollectionState, { seriesId, issueNumber, status }: StatusChange) {
+  const nextSeriesState = { ...(state[seriesId] ?? {}) };
 
-function parseCollection(raw: string | null): CollectionState {
-  if (!raw) {
-    return {};
+  if (status) {
+    nextSeriesState[issueNumber] = status;
+  } else {
+    delete nextSeriesState[issueNumber];
   }
 
-  try {
-    return JSON.parse(raw) as CollectionState;
-  } catch {
-    return {};
-  }
+  return { ...state, [seriesId]: nextSeriesState };
 }
 
-function saveCollection(state: CollectionState) {
-  window.localStorage.setItem(storageKey, JSON.stringify(state));
-  storageListeners.forEach((listener) => listener());
-}
-
-export function Dashboard({ series }: DashboardProps) {
+export function Dashboard({ series, collection }: DashboardProps) {
   const [selectedSeriesId, setSelectedSeriesId] = useState(series[0]?.id ?? "");
   const [selectedIssueNumber, setSelectedIssueNumber] = useState(1);
-  const savedCollection = useSyncExternalStore(subscribeToCollection, readSavedCollection, () => null);
-  const collectionState = useMemo(() => parseCollection(savedCollection), [savedCollection]);
+  const [collectionState, applyOptimisticChange] = useOptimistic(collection, applyStatusChange);
+  const [, startTransition] = useTransition();
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(legacyStorageKey);
+
+    if (!saved) {
+      return;
+    }
+
+    importBrowserMarks(saved).then(() => window.localStorage.removeItem(legacyStorageKey));
+  }, []);
 
   function selectSeries(seriesId: string) {
     setSelectedSeriesId(seriesId);
@@ -88,16 +85,16 @@ export function Dashboard({ series }: DashboardProps) {
   const progress = selectedSeries ? Math.round((selectedOwned / selectedSeries.issueCount) * 100) : 0;
 
   function setStatus(seriesId: string, issueNumber: number, status?: IssueStatus) {
-    const current = parseCollection(readSavedCollection());
-    const nextSeriesState = { ...(current[seriesId] ?? {}) };
+    const change = { seriesId, issueNumber, status: status ?? null };
 
-    if (!status) {
-      delete nextSeriesState[issueNumber];
-    } else {
-      nextSeriesState[issueNumber] = status;
-    }
-
-    saveCollection({ ...current, [seriesId]: nextSeriesState });
+    startTransition(async () => {
+      applyOptimisticChange(change);
+      try {
+        await setIssueStatus(change);
+      } catch (error) {
+        console.error("Could not save issue status.", error);
+      }
+    });
   }
 
   if (!selectedSeries || !selectedIssue) {

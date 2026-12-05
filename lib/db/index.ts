@@ -1,0 +1,31 @@
+import "server-only";
+
+import { mkdirSync } from "node:fs";
+import path from "node:path";
+
+import Database from "better-sqlite3";
+import { drizzle, type BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
+import { migrate } from "drizzle-orm/better-sqlite3/migrator";
+
+import * as schema from "./schema";
+
+type Db = BetterSQLite3Database<typeof schema>;
+
+const globalForDb = globalThis as unknown as { db?: Db };
+
+function openDb(): Db {
+  const file = path.resolve(process.env.DATABASE_PATH ?? "data/collection.db");
+  mkdirSync(path.dirname(file), { recursive: true });
+
+  const sqlite = new Database(file);
+  sqlite.pragma("journal_mode = WAL");
+
+  const db = drizzle(sqlite, { schema });
+  migrate(db, { migrationsFolder: path.resolve("drizzle") });
+  return db;
+}
+
+export function getDb(): Db {
+  globalForDb.db ??= openDb();
+  return globalForDb.db;
+}

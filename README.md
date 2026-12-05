@@ -26,7 +26,7 @@ npm ci          # install the exact dependency versions from package-lock.json
 npm run dev     # start the dev server at http://localhost:3000
 ```
 
-Issue marks (owned / wanted) are saved in your browser's local storage, so they stay in the browser you marked them in.
+Your collection (which issues are owned or wanted) is saved in a SQLite database at `data/collection.db`. The file is created automatically the first time the app runs, and git ignores it. To back up your collection, copy that file while the app is stopped.
 
 ### Scripts
 
@@ -37,12 +37,13 @@ Issue marks (owned / wanted) are saved in your browser's local storage, so they 
 | `npm start` | Serve the production build (run `npm run build` first) |
 | `npm run lint` | Check the code with ESLint |
 | `npm run typecheck` | Check TypeScript types |
+| `npm run db:generate` | Create a database migration after changing `lib/db/schema.ts` |
 
 CI runs `lint`, `typecheck` and `build` on every pull request.
 
 ### Optional configuration
 
-Copy `.env.example` to `.env.local` to override settings. The only setting today is `LEAGUE_IMPORT_USER_AGENT`, the name the League of Comic Geeks import sends when fetching a pull list. The default works, so you don't need this to run the app.
+Copy `.env.example` to `.env.local` to override settings. The only setting today is `DATABASE_PATH`, the location of the database file (default `data/collection.db`). You don't need this to run the app.
 
 ### Refreshing series data
 
@@ -61,7 +62,7 @@ node scripts/sync-series-data.mjs
 
 ## Future Shape
 
-- connect pull lists and owned collections from external sources
+- import League of Comic Geeks pull lists into the collection
 - identify missing issues across runs automatically
 - link out to marketplaces to hunt for missing issues
 - build a smarter collector dashboard around runs, gaps, and cover data

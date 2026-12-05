@@ -10,11 +10,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 - Dependabot checks weekly for npm package and GitHub Actions updates.
 - README badges for CI status, version, license, Node.js, Next.js and Dependabot.
+- `DATABASE_PATH` setting to choose where the collection database is stored.
 
 ### Changed
 
 - Cover images are now resized and optimized by Next.js, so pages load smaller images.
 - The license now names Desmond Collins as copyright holder.
+- **Breaking:** Your collection is now stored in a SQLite database on the server (`data/collection.db`) instead of the browser, so it is kept when browser data is cleared and is the same in every browser. Marks already saved in a browser are moved to the database automatically the first time that browser opens the app.
+
+### Removed
+
+- **Breaking:** The `/api/collection` and `/api/import/league` API routes, the JSON collection store and the `LEAGUE_IMPORT_USER_AGENT` setting. Importing a League of Comic Geeks pull list will return as a feature built on the database.
+- The ideas backlog file.
 
 ## [0.3.0] - 2026-12-05
 
