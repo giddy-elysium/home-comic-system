@@ -1,5 +1,5 @@
-import aManAmongYeIssues from "@/data/a-man-among-ye-issues.json";
-import newMutantsIssues from "@/data/new-mutants-issues.json";
+import aManAmongYeIssues from "@/data/catalog/a-man-among-ye.json";
+import newMutantsIssues from "@/data/catalog/new-mutants.json";
 
 export type CatalogIssue = {
   issueNumber: number;
@@ -15,10 +15,8 @@ export type CatalogSeries = {
   rangeLabel: string;
   publisher: string;
   issueCount: number;
-  verifiedIssueCount: number;
   planningNote: string;
   sourceNote: string;
-  heroImage: string;
   issues: CatalogIssue[];
 };
 
@@ -29,10 +27,8 @@ export const catalog: CatalogSeries[] = [
     rangeLabel: "2019-2022",
     publisher: "Marvel",
     issueCount: 33,
-    verifiedIssueCount: 33,
     planningNote: "Fully loaded with official primary issue covers for the run.",
     sourceNote: "Verified from Marvel's official issue pages.",
-    heroImage: newMutantsIssues[0].imageUrl,
     issues: newMutantsIssues
   },
   {
@@ -41,10 +37,8 @@ export const catalog: CatalogSeries[] = [
     rangeLabel: "2020-2022",
     publisher: "Image",
     issueCount: 8,
-    verifiedIssueCount: 8,
     planningNote: "Fully loaded with official release covers and published dates.",
     sourceNote: "Verified from Image Comics release pages.",
-    heroImage: aManAmongYeIssues[0].imageUrl,
     issues: aManAmongYeIssues
   }
 ];
