@@ -14,14 +14,15 @@ type Db = BetterSQLite3Database<typeof schema>;
 const globalForDb = globalThis as unknown as { db?: Db };
 
 function openDb(): Db {
-  const file = path.resolve(process.env.DATABASE_PATH ?? "data/collection.db");
+  const projectRoot = path.join(/* turbopackIgnore: true */ process.cwd());
+  const file = path.resolve(projectRoot, process.env.DATABASE_PATH ?? "data/collection.db");
   mkdirSync(path.dirname(file), { recursive: true });
 
   const sqlite = new Database(file);
   sqlite.pragma("journal_mode = WAL");
 
   const db = drizzle(sqlite, { schema });
-  migrate(db, { migrationsFolder: path.resolve("drizzle") });
+  migrate(db, { migrationsFolder: path.join(projectRoot, "drizzle") });
   return db;
 }
 

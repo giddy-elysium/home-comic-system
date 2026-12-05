@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Added
 
-- Dependabot checks weekly for npm package and GitHub Actions updates. It skips major versions of `@types/node`, which must match the Node.js version the app runs on, and of TypeScript, until Next.js supports TypeScript 7.
+- Dependabot checks weekly for npm package and GitHub Actions updates. It skips major versions of `@types/node`, which must match the Node.js version the app runs on, and of TypeScript and ESLint until Next.js supports their new major versions.
 - README badges for CI status, version, license, Node.js, Next.js and Dependabot.
 - `DATABASE_PATH` setting to choose where the collection database is stored.
 - Documentation in `docs/` covering the app's architecture and database.
@@ -27,6 +27,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - The ideas backlog file.
 - Strange Academy series data, which only covered issues #14 to #18. It can return once the full run is available.
 - Unused placeholder cover images.
+
+### Fixed
+
+- `npm ci` failed on Windows without Visual Studio build tools, because the SQLite driver had to be compiled. It now installs a ready-made build.
+- The production build warned that the whole project was being traced, because of how the database path was worked out.
+- A deprecated package (`whatwg-encoding`) is no longer installed.
 
 ## [0.3.0] - 2026-12-05
 
