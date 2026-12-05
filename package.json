@@ -1,6 +1,6 @@
 {
-  "name": "back-issue-radar",
-  "version": "0.1.0",
+  "name": "comic-collection-portal",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,15 +9,20 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "cheerio": "^1.1.2",
-    "next": "^16.0.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "cheerio": "^1.2.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "^24.6.0",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^5.9.3"
-  }
+  },
+  "engines": {
+    "node": ">=24.13.1",
+    "npm": ">=11.8.0"
+  },
+  "packageManager": "npm@11.8.0"
 }
