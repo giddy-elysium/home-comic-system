@@ -15,7 +15,7 @@ This first scaffold centers on a compact single-screen experience for `New Mutan
 
 - connect pull lists and owned collections from external sources
 - identify missing issues across runs automatically
-- surface buying options from eBay and other marketplaces
+- link out to marketplaces to hunt for missing issues
 - build a smarter collector dashboard around runs, gaps, and cover data
 
 ## License

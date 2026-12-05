@@ -1,5 +1,5 @@
-import aManAmongYeIssues from "../data/a-man-among-ye-issues.json";
-import newMutantsIssues from "../data/new-mutants-issues.json";
+import aManAmongYeIssues from "@/data/a-man-among-ye-issues.json";
+import newMutantsIssues from "@/data/new-mutants-issues.json";
 
 export type CatalogIssue = {
   issueNumber: number;
