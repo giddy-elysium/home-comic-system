@@ -11,13 +11,11 @@ type DashboardProps = {
   series: CatalogSeries[];
 };
 
-// Legacy key from the app's original name; kept so existing saved marks are not lost.
 const storageKey = "back-issue-radar-collection-v1";
 const storageListeners = new Set<() => void>();
 
 function subscribeToCollection(listener: () => void) {
   storageListeners.add(listener);
-  // Keep other open tabs in sync.
   window.addEventListener("storage", listener);
   return () => {
     storageListeners.delete(listener);
@@ -49,7 +47,6 @@ function saveCollection(state: CollectionState) {
 export function Dashboard({ series }: DashboardProps) {
   const [selectedSeriesId, setSelectedSeriesId] = useState(series[0]?.id ?? "");
   const [selectedIssueNumber, setSelectedIssueNumber] = useState(1);
-  // Server render has no saved data (null); the browser reads localStorage after hydration.
   const savedCollection = useSyncExternalStore(subscribeToCollection, readSavedCollection, () => null);
   const collectionState = useMemo(() => parseCollection(savedCollection), [savedCollection]);
 
