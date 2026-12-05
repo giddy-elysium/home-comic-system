@@ -37,6 +37,7 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm start` | Serve the production build (run `npm run build` first) |
 | `npm run lint` | Check the code with ESLint |
 | `npm run typecheck` | Check TypeScript types |
+| `npm run sync:series` | Refresh series data from the publishers' sites |
 | `npm run db:generate` | Create a database migration after changing `lib/db/schema.ts` |
 
 CI runs `lint`, `typecheck` and `build` on every pull request.
@@ -47,11 +48,15 @@ Copy `.env.example` to `.env.local` to override settings. The only setting today
 
 ### Refreshing series data
 
-Issue and cover data for the supported series is committed in `data/`. To re-download it from the publishers' sites:
+Issue and cover data for the supported series is committed in `data/catalog/`. To re-download it from the publishers' sites:
 
 ```bash
-node scripts/sync-series-data.mjs
+npm run sync:series
 ```
+
+## Documentation
+
+See [docs/](docs/README.md) for how the app is organised and how the database works.
 
 ## Current Direction
 
