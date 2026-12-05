@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { mergeImportedIssues } from "../../../../lib/collection";
-import { importLeaguePullList } from "../../../../lib/league";
-import { readCollectionStore, writeCollectionStore } from "../../../../lib/storage";
+import { mergeImportedIssues } from "@/lib/collection";
+import { importLeaguePullList } from "@/lib/league";
+import { readCollectionStore, writeCollectionStore } from "@/lib/storage";
 
 export async function POST(request: Request) {
   const payload = (await request.json()) as { url?: string };

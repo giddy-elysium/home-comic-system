@@ -96,64 +96,26 @@ export function addMarketplace(store: CollectionStore, marketplace: string) {
   };
 }
 
-export function buildMissingIssues(store: CollectionStore, ebayResults: Record<string, MissingIssue["ebayListings"]> = {}) {
+export function buildMissingIssues(store: CollectionStore) {
   return store.series.flatMap((series) => {
     const missingIssues = series.targetIssues.filter(
       (issueNumber) => !series.ownedIssues.includes(issueNumber) && !series.plannedIssues.includes(issueNumber)
     );
 
-    return missingIssues.map((issueNumber) => {
-      const ebayListings = ebayResults[buildIssueKey(series.title, issueNumber)] ?? [];
-      const prices = ebayListings
-        .map((listing) => listing.price?.replace(/[^0-9.]/g, ""))
-        .map((value) => (value ? Number.parseFloat(value) : Number.NaN))
-        .filter((value) => Number.isFinite(value));
-
-      const avgPrice = prices.length
-        ? prices.reduce((sum, value) => sum + value, 0) / prices.length
-        : null;
-
-      const rarity = deriveRarity(ebayListings.length, avgPrice);
-
-      return {
-        seriesId: series.id,
-        title: series.title,
-        volume: series.volume,
-        publisher: series.publisher,
-        issueNumber,
-        notes: series.notes,
-        rarity: rarity.label,
-        rarityReason: rarity.reason,
-        priceSignal: avgPrice ? `$${avgPrice.toFixed(2)} avg active listing` : "No active eBay pricing yet",
-        externalSearches: store.marketplaces.map((marketplace) => ({
-          label: marketplace,
-          href:
-            marketplace === "eBay"
-              ? `https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(`${series.title} ${issueNumber} comic`)}`
-              : `https://www.google.com/search?q=${encodeURIComponent(`${marketplace} ${series.title} ${issueNumber} comic`)}`
-        })),
-        ebayListings
-      } satisfies MissingIssue;
-    });
+    return missingIssues.map(
+      (issueNumber) =>
+        ({
+          seriesId: series.id,
+          title: series.title,
+          volume: series.volume,
+          publisher: series.publisher,
+          issueNumber,
+          notes: series.notes,
+          externalSearches: store.marketplaces.map((marketplace) => ({
+            label: marketplace,
+            href: `https://www.google.com/search?q=${encodeURIComponent(`${marketplace} ${series.title} ${issueNumber} comic`)}`
+          }))
+        }) satisfies MissingIssue
+    );
   });
-}
-
-export function buildIssueKey(title: string, issueNumber: number) {
-  return `${title}#${issueNumber}`;
-}
-
-function deriveRarity(listingCount: number, averagePrice: number | null) {
-  if (listingCount <= 1 && averagePrice !== null && averagePrice >= 25) {
-    return { label: "Hot", reason: "Very few live listings and a high active price." };
-  }
-
-  if (listingCount <= 2) {
-    return { label: "Scarce", reason: "Only a small number of live listings were found." };
-  }
-
-  if (averagePrice !== null && averagePrice >= 15) {
-    return { label: "Watch", reason: "Supply exists, but active prices are elevated." };
-  }
-
-  return { label: "Available", reason: "Multiple live listings are available at normal range." };
 }

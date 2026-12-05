@@ -10,7 +10,7 @@ export async function importLeaguePullList(url: string) {
 
   const response = await fetch(url, {
     headers: {
-      "user-agent": process.env.LEAGUE_IMPORT_USER_AGENT ?? "PanelVault/0.1"
+      "user-agent": process.env.LEAGUE_IMPORT_USER_AGENT ?? "ComicCollectionPortal/0.3"
     },
     cache: "no-store"
   });

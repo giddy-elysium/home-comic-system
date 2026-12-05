@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 
-import type { CatalogSeries } from "../lib/catalog";
+import type { CatalogSeries } from "@/lib/catalog";
 
 type IssueStatus = "owned" | "wanted";
 type CollectionState = Record<string, Record<number, IssueStatus>>;
@@ -12,33 +12,48 @@ type DashboardProps = {
 };
 
 const storageKey = "back-issue-radar-collection-v1";
+const storageListeners = new Set<() => void>();
+
+function subscribeToCollection(listener: () => void) {
+  storageListeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    storageListeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function readSavedCollection() {
+  return window.localStorage.getItem(storageKey);
+}
+
+function parseCollection(raw: string | null): CollectionState {
+  if (!raw) {
+    return {};
+  }
+
+  try {
+    return JSON.parse(raw) as CollectionState;
+  } catch {
+    return {};
+  }
+}
+
+function saveCollection(state: CollectionState) {
+  window.localStorage.setItem(storageKey, JSON.stringify(state));
+  storageListeners.forEach((listener) => listener());
+}
 
 export function Dashboard({ series }: DashboardProps) {
   const [selectedSeriesId, setSelectedSeriesId] = useState(series[0]?.id ?? "");
   const [selectedIssueNumber, setSelectedIssueNumber] = useState(1);
-  const [collectionState, setCollectionState] = useState<CollectionState>({});
+  const savedCollection = useSyncExternalStore(subscribeToCollection, readSavedCollection, () => null);
+  const collectionState = useMemo(() => parseCollection(savedCollection), [savedCollection]);
 
-  useEffect(() => {
-    const saved = window.localStorage.getItem(storageKey);
-
-    if (!saved) {
-      return;
-    }
-
-    try {
-      setCollectionState(JSON.parse(saved) as CollectionState);
-    } catch {
-      window.localStorage.removeItem(storageKey);
-    }
-  }, []);
-
-  useEffect(() => {
-    window.localStorage.setItem(storageKey, JSON.stringify(collectionState));
-  }, [collectionState]);
-
-  useEffect(() => {
+  function selectSeries(seriesId: string) {
+    setSelectedSeriesId(seriesId);
     setSelectedIssueNumber(1);
-  }, [selectedSeriesId]);
+  }
 
   const selectedSeries = useMemo(
     () => series.find((entry) => entry.id === selectedSeriesId) ?? series[0],
@@ -72,20 +87,16 @@ export function Dashboard({ series }: DashboardProps) {
   const progress = selectedSeries ? Math.round((selectedOwned / selectedSeries.issueCount) * 100) : 0;
 
   function setStatus(seriesId: string, issueNumber: number, status?: IssueStatus) {
-    setCollectionState((current) => {
-      const nextSeriesState = { ...(current[seriesId] ?? {}) };
+    const current = parseCollection(readSavedCollection());
+    const nextSeriesState = { ...(current[seriesId] ?? {}) };
 
-      if (!status) {
-        delete nextSeriesState[issueNumber];
-      } else {
-        nextSeriesState[issueNumber] = status;
-      }
+    if (!status) {
+      delete nextSeriesState[issueNumber];
+    } else {
+      nextSeriesState[issueNumber] = status;
+    }
 
-      return {
-        ...current,
-        [seriesId]: nextSeriesState
-      };
-    });
+    saveCollection({ ...current, [seriesId]: nextSeriesState });
   }
 
   if (!selectedSeries || !selectedIssue) {
@@ -98,7 +109,7 @@ export function Dashboard({ series }: DashboardProps) {
         <header className="topBar">
           <div>
             <p className="topLabel">Collection Console</p>
-            <h1>Back Issue Radar</h1>
+            <h1>Comic Collection Portal</h1>
             <p className="topCopy">Developer-portal style planning board for cover runs, gaps, and future buying flows.</p>
           </div>
           <div className="topStats">
@@ -142,7 +153,7 @@ export function Dashboard({ series }: DashboardProps) {
                   <button
                     className={`seriesCard ${entry.id === selectedSeries.id ? "active" : ""}`}
                     key={entry.id}
-                    onClick={() => setSelectedSeriesId(entry.id)}
+                    onClick={() => selectSeries(entry.id)}
                     type="button"
                   >
                     <div>

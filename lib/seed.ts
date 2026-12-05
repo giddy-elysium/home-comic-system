@@ -1,7 +1,7 @@
 import type { CollectionStore } from "./types";
 
 export const seedStore: CollectionStore = {
-  marketplaces: ["eBay", "MyComicShop", "HipComic"],
+  marketplaces: ["MyComicShop", "HipComic"],
   stagedProfileUrl: "https://leagueofcomicgeeks.com/profile/giddyelysium/pull-list",
   series: [
     {

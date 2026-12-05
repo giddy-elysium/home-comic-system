@@ -30,18 +30,6 @@ export type ImportedIssue = {
   price?: string;
 };
 
-export type EbayListing = {
-  title: string;
-  itemWebUrl: string;
-  imageUrl: string | null;
-  price: string | null;
-  shipping: string | null;
-  condition: string | null;
-  seller: string | null;
-  sellerFeedback: string | null;
-  buyingOptions: string[];
-};
-
 export type MissingIssue = {
   seriesId: string;
   title: string;
@@ -49,12 +37,8 @@ export type MissingIssue = {
   publisher: string;
   issueNumber: number;
   notes: string;
-  rarity: string;
-  rarityReason: string;
-  priceSignal: string;
   externalSearches: {
     label: string;
     href: string;
   }[];
-  ebayListings: EbayListing[];
 };

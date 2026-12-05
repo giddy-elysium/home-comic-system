@@ -1,0 +1,60 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.3.0] - 2026-12-05
+
+### Added
+
+- Continuous integration on GitHub Actions: every pull request is linted, type-checked and built on Node 24.
+- `npm run typecheck` script.
+- Getting Started section in the README, covering requirements, scripts and configuration.
+- This changelog, and a README badge for the Keep a Changelog convention.
+
+### Changed
+
+- The app is now called Comic Collection Portal in the browser tab, page heading and README, and in the name the League import and series sync script send to other sites.
+- Issue marks now stay in sync across open browser tabs.
+- AGENTS.md is no longer generated when running `npm run dev` or `npm run build`.
+
+### Removed
+
+- **Breaking:** eBay marketplace search, including the `/api/marketplace/ebay` API route and the `EBAY_*` settings.
+- Rarity and price estimates for missing issues, which were based on eBay listings.
+- eBay from the list of marketplaces to search.
+
+### Fixed
+
+- Saved issue marks could be wiped when the page loaded in development mode.
+- `npm run lint` failed, because Next.js 16 removed the `next lint` command.
+
+## [0.2.0] - 2026-12-05
+
+### Changed
+
+- **Breaking:** Requires Node.js 24.13.1 or later and npm 11.8.0 or later. The Node version is pinned in `.nvmrc`.
+- Upgraded to Next.js 16.5 and React 19.3.
+- The npm package is renamed to `comic-collection-portal`.
+
+### Security
+
+- Resolved 7 vulnerabilities in dependencies reported by `npm audit` (1 critical, 5 high, 1 moderate).
+
+## [0.1.0] - 2026-03-01
+
+### Added
+
+- Collection dashboard with series shelves and primary cover images, starting with New Mutants (2019-2022).
+- Marking issues as owned or wanted, saved in the browser.
+- Placeholder covers for series without cover data yet.
+- Import of a League of Comic Geeks pull list through the API.
+- Script to download issue and cover data from publisher sites.
+
+[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/giddy-elysium/home-comic-system/releases/tag/v0.1.0

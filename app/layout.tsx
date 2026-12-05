@@ -14,7 +14,7 @@ const body = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Back Issue Radar",
+  title: "Comic Collection Portal",
   description: "Comic collection tracking, gap discovery, and marketplace-guided back issue hunting."
 };
 

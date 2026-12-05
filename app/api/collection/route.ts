@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { toggleOwnedIssue } from "../../../lib/collection";
-import { readCollectionStore, writeCollectionStore } from "../../../lib/storage";
-import type { CollectionStore } from "../../../lib/types";
+import { toggleOwnedIssue } from "@/lib/collection";
+import { readCollectionStore, writeCollectionStore } from "@/lib/storage";
+import type { CollectionStore } from "@/lib/types";
 
 export async function GET() {
   const store = await readCollectionStore();

@@ -8,7 +8,7 @@ const outputDir = path.join(process.cwd(), "data");
 async function fetchText(url) {
   const response = await fetch(url, {
     headers: {
-      "User-Agent": "Mozilla/5.0 (compatible; BackIssueRadar/0.1; +https://localhost)"
+      "User-Agent": "Mozilla/5.0 (compatible; ComicCollectionPortal/0.3; +https://localhost)"
     }
   });
 
