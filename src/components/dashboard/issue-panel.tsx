@@ -1,5 +1,9 @@
-import Image from "next/image";
+import { ExternalLink } from "lucide-react";
 
+import { CoverImage } from "@/components/ui/cover-image";
+import { Progress } from "@/components/ui/progress";
+import { StatusLabel } from "@/components/ui/status-label";
+import { StatusToggle } from "@/components/ui/status-toggle";
 import type { CatalogIssue, CatalogSeries } from "@/lib/catalog";
 import { countStatus, type IssueStatus, type SeriesState } from "@/lib/collection";
 
@@ -7,94 +11,58 @@ type IssuePanelProps = {
   series: CatalogSeries;
   issue: CatalogIssue;
   seriesState: SeriesState;
+  saving: boolean;
+  failed: boolean;
   onSetStatus: (status: IssueStatus | null) => void;
+  onRetry: () => void;
 };
 
-export function IssuePanel({ series, issue, seriesState, onSetStatus }: IssuePanelProps) {
-  const status = seriesState[issue.issueNumber];
-  const ownedCount = countStatus(seriesState, "owned");
-  const wantedCount = countStatus(seriesState, "wanted");
-  const progress = Math.round((ownedCount / series.issueCount) * 100);
+export function IssuePanel({ series, issue, seriesState, saving, failed, onSetStatus, onRetry }: IssuePanelProps) {
+  const status = seriesState[issue.issueNumber] ?? null;
+  const owned = countStatus(seriesState, "owned");
+  const wanted = countStatus(seriesState, "wanted");
 
   return (
-    <section className="panel panelHero">
-      <div className="heroHead">
-        <div>
-          <p className="sectionLabel">Selected run</p>
-          <h2>{series.title}</h2>
-          <p className="seriesMeta">
-            {series.publisher} | {series.rangeLabel} | {series.issueCount} issues
-          </p>
-        </div>
-        <div className="heroBadges">
-          <a className="externalButton" href={issue.issueUrl} target="_blank" rel="noreferrer">
-            View on publisher site
-          </a>
-        </div>
+    <section aria-labelledby="run-heading" className="mt-12">
+      <div className="flex items-baseline gap-4">
+        <h2 id="run-heading" className="font-display text-h2 font-semibold">
+          {series.title}
+        </h2>
+        <span className="caption">
+          {series.publisher} · {series.rangeLabel}
+        </span>
+        <span className="ml-auto text-small font-semibold">
+          {owned} of {series.issueCount} <span className="font-normal text-muted">owned · {wanted} wanted</span>
+        </span>
+      </div>
+      <div className="mt-3">
+        <Progress value={owned} max={series.issueCount} label={`${series.title} progress`} />
       </div>
 
-      <div className="heroBody">
-        <div className="coverStage">
-          <Image
-            className="coverImage"
-            src={issue.imageUrl}
-            alt={issue.title}
-            width={800}
-            height={1200}
-            sizes="(max-width: 900px) 100vw, 50vw"
-          />
-        </div>
-
-        <div className="controlStage">
-          <div className="detailCard">
-            <p className="detailLabel">Current issue</p>
-            <h3>
-              {issue.title}
-              <span>#{issue.issueNumber}</span>
-            </h3>
-            <p>{issue.releaseDate || series.planningNote}</p>
+      <div className="mt-8 grid grid-cols-[280px_1fr] gap-12">
+        <CoverImage src={issue.imageUrl} alt={`${issue.title} cover`} size="l" />
+        <div>
+          <p className="caption">
+            {series.publisher} · {series.rangeLabel} · Main run
+          </p>
+          <h3 className="mt-2 font-display text-h1 font-semibold">{issue.title}</h3>
+          <p className="mt-2 text-muted">{issue.releaseDate ? `Released ${issue.releaseDate}` : "Release date unknown"}</p>
+          <div className="mt-5">
+            <StatusLabel kind={status ?? "missing"} />
           </div>
-
-          <div className="panelSection progressPanel">
-            <div className="progressHeader">
-              <span>Run progress</span>
-              <strong>{progress}%</strong>
-            </div>
-            <div className="progressBar">
-              <span style={{ width: `${progress}%` }} />
-            </div>
-            <div className="progressStats">
-              <span>{ownedCount} owned</span>
-              <span>{series.issueCount - ownedCount} open</span>
-              <span>{wantedCount} wanted</span>
-            </div>
+          <div className="mt-6">
+            <StatusToggle status={status} saving={saving} failed={failed} onChange={onSetStatus} onRetry={onRetry} />
           </div>
-
-          <div className="statusPills">
-            <span className={`statusPill ${status === "owned" ? "owned" : ""}`}>
-              {status === "owned" ? "Owned" : "Not owned"}
-            </span>
-            <span className={`statusPill ${status === "wanted" ? "wanted" : ""}`}>
-              {status === "wanted" ? "On want list" : "Not on want list"}
-            </span>
-          </div>
-
-          <div className="actionGrid">
-            <button className="actionButton owned" onClick={() => onSetStatus("owned")} type="button">
-              Mark owned
-            </button>
-            <button className="actionButton wanted" onClick={() => onSetStatus("wanted")} type="button">
-              Mark wanted
-            </button>
-            <button className="actionButton clear" onClick={() => onSetStatus(null)} type="button">
-              Clear
-            </button>
-          </div>
-
-          <div className="detailCard noteCard">
-            <p className="detailLabel">Source</p>
-            <p>{series.sourceNote}</p>
-          </div>
+          <a
+            href={issue.issueUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-flex items-center gap-1.5 text-small underline underline-offset-3"
+          >
+            View on the publisher&apos;s site
+            <ExternalLink aria-hidden className="size-3.5" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
       </div>
     </section>

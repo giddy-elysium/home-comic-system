@@ -7,7 +7,6 @@ import type { CatalogSeries } from "@/lib/catalog";
 import { countCollectionStatus, type CollectionState, type IssueStatus } from "@/lib/collection";
 
 import { CoverWall } from "./cover-wall";
-import { HeaderStats } from "./header-stats";
 import { IssuePanel } from "./issue-panel";
 import { SeriesRail } from "./series-rail";
 
@@ -40,7 +39,8 @@ export function Dashboard({ series, collection }: DashboardProps) {
   const [selectedSeriesId, setSelectedSeriesId] = useState(series[0]?.id ?? "");
   const [selectedIssueNumber, setSelectedIssueNumber] = useState(1);
   const [collectionState, applyOptimisticChange] = useOptimistic(collection, applyStatusChange);
-  const [, startTransition] = useTransition();
+  const [saving, startTransition] = useTransition();
+  const [failed, setFailed] = useState<StatusChange | null>(null);
 
   useEffect(() => {
     const saved = window.localStorage.getItem(legacyStorageKey);
@@ -61,56 +61,56 @@ export function Dashboard({ series, collection }: DashboardProps) {
   }
 
   const seriesState = collectionState[selectedSeries.id] ?? {};
+  const failedHere =
+    failed?.seriesId === selectedSeries.id && failed.issueNumber === selectedIssue.issueNumber;
 
   function selectSeries(seriesId: string) {
     setSelectedSeriesId(seriesId);
     setSelectedIssueNumber(1);
   }
 
-  function setStatus(status: IssueStatus | null) {
-    const change = { seriesId: selectedSeries.id, issueNumber: selectedIssue.issueNumber, status };
-
+  function save(change: StatusChange) {
+    setFailed(null);
     startTransition(async () => {
       applyOptimisticChange(change);
       try {
         await setIssueStatus(change);
-      } catch (error) {
-        console.error("Could not save issue status.", error);
+      } catch {
+        setFailed(change);
       }
     });
   }
 
   return (
-    <main className="portalShell">
-      <section className="portalFrame">
-        <HeaderStats
-          seriesCount={series.length}
-          issueCount={series.reduce((sum, entry) => sum + entry.issueCount, 0)}
-          ownedCount={countCollectionStatus(collectionState, "owned")}
-          wantedCount={countCollectionStatus(collectionState, "wanted")}
+    <div className="grid grid-cols-[240px_1fr] gap-12 px-12 pt-8 pb-16">
+      <SeriesRail series={series} collection={collectionState} selectedSeriesId={selectedSeries.id} onSelect={selectSeries} />
+
+      <main className="min-w-0">
+        <h1 className="font-display text-display font-semibold">Collection</h1>
+        <p className="mt-2 text-muted">
+          {series.length} runs · {countCollectionStatus(collectionState, "owned")} issues owned ·{" "}
+          {countCollectionStatus(collectionState, "wanted")} wanted
+        </p>
+
+        <IssuePanel
+          series={selectedSeries}
+          issue={selectedIssue}
+          seriesState={seriesState}
+          saving={saving}
+          failed={failedHere}
+          onSetStatus={(status) =>
+            save({ seriesId: selectedSeries.id, issueNumber: selectedIssue.issueNumber, status })
+          }
+          onRetry={() => failed && save(failed)}
         />
 
-        <div className="workspaceShell">
-          <SeriesRail
-            series={series}
-            collection={collectionState}
-            selectedSeriesId={selectedSeries.id}
-            onSelect={selectSeries}
-          />
-          <IssuePanel
-            series={selectedSeries}
-            issue={selectedIssue}
-            seriesState={seriesState}
-            onSetStatus={setStatus}
-          />
-          <CoverWall
-            series={selectedSeries}
-            seriesState={seriesState}
-            selectedIssueNumber={selectedIssue.issueNumber}
-            onSelect={setSelectedIssueNumber}
-          />
-        </div>
-      </section>
-    </main>
+        <CoverWall
+          series={selectedSeries}
+          seriesState={seriesState}
+          selectedIssueNumber={selectedIssue.issueNumber}
+          onSelect={setSelectedIssueNumber}
+        />
+      </main>
+    </div>
   );
 }

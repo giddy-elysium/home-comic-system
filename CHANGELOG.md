@@ -8,10 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Added
 
+- A new look with light and dark themes, which follow your system setting. Headings use Source Serif 4 and text uses Inter.
+- A top bar on every page with Collection, Wishlist (with a count of what you want), Add, a search box and Settings. Press `/` anywhere to search. Wishlist, Add, search and Settings open a "can't find that page" message until their screens are built.
+- A "Skip to content" link for keyboard users, and a visible focus ring on every control.
+- A clear message with **Try again** when a page can't load or a save fails.
 - Each CI run shows the number of tests and how much code they cover in its summary. The run fails if coverage drops below the minimum. `npm run test:coverage` runs the same check locally.
 
 ### Changed
 
+- Covers are shown whole, whatever their shape, instead of being cropped.
+- Owned and Wanted are now labels you can read at a glance, and the buttons show which one is on.
 - Only better-sqlite3 and esbuild may run install scripts. They are listed in `allowScripts` in `package.json`, ready for when npm starts blocking unapproved scripts.
 - CI no longer sends Next.js usage telemetry.
 

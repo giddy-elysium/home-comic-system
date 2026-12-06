@@ -1,7 +1,8 @@
-import Image from "next/image";
-
+import { CoverImage } from "@/components/ui/cover-image";
+import { StatusLabel } from "@/components/ui/status-label";
 import type { CatalogSeries } from "@/lib/catalog";
 import type { SeriesState } from "@/lib/collection";
+import { cn } from "@/lib/utils";
 
 type CoverWallProps = {
   series: CatalogSeries;
@@ -12,35 +13,27 @@ type CoverWallProps = {
 
 export function CoverWall({ series, seriesState, selectedIssueNumber, onSelect }: CoverWallProps) {
   return (
-    <section className="panel panelWall">
-      <div className="wallHead">
-        <div>
-          <p className="sectionLabel">Issue wall</p>
-          <h2>{series.title}</h2>
-        </div>
-        <span className="wallCount">{series.issueCount} issues</span>
-      </div>
-
-      <div className="coverWall">
+    <section aria-label={`${series.title} issues`} className="mt-12">
+      <ul className="flex flex-wrap items-start gap-x-6 gap-y-8 border-b-[10px] border-shelf pb-6 pl-2">
         {series.issues.map((issue) => {
-          const status = seriesState[issue.issueNumber];
+          const selected = selectedIssueNumber === issue.issueNumber;
 
           return (
-            <button
-              className={`coverCard ${selectedIssueNumber === issue.issueNumber ? "selected" : ""} ${status ?? "neutral"}`}
-              key={`${series.id}-${issue.issueNumber}`}
-              onClick={() => onSelect(issue.issueNumber)}
-              type="button"
-            >
-              <Image src={issue.imageUrl} alt={issue.title} width={400} height={600} sizes="200px" />
-              <div className="coverMeta">
-                <strong>#{issue.issueNumber}</strong>
-                <span>{status ?? "unmarked"}</span>
-              </div>
-            </button>
+            <li key={`${series.id}-${issue.issueNumber}`}>
+              <button
+                type="button"
+                aria-pressed={selected}
+                onClick={() => onSelect(issue.issueNumber)}
+                className={cn("flex w-[150px] cursor-pointer flex-col gap-3 rounded-cover text-left", selected && "outline-2 outline-offset-4 outline-accent")}
+              >
+                <CoverImage src={issue.imageUrl} alt={`${issue.title} cover`} size="m" />
+                <span className="text-small font-semibold">#{issue.issueNumber}</span>
+                <StatusLabel kind={seriesState[issue.issueNumber] ?? "missing"} className="self-start" />
+              </button>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }
