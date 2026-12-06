@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cookies } from "next/headers";
 
 import { ThemeChoice } from "@/components/settings/theme-choice";
@@ -37,6 +38,18 @@ export default async function SettingsPage() {
         <p className="mt-1 text-small text-muted">
           Version 0.3.0 kept your marks in the browser. They are copied into your collection automatically the first time you open
           this version, without replacing anything you have marked since.
+        </p>
+      </section>
+
+      <section aria-labelledby="api-heading" className="mt-10">
+        <h2 id="api-heading" className="font-display text-h2 font-semibold">
+          For developers
+        </h2>
+        <p className="mt-1 text-small text-muted">
+          The routes and actions the app offers, what each expects and returns, and the outside services it uses.{" "}
+          <Link href="/api-docs" className="text-text underline underline-offset-3">
+            Open the API reference
+          </Link>
         </p>
       </section>
     </main>

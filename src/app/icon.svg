@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .tile { fill: #a2412b; }
+    .mark { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #ffd400; }
+      .mark { fill: #121212; }
+    }
+  </style>
+  <rect class="tile" width="32" height="32" rx="6" />
+  <path class="mark" d="M9 7h11a3 3 0 0 1 3 3v15H12a3 3 0 0 1-3-3Zm3 3v12h8V10Z" />
+</svg>

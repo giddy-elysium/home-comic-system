@@ -1,0 +1,151 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Comic Collection API",
+    "version": "0.5.0",
+    "description": "The routes the app serves. Saving goes through Server Actions, listed on the API page in the app.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "tags": [
+    {
+      "name": "Search",
+      "description": "Find runs and issues in the catalogue."
+    }
+  ],
+  "paths": {
+    "/api/search": {
+      "get": {
+        "operationId": "searchCatalog",
+        "tags": [
+          "Search"
+        ],
+        "summary": "Quick search results",
+        "description": "Searches the catalogue and returns the best matches with whether you own or want each one. The search box calls this as you type.",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": "",
+              "description": "A title, an issue number, a year, or any of them together. Only the first 100 characters are used.",
+              "examples": [
+                "new mutants 4",
+                "among ye",
+                "mutants 2020"
+              ],
+              "type": "string"
+            },
+            "example": "new mutants 4"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The matches. `results` is empty when nothing matches or `q` is empty.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Always `no-store`, so marks are current.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SearchResponse": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuickResult"
+            },
+            "description": "The best matches, at most 6."
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many issues match in all. The search page shows them all.",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "required": [
+          "results",
+          "total"
+        ],
+        "additionalProperties": false
+      },
+      "QuickResult": {
+        "type": "object",
+        "properties": {
+          "href": {
+            "type": "string",
+            "description": "The issue's page in the app.",
+            "examples": [
+              "/runs/new-mutants/issues/4"
+            ]
+          },
+          "runLabel": {
+            "type": "string",
+            "description": "The run's title, publisher and start year.",
+            "examples": [
+              "New Mutants · Marvel · 2019"
+            ]
+          },
+          "issueLabel": {
+            "type": "string",
+            "examples": [
+              "#4"
+            ]
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "The cover image. Empty when the catalogue has none."
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "owned",
+                  "wanted"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Whether you own or want the issue. `null` when it is neither."
+          }
+        },
+        "required": [
+          "href",
+          "runLabel",
+          "issueLabel",
+          "imageUrl",
+          "status"
+        ],
+        "additionalProperties": false,
+        "description": "One issue in the quick results under the search box."
+      }
+    }
+  }
+}

@@ -40,10 +40,13 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm test` | Run the automated tests against temporary databases |
 | `npm run test:coverage` | Run the tests and check code coverage against the minimums |
 | `npm run test:pages` | After `npm run build`, open every page in Chrome, in light and dark, check it for accessibility problems, and click through the four main journeys |
+| `npm run docs:api` | Write the OpenAPI document to `docs/openapi.json` after changing a route |
 | `npm run sync:series` | Refresh series data from the publishers' sites |
 | `npm run db:generate` | Create a database migration after changing `src/db/schema.ts` |
 
-CI runs `lint`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count and coverage in the run summary.
+CI runs `lint`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count, coverage and documented API routes in the run summary.
+
+The app documents its own API at `/api-docs` (also linked from Settings): every route, with requests you can try, the Server Actions and their inputs, and the outside services it uses. It works offline. The OpenAPI document is at `/api/openapi.json`, and a copy is kept in [docs/openapi.json](docs/openapi.json).
 
 ### Optional configuration
 

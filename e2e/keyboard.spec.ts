@@ -6,27 +6,30 @@ for (const url of pages) {
   test(`${url}: Tab reaches every control, with a visible focus ring`, async ({ page }) => {
     await page.goto(url);
     await expect(page.locator("h1")).toBeVisible();
+    if (url === "/api-docs") await expect(page.locator(".scalar-app main")).toBeVisible({ timeout: 15000 });
 
     const expected = await page.evaluate(() => {
       const selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
       return [...document.querySelectorAll<HTMLElement>(selector)]
-        .filter((element) => !element.closest("[inert]"))
+        .filter((element) => !element.closest("[inert], .scalar-app") && element.getAttribute("tabindex") !== "-1")
         .filter((element) => !(element instanceof HTMLInputElement && element.type === "radio" && !element.checked))
         .filter((element) => element.getClientRects().length > 0)
         .map((element, index) => {
           element.dataset.keyboardCheck = String(index);
-          return index;
+          return element.outerHTML.replace(/ data-keyboard-check="\d+"/, "").slice(0, 120);
         });
     });
 
     expect(expected.length).toBeGreaterThan(3);
 
     const reached = new Set<number>();
+    let enteredScalar = false;
     const withoutRing: string[] = [];
-    for (let press = 0; press < expected.length + 5 && reached.size < expected.length; press++) {
+    for (let press = 0; press < expected.length * 3 + 20 && reached.size < expected.length; press++) {
       await page.keyboard.press("Tab");
       const focused = await page.evaluate(() => {
         const element = document.activeElement as HTMLElement | null;
+        if (element?.closest(".scalar-app")) return { scalar: true } as const;
         if (!element?.dataset.keyboardCheck) return null;
         let hasRing = false;
         for (let node: HTMLElement | null = element, depth = 0; node && depth < 3; node = node.parentElement, depth++) {
@@ -36,11 +39,16 @@ for (const url of pages) {
         return { index: Number(element.dataset.keyboardCheck), hasRing, name: element.outerHTML.slice(0, 120) };
       });
       if (!focused) continue;
+      if ("scalar" in focused) {
+        enteredScalar = true;
+        continue;
+      }
       reached.add(focused.index);
       if (!focused.hasRing) withoutRing.push(focused.name);
     }
 
-    expect(expected.filter((index) => !reached.has(index)), "controls Tab never reached").toEqual([]);
+    expect(expected.filter((_, index) => !reached.has(index)), "controls Tab never reached").toEqual([]);
     expect(withoutRing, "controls with no visible focus ring").toEqual([]);
+    if (url === "/api-docs") expect(enteredScalar, "Tab moves into the API reference and back out").toBe(true);
   });
 }

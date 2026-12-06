@@ -16,7 +16,7 @@ A change isn't done until it brings the tests for what it changes:
 | --- | --- | --- |
 | Logic in `src/lib` | Unit tests, including bad input | `tests/` |
 | A database table, column or migration | Tests against a temporary database, including upgrading a copy of the previous version's data | `tests/` |
-| A server action or an `/api` route | Tests that it saves or returns the right thing and rejects invalid input | `tests/` |
+| A server action or an `/api` route | Its input and output as zod schemas in `src/lib/api/contracts.ts`, and a route's entry in `src/lib/api/openapi.ts`. Tests that it saves or returns the right thing and rejects invalid input. Then `npm run docs:api` | `tests/api.test.ts`, `tests/actions.test.ts` |
 | A shared component | What it does and how it is announced, checked with axe | `tests/components.test.tsx` |
 | A page | Add its URL to the page checks | `e2e/accessibility.spec.ts` |
 | A step in one of the [Page Map](https://github.com/giddy-elysium/home-comic-system/wiki/Page-Map) flows | Update the journey | `e2e/journeys.spec.ts` |

@@ -11,5 +11,6 @@ export const pages = [
   "/runs/new",
   "/runs/new-mutants/issues/new",
   "/settings",
+  "/api-docs",
   "/runs/no-such-run"
 ];

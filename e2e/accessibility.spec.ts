@@ -12,6 +12,7 @@ for (const url of pages) {
   test(`${url} has no accessibility problems`, async ({ page }) => {
     await page.goto(url);
     await expect(page.locator("h1")).toBeVisible();
+    if (url === "/api-docs") await expect(page.locator(".scalar-app main")).toBeVisible({ timeout: 15000 });
     expect(await problems(page)).toEqual([]);
   });
 }
