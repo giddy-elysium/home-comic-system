@@ -48,3 +48,21 @@ test("finds nothing for an empty search, an unknown title or an issue the run do
   assert.deepEqual(searchCatalog("x-men", catalog, collection), []);
   assert.deepEqual(searchCatalog("among ye 99", catalog, collection), []);
 });
+
+test("keeps two runs with the same title apart, and a year picks one", () => {
+  const issue = (issueNumber: number) => ({ issueNumber, title: `X-Men #${issueNumber}`, releaseDate: "", imageUrl: "", issueUrl: "" });
+  const run = (id: string, rangeLabel: string) => ({ id, title: "X-Men", rangeLabel, publisher: "Marvel", issueCount: 2, issues: [issue(1), issue(4)] });
+  const runs = [run("x-men-1963", "1963-1981"), run("x-men-1991", "1991-2001")];
+  const marks = { "x-men-1991": { 4: "owned" as const } };
+
+  const both = searchCatalog("x-men 4", runs, marks);
+  assert.deepEqual(
+    both.map((group) => [group.series.id, group.series.rangeLabel, group.hits.map((hit) => hit.status)]),
+    [
+      ["x-men-1963", "1963-1981", [null]],
+      ["x-men-1991", "1991-2001", ["owned"]]
+    ]
+  );
+
+  assert.deepEqual(searchCatalog("x-men 1991 4", runs, marks).map((group) => group.series.id), ["x-men-1991"]);
+});

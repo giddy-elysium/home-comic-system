@@ -6,22 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-06
+
 ### Added
 
 - A new look with light and dark themes, which follow your system setting. Headings use Source Serif 4 and text uses Inter.
 - A top bar on every page with Collection, Wishlist (with a count of what you want), Add, a search box and Settings. Press `/` anywhere to search.
 - **Collection** (`/collection`): every run as a shelf of covers with its progress, or as a list of what you own and want. Filter by publisher. An empty collection offers **Add your first comic**.
 - **Run pages** (such as `/runs/new-mutants`): every issue in the run, filtered to all, missing, owned or wanted, with owned and wanted buttons on each issue.
-- **Issue pages** (such as `/runs/new-mutants/issues/4`): the cover, owned and wanted, and links to the issues either side. Covers, copies and reading are shown as a preview of what's coming, and don't save yet.
+- **Issue pages** (such as `/runs/new-mutants/issues/4`): the cover, owned and wanted, and links to the issues either side. Covers (with a sample second cover), copies and reading are shown as a preview of what's coming, and don't save yet.
 - **Search**: type a title, an issue number or both, such as `new mutants 4`. Quick results appear under the search box with whether you own each one; use the arrow keys and Enter, or open all results on the search page, grouped by run.
-- **Wishlist** (`/wishlist`): everything you want, grouped by run. **I bought it** marks an issue as owned.
+- **Wishlist** (`/wishlist`): everything you want, grouped by run. **I bought it** marks an issue as owned and confirms it in a message that screen readers announce.
 - **Add a comic** (`/add`): find a run in the catalogue first, so nothing is added twice, with a way to add a series that isn't there.
 - **Settings** (`/settings`): choose System, Light or Dark, saved on this computer.
-- Screens for adding a series, adding issues, adding and editing a copy, and backing up and restoring, marked **Preview**. They show what will be asked but don't save yet.
+- Screens for adding a series, adding issues, adding and editing a copy, and backing up and restoring, marked **Preview**. They show what will be asked, and what a failed save looks like, but don't save yet.
 - Search, filters and the view are kept in the address, so going back returns you to the same place.
 - A "Skip to content" link for keyboard users, and a visible focus ring on every control.
 - A clear message with **Try again** when a page can't load or a save fails.
-- Accessibility checks with axe, the engine Lighthouse uses. `npm test` checks each component, and `npm run test:pages` opens every page in Chrome, in light and dark. CI runs both.
+- Accessibility checks with axe, the engine Lighthouse uses. `npm test` checks each component, and `npm run test:pages` opens every page in Chrome, in light and dark, and checks that Tab reaches every control with a visible focus ring. CI runs both.
 - Journey tests click through the four main flows (check whether I own a book, browse and pick something to read, complete a run, add my first comics) and check that back returns to the same place.
 - [Contributing](docs/CONTRIBUTING.md) lists the tests each kind of change needs.
 - Each CI run shows the number of tests and how much code they cover in its summary. The run fails if coverage drops below the minimum. `npm run test:coverage` runs the same check locally.
@@ -121,7 +123,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Import of a League of Comic Geeks pull list through the API.
 - Script to download issue and cover data from publisher sites.
 
-[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.1.0...v0.2.0

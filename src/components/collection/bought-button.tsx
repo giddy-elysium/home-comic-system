@@ -1,10 +1,33 @@
 "use client";
 
-import { AlertCircle, ShoppingBag } from "lucide-react";
-import { useState, useTransition } from "react";
+import { AlertCircle, Check, ShoppingBag } from "lucide-react";
+import { useEffect, useState, useTransition } from "react";
 
 import { setIssueStatus } from "@/app/actions";
 import { Button } from "@/components/ui/button";
+
+const boughtEvent = "comic-collection:bought";
+
+export function BoughtNotice() {
+  const [bought, setBought] = useState("");
+
+  useEffect(() => {
+    const show = (event: Event) => setBought((event as CustomEvent<string>).detail);
+    window.addEventListener(boughtEvent, show);
+    return () => window.removeEventListener(boughtEvent, show);
+  }, []);
+
+  return (
+    <p role="status" className={bought ? "mt-6 flex items-center gap-2 rounded-control bg-owned px-4 py-3 text-small font-semibold text-on-owned" : "sr-only"}>
+      {bought && (
+        <>
+          <Check aria-hidden className="size-4" strokeWidth={3} />
+          {bought} is marked as owned, and is now in your collection.
+        </>
+      )}
+    </p>
+  );
+}
 
 export function BoughtButton({ seriesId, issueNumber, label }: { seriesId: string; issueNumber: number; label: string }) {
   const [saving, startTransition] = useTransition();
@@ -15,6 +38,7 @@ export function BoughtButton({ seriesId, issueNumber, label }: { seriesId: strin
     startTransition(async () => {
       try {
         await setIssueStatus({ seriesId, issueNumber, status: "owned" });
+        window.dispatchEvent(new CustomEvent(boughtEvent, { detail: label }));
       } catch {
         setFailed(true);
       }

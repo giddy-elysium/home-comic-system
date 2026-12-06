@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { CopyFields } from "@/components/collection/copy-fields";
+import { CopyFields, CopySaveFailed } from "@/components/collection/copy-fields";
 import { Breadcrumbs } from "@/components/shell/breadcrumbs";
 import { PreviewForm } from "@/components/ui/preview-form";
 import { findIssue } from "@/lib/catalog";
@@ -40,6 +40,7 @@ export default async function NewCopyPage({ params, searchParams }: Props) {
             : "One physical copy. If you own two covers, add a copy for each."
         }
         submitLabel="Save copy"
+        after={<CopySaveFailed />}
         cancelHref={fromWishlist ? "/wishlist" : issueHref}
       >
         <CopyFields />

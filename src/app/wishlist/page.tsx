@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 
-import { BoughtButton } from "@/components/collection/bought-button";
+import { BoughtButton, BoughtNotice } from "@/components/collection/bought-button";
 import { buttonVariants } from "@/components/ui/button";
 import { CoverImage } from "@/components/ui/cover-image";
 import { PreviewBadge } from "@/components/ui/preview";
@@ -31,6 +31,8 @@ export default async function WishlistPage() {
           Sort: By run <PreviewBadge />
         </span>
       </div>
+
+      <BoughtNotice />
 
       {total === 0 && (
         <p className="mt-8 max-w-[640px] text-muted">

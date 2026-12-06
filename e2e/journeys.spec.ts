@@ -75,8 +75,12 @@ test("1. Check whether I own a book, from the search box", async ({ page }) => {
 });
 
 test("2. Browse at home and pick something to read", async ({ page }) => {
-  await page.goto("/collection");
+  await page.goto("/collection?publisher=Marvel");
   await expect(page.getByText("Reading").first()).toBeVisible();
+  await page.getByRole("group", { name: "View" }).getByRole("link", { name: "list" }).click();
+  await expect(page).toHaveURL("/collection?view=list&publisher=Marvel");
+  await page.getByRole("group", { name: "View" }).getByRole("link", { name: "shelves" }).click();
+  await expect(page).toHaveURL("/collection?publisher=Marvel");
 
   await page.locator('a[href="/runs/new-mutants"]').first().click();
   await expect(page).toHaveURL("/runs/new-mutants");
@@ -110,6 +114,7 @@ test("3. Complete a run: want an issue, then buy it from the wishlist", async ({
 
   await bought.click();
   await expect(bought).toBeHidden();
+  await expect(page.getByRole("main").getByRole("status")).toHaveText("New Mutants #12 is marked as owned, and is now in your collection.");
 
   await page.goto("/runs/new-mutants");
   expect(await progress(page)).toBe(before + 1);

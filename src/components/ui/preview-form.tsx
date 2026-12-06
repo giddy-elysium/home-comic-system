@@ -9,9 +9,10 @@ type PreviewFormProps = {
   submitLabel: string;
   cancelHref: string;
   children: React.ReactNode;
+  after?: React.ReactNode;
 };
 
-export function PreviewForm({ title, intro, submitLabel, cancelHref, children }: PreviewFormProps) {
+export function PreviewForm({ title, intro, submitLabel, cancelHref, children, after }: PreviewFormProps) {
   return (
     <main className="max-w-[720px] px-12 pt-6 pb-16">
       <div className="flex items-center gap-3">
@@ -31,6 +32,7 @@ export function PreviewForm({ title, intro, submitLabel, cancelHref, children }:
           Cancel
         </Link>
       </div>
+      {after}
     </main>
   );
 }

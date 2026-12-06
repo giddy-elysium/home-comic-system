@@ -1,4 +1,4 @@
-import { CopyFields } from "@/components/collection/copy-fields";
+import { CopyFields, CopySaveFailed } from "@/components/collection/copy-fields";
 import { Breadcrumbs } from "@/components/shell/breadcrumbs";
 import { PreviewForm } from "@/components/ui/preview-form";
 import { catalog } from "@/lib/catalog";
@@ -24,6 +24,7 @@ export default function EditCopyPage() {
         title={`Edit your copy of ${series.title} #${issue.issueNumber}`}
         intro="Copies aren't stored yet, so this shows a sample copy."
         submitLabel="Save changes"
+        after={<CopySaveFailed />}
         cancelHref={issueHref}
       >
         <CopyFields values={{ cover: "a", grade: "9.4", box: "Box 3", paid: "4.99", bought: "2024-03-02" }} />

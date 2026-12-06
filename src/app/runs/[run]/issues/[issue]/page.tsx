@@ -65,19 +65,19 @@ export default async function IssuePage({ params }: Props) {
             </a>
           </nav>
 
-          <PreviewSection title="Covers" note="Every cover of this issue, and which ones you own. The catalogue only has the main cover so far.">
+          <PreviewSection title="Covers" note="Every cover of this issue, and which ones you own or want. The catalogue only has the main cover so far, so Cover B is a sample.">
             <div className="flex items-start gap-6">
               <div className="flex flex-col items-start gap-2">
                 <CoverImage src={issue.imageUrl} alt="" size="m" />
                 <span className="text-small font-semibold">Cover A</span>
-                <StatusLabel kind={status === "owned" ? "owned" : "not-owned"} />
+                <StatusLabel kind={status ?? "not-owned"} />
               </div>
               <div className="flex flex-col items-start gap-2">
                 <div className="flex h-[225px] w-[150px] items-center justify-center rounded-cover border border-border-strong text-small text-muted">
                   Variant cover
                 </div>
                 <span className="text-small font-semibold">Cover B</span>
-                <StatusLabel kind={status === "wanted" ? "wanted" : "not-owned"} />
+                <StatusLabel kind="wanted" />
               </div>
             </div>
           </PreviewSection>

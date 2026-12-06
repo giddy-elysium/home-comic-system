@@ -1,3 +1,5 @@
+import { act } from "react";
+
 import { render, click } from "./render";
 import { accessibilityProblems } from "./dom";
 import "./helpers";
@@ -5,9 +7,9 @@ import "./helpers";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { BoughtButton } from "@/components/collection/bought-button";
+import { BoughtButton, BoughtNotice } from "@/components/collection/bought-button";
 import { CoverCard } from "@/components/collection/cover-card";
-import { CopyFields } from "@/components/collection/copy-fields";
+import { CopyFields, CopySaveFailed } from "@/components/collection/copy-fields";
 import { ThemeChoice } from "@/components/settings/theme-choice";
 import { Breadcrumbs } from "@/components/shell/breadcrumbs";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -131,6 +133,27 @@ test("I bought it says which issue, starting with the words on the button", asyn
   const view = await render(<BoughtButton seriesId="new-mutants" issueNumber={4} label="New Mutants #4" />);
 
   assert.equal(view.querySelector("button")?.textContent, "I bought it for New Mutants #4");
+  await assertAccessible(view);
+});
+
+test("buying an issue is confirmed in a message screen readers announce", async () => {
+  const view = await render(<BoughtNotice />);
+  const notice = view.querySelector('[role="status"]');
+
+  assert.equal(notice?.textContent, "");
+  await act(async () => {
+    window.dispatchEvent(new window.CustomEvent("comic-collection:bought", { detail: "New Mutants #12" }));
+  });
+  assert.equal(notice?.textContent, "New Mutants #12 is marked as owned, and is now in your collection.");
+  await assertAccessible(view);
+});
+
+test("the failed-save preview explains what happened and offers Try again", async () => {
+  const view = await render(<CopySaveFailed />);
+
+  assert.match(view.textContent ?? "", /wasn't saved/);
+  assert.equal(view.querySelector("button")?.textContent, "Try again");
+  assert.ok(view.querySelector("button")?.closest("[inert]"));
   await assertAccessible(view);
 });
 
