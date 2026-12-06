@@ -12,9 +12,10 @@ type CoverCardProps = {
   issue: CatalogIssue;
   status: IssueStatus | null;
   withToggle?: boolean;
+  notOwnedLabel?: "missing" | "not-owned";
 };
 
-export function CoverCard({ seriesId, issue, status, withToggle = false }: CoverCardProps) {
+export function CoverCard({ seriesId, issue, status, withToggle = false, notOwnedLabel = "missing" }: CoverCardProps) {
   return (
     <div className="flex flex-col gap-3">
       <Link href={`/runs/${seriesId}/issues/${issue.issueNumber}`} className="flex flex-col gap-3 rounded-cover">
@@ -22,7 +23,7 @@ export function CoverCard({ seriesId, issue, status, withToggle = false }: Cover
         <span className="text-small font-semibold">#{issue.issueNumber}</span>
       </Link>
       <div className="flex items-center gap-2">
-        <StatusLabel kind={status ?? "missing"} />
+        <StatusLabel kind={status ?? notOwnedLabel} />
       </div>
       {withToggle && (
         <IssueStatusControl seriesId={seriesId} issueNumber={issue.issueNumber} status={status} compact label={`#${issue.issueNumber} status`} />

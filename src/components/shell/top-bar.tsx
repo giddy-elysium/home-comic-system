@@ -1,5 +1,6 @@
 import { Settings } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { NavLinks } from "./nav-links";
 import { SearchBox } from "./search-box";
@@ -17,7 +18,9 @@ export function TopBar({ wantedCount }: { wantedCount: number }) {
         Comic Collection
       </Link>
       <NavLinks wantedCount={wantedCount} />
-      <SearchBox />
+      <Suspense fallback={<div className="ml-auto h-10 w-[380px] rounded-full border border-border-strong bg-surface" />}>
+        <SearchBox />
+      </Suspense>
       <Link href="/settings" aria-label="Settings" className="grid size-10 place-items-center rounded-control">
         <Settings aria-hidden className="size-5" />
       </Link>

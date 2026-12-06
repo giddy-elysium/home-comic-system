@@ -9,10 +9,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 ### Added
 
 - A new look with light and dark themes, which follow your system setting. Headings use Source Serif 4 and text uses Inter.
-- A top bar on every page with Collection, Wishlist (with a count of what you want), Add, a search box and Settings. Press `/` anywhere to search. Wishlist, Add, search and Settings open a "can't find that page" message until their screens are built.
+- A top bar on every page with Collection, Wishlist (with a count of what you want), Add, a search box and Settings. Press `/` anywhere to search. Wishlist, Add and Settings open a "can't find that page" message until their screens are built.
 - **Collection** (`/collection`): every run as a shelf of covers with its progress, or as a list of what you own and want. Filter by publisher.
 - **Run pages** (such as `/runs/new-mutants`): every issue in the run, filtered to all, missing, owned or wanted, with owned and wanted buttons on each issue.
 - **Issue pages** (such as `/runs/new-mutants/issues/4`): the cover, owned and wanted, and links to the issues either side. Covers, copies and reading are shown as a preview of what's coming, and don't save yet.
+- **Search**: type a title, an issue number or both, such as `new mutants 4`. Quick results appear under the search box with whether you own each one; use the arrow keys and Enter, or open all results on the search page, grouped by run.
 - Search, filters and the view are kept in the address, so going back returns you to the same place.
 - A "Skip to content" link for keyboard users, and a visible focus ring on every control.
 - A clear message with **Try again** when a page can't load or a save fails.
