@@ -15,8 +15,6 @@ export type CatalogSeries = {
   rangeLabel: string;
   publisher: string;
   issueCount: number;
-  planningNote: string;
-  sourceNote: string;
   issues: CatalogIssue[];
 };
 
@@ -27,8 +25,6 @@ export const catalog: CatalogSeries[] = [
     rangeLabel: "2019-2022",
     publisher: "Marvel",
     issueCount: 33,
-    planningNote: "Fully loaded with official primary issue covers for the run.",
-    sourceNote: "Verified from Marvel's official issue pages.",
     issues: newMutantsIssues
   },
   {
@@ -37,8 +33,6 @@ export const catalog: CatalogSeries[] = [
     rangeLabel: "2020-2022",
     publisher: "Image",
     issueCount: 8,
-    planningNote: "Fully loaded with official release covers and published dates.",
-    sourceNote: "Verified from Image Comics release pages.",
     issues: aManAmongYeIssues
   }
 ];
