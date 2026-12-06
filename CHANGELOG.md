@@ -13,6 +13,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Tests for the search API and for saving marks, the 0.3.0 import and the theme, including invalid input.
 - An app icon, so browsers show it in the tab instead of asking for a missing one.
 
+### Changed
+
+- CI also runs on every push to a `release/` working branch, not only on pull requests and `main`.
+
 ## [0.5.0] - 2026-12-06
 
 ### Added
