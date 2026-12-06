@@ -9,7 +9,7 @@ import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 
 import * as schema from "./schema";
 
-type Db = BetterSQLite3Database<typeof schema>;
+type Db = BetterSQLite3Database<typeof schema> & { $client: Database.Database };
 
 const globalForDb = globalThis as unknown as { db?: Db };
 
@@ -24,6 +24,11 @@ function openDb(): Db {
   const db = drizzle(sqlite, { schema });
   migrate(db, { migrationsFolder: path.join(projectRoot, "src", "db", "migrations") });
   return db;
+}
+
+export function closeDb() {
+  globalForDb.db?.$client.close();
+  globalForDb.db = undefined;
 }
 
 export function getDb(): Db {

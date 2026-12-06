@@ -38,9 +38,11 @@ export function writeIssueStatus(seriesId: string, issueNumber: number, status: 
 }
 
 export function importIssueStatuses(entries: IssueStatusEntry[]) {
-  getDb().transaction((tx) => {
+  return getDb().transaction((tx) => {
+    let inserted = 0;
     for (const entry of entries) {
-      tx.insert(issueStatuses).values(entry).onConflictDoNothing().run();
+      inserted += tx.insert(issueStatuses).values(entry).onConflictDoNothing().run().changes;
     }
+    return { inserted, skipped: entries.length - inserted };
   });
 }

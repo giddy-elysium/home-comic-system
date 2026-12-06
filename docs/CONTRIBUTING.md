@@ -4,7 +4,7 @@
 
 1. Create a branch from `main`.
 2. Make the change, and add an entry under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md).
-3. Run `npm run lint`, `npm run typecheck` and `npm run build`.
+3. Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Tests live in `tests/` and use temporary databases, never `data/collection.db`.
 4. Open a pull request. CI runs the same checks and also checks the pull request title.
 5. Squash-merge once CI passes. The pull request title becomes the commit message on `main`.
 

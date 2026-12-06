@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Contributing guide in `docs/CONTRIBUTING.md`, covering pull request titles, the changelog and releasing.
 - Pull request titles are checked for a Keep a Changelog type.
 - Pushing a version tag creates a GitHub Release with that version's changelog notes.
+- Automated tests check that saved marks survive upgrades and that moving marks from the browser never overwrites what is already saved. They run in CI with `npm test`.
 
 ### Changed
 
@@ -38,6 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - `npm ci` failed on Windows without Visual Studio build tools, because the SQLite driver had to be compiled. It now installs a ready-made build.
 - The production build warned that the whole project was being traced, because of how the database path was worked out.
 - A deprecated package (`whatwg-encoding`) is no longer installed.
+- Moving marks from the browser no longer stops at the first unreadable entry. Each entry is checked on its own, and the result counts what was added, what was already saved and what was skipped.
 
 ## [0.3.0] - 2026-12-05
 
