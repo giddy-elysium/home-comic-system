@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
 ### Added
 
 - Dependabot checks weekly for npm package and GitHub Actions updates. It skips major versions of `@types/node`, which must match the Node.js version the app runs on, of TypeScript and ESLint until Next.js supports their new major versions, and of better-sqlite3 until version 13 ships ready-made Windows builds.
@@ -90,7 +92,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Import of a League of Comic Geeks pull list through the API.
 - Script to download issue and cover data from publisher sites.
 
-[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/giddy-elysium/home-comic-system/releases/tag/v0.1.0
