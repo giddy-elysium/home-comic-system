@@ -3,8 +3,8 @@ import "server-only";
 import { and, eq } from "drizzle-orm";
 
 import type { CollectionState, IssueStatus, IssueStatusEntry } from "@/lib/collection";
-import { getDb } from "@/lib/db";
-import { issueStatuses } from "@/lib/db/schema";
+import { getDb } from "@/db";
+import { issueStatuses } from "@/db/schema";
 
 export function readCollection(): CollectionState {
   const state: CollectionState = {};

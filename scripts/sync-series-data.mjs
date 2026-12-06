@@ -3,7 +3,7 @@ import path from "node:path";
 
 import * as cheerio from "cheerio";
 
-const outputDir = path.join(process.cwd(), "data", "catalog");
+const outputDir = path.join(process.cwd(), "src", "db", "seed", "catalog");
 
 async function fetchText(url) {
   const response = await fetch(url, {

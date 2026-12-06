@@ -33,15 +33,15 @@ Each issue has at most one row; the primary key is `series_id` and `issue_number
 
 ## Changing the schema
 
-The schema is defined in TypeScript in `lib/db/schema.ts`, using [Drizzle ORM](https://orm.drizzle.team/).
+The schema is defined in TypeScript in `src/db/schema.ts`, using [Drizzle ORM](https://orm.drizzle.team/).
 
-1. Edit `lib/db/schema.ts`.
+1. Edit `src/db/schema.ts`.
 2. Generate a migration, giving it a short descriptive name:
 
    ```bash
    npm run db:generate -- --name add_issue_notes
    ```
 
-3. Commit the new files in `drizzle/` together with the schema change.
+3. Commit the new files in `src/db/migrations/` together with the schema change.
 
 The app applies any new migrations automatically when it starts, so there is no separate migrate step.

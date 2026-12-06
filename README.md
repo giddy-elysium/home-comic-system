@@ -10,7 +10,7 @@
 
 Comic Collection Portal is a comic collection workspace focused on helping track owned issues, spot gaps in a run, and guide future back-issue hunting.
 
-This first scaffold centers on a compact single-screen experience for `New Mutants (2019-2022)`, with official primary cover images, quick status marking, and a structure that can grow into profile syncing, marketplace discovery, and collection intelligence.
+Browse series with their covers, mark each issue as owned or wanted, and see your progress through each run. Your collection is stored in a local SQLite database.
 
 ## Getting Started
 
@@ -38,7 +38,7 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm run lint` | Check the code with ESLint |
 | `npm run typecheck` | Check TypeScript types |
 | `npm run sync:series` | Refresh series data from the publishers' sites |
-| `npm run db:generate` | Create a database migration after changing `lib/db/schema.ts` |
+| `npm run db:generate` | Create a database migration after changing `src/db/schema.ts` |
 
 CI runs `lint`, `typecheck` and `build` on every pull request.
 
@@ -48,7 +48,7 @@ Copy `.env.example` to `.env.local` to override settings. The only setting today
 
 ### Refreshing series data
 
-Issue and cover data for the supported series is committed in `data/catalog/`. To re-download it from the publishers' sites:
+Issue and cover data for the supported series is committed in `src/db/seed/catalog/`. To re-download it from the publishers' sites:
 
 ```bash
 npm run sync:series
@@ -58,39 +58,13 @@ npm run sync:series
 
 See [docs/](docs/README.md) for how the app is organised and how the database works.
 
-## Current Direction
+## Roadmap
 
-- one-screen collection portal with a darker developer-tool visual style
-- full `New Mutants (2019-2022)` run loaded with primary covers
-- issue-level status tracking for owned and wanted books
-- groundwork for future collection sync and marketplace lookup
+Planned work is tracked on the [roadmap board](https://github.com/users/giddy-elysium/projects/2), with one [milestone](https://github.com/giddy-elysium/home-comic-system/milestones) per version.
 
-## Future Shape
+## Contributing
 
-- import League of Comic Geeks pull lists into the collection
-- identify missing issues across runs automatically
-- link out to marketplaces to hunt for missing issues
-- build a smarter collector dashboard around runs, gaps, and cover data
-
-## Changelog and Commits
-
-Notable changes are recorded in [CHANGELOG.md](CHANGELOG.md), following [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-- Add each change to the `Unreleased` section in the same pull request as the change, written for people using the app rather than as a copy of the commit log.
-- On release, rename `Unreleased` to the new version and date (`## [x.y.z] - YYYY-MM-DD`), and tag the release `vx.y.z`.
-
-Commit messages and pull request titles start with one of the same six change types:
-
-| Type | Use for |
-| --- | --- |
-| `Added` | New features |
-| `Changed` | Changes to existing behaviour |
-| `Deprecated` | Features that will be removed soon |
-| `Removed` | Features that have been removed |
-| `Fixed` | Bug fixes |
-| `Security` | Vulnerability fixes |
-
-For example: `Fixed: saved issue marks wiped on page load in dev mode`. When a commit covers more than one type, use the main one in the subject and list the rest in the body.
+Pull request titles and commit messages start with a [Keep a Changelog](https://keepachangelog.com/en/2.0.0/) change type, such as `Added:` or `Fixed:`, and every change gets a [changelog](CHANGELOG.md) entry. See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for the workflow and how to release.
 
 ## License
 

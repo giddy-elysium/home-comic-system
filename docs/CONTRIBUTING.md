@@ -1,0 +1,48 @@
+# Contributing
+
+## Workflow
+
+1. Create a branch from `main`.
+2. Make the change, and add an entry under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md).
+3. Run `npm run lint`, `npm run typecheck` and `npm run build`.
+4. Open a pull request. CI runs the same checks and also checks the pull request title.
+5. Squash-merge once CI passes. The pull request title becomes the commit message on `main`.
+
+## Pull request titles and commit messages
+
+Titles and commit messages start with one of the six [Keep a Changelog](https://keepachangelog.com/en/2.0.0/) change types:
+
+| Type | Use for |
+| --- | --- |
+| `Added` | New features |
+| `Changed` | Changes to existing behaviour |
+| `Deprecated` | Features that will be removed soon |
+| `Removed` | Features that have been removed |
+| `Fixed` | Bug fixes |
+| `Security` | Vulnerability fixes |
+
+For example: `Fixed: saved issue marks wiped on page load in dev mode`. When a change covers more than one type, use the main one in the title and list the others in the body.
+
+## Changelog
+
+[CHANGELOG.md](../CHANGELOG.md) follows [Keep a Changelog 2.0.0](https://keepachangelog.com/en/2.0.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+- Write each entry for people using the app, not as a copy of the commit log.
+- Mark breaking changes with **Breaking:**.
+
+## Releasing
+
+1. In `package.json`, set `version` to the new version.
+2. In `CHANGELOG.md`:
+   - rename `Unreleased` to `## [x.y.z] - YYYY-MM-DD`
+   - add a new empty `Unreleased` section above it
+   - update the comparison links at the bottom
+3. Merge the release pull request.
+4. Tag the release on `main`:
+
+   ```bash
+   git tag -a vx.y.z -m "x.y.z"
+   git push origin vx.y.z
+   ```
+
+Pushing the tag creates a GitHub Release, using that version's changelog section as its notes.
