@@ -11,7 +11,7 @@ export default function NotFound() {
         search instead.
       </p>
       <div className="mt-5 flex gap-3">
-        <Link href="/" className={buttonVariants({ variant: "secondary" })}>
+        <Link href="/collection" className={buttonVariants({ variant: "secondary" })}>
           Go to your collection
         </Link>
       </div>

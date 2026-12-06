@@ -18,14 +18,14 @@ const setIssueStatusInput = z
 export async function setIssueStatus(input: z.input<typeof setIssueStatusInput>) {
   const { seriesId, issueNumber, status } = setIssueStatusInput.parse(input);
   writeIssueStatus(seriesId, issueNumber, status);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }
 
 export async function importBrowserMarks(raw: string) {
   const { entries, rejected } = parseBrowserMarks(raw);
   const { inserted, skipped } = importIssueStatuses(entries);
   if (inserted > 0) {
-    revalidatePath("/");
+    revalidatePath("/", "layout");
   }
   return { inserted, skipped, rejected };
 }

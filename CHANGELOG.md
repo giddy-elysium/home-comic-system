@@ -10,12 +10,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 - A new look with light and dark themes, which follow your system setting. Headings use Source Serif 4 and text uses Inter.
 - A top bar on every page with Collection, Wishlist (with a count of what you want), Add, a search box and Settings. Press `/` anywhere to search. Wishlist, Add, search and Settings open a "can't find that page" message until their screens are built.
+- **Collection** (`/collection`): every run as a shelf of covers with its progress, or as a list of what you own and want. Filter by publisher.
+- **Run pages** (such as `/runs/new-mutants`): every issue in the run, filtered to all, missing, owned or wanted, with owned and wanted buttons on each issue.
+- **Issue pages** (such as `/runs/new-mutants/issues/4`): the cover, owned and wanted, and links to the issues either side. Covers, copies and reading are shown as a preview of what's coming, and don't save yet.
+- Search, filters and the view are kept in the address, so going back returns you to the same place.
 - A "Skip to content" link for keyboard users, and a visible focus ring on every control.
 - A clear message with **Try again** when a page can't load or a save fails.
 - Each CI run shows the number of tests and how much code they cover in its summary. The run fails if coverage drops below the minimum. `npm run test:coverage` runs the same check locally.
 
 ### Changed
 
+- The app opens on your collection at `/collection`. The single dashboard page is replaced by the Collection, Run and Issue pages.
 - Covers are shown whole, whatever their shape, instead of being cropped.
 - Owned and Wanted are now labels you can read at a glance, and the buttons show which one is on.
 - Only better-sqlite3 and esbuild may run install scripts. They are listed in `allowScripts` in `package.json`, ready for when npm starts blocking unapproved scripts.

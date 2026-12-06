@@ -13,7 +13,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
         <Button variant="primary" onClick={reset}>
           Try again
         </Button>
-        <Link href="/" className={buttonVariants({ variant: "secondary" })}>
+        <Link href="/collection" className={buttonVariants({ variant: "secondary" })}>
           Go to your collection
         </Link>
       </div>

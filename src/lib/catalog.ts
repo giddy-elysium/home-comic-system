@@ -48,3 +48,22 @@ export function isCatalogIssue(seriesId: string, issueNumber: number) {
     (series) => series.id === seriesId && series.issues.some((issue) => issue.issueNumber === issueNumber)
   );
 }
+
+export function findSeries(seriesId: string) {
+  return catalog.find((series) => series.id === seriesId);
+}
+
+export function findIssue(seriesId: string, issueKey: string) {
+  const series = findSeries(seriesId);
+  if (!series || !/^\d+$/.test(issueKey)) return undefined;
+
+  const index = series.issues.findIndex((issue) => issue.issueNumber === Number(issueKey));
+  if (index === -1) return undefined;
+
+  return {
+    series,
+    issue: series.issues[index],
+    previous: series.issues[index - 1],
+    next: series.issues[index + 1]
+  };
+}

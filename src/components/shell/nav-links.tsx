@@ -3,21 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { sectionFor } from "@/lib/sections";
 import { cn } from "@/lib/utils";
-
-export function sectionFor(pathname: string) {
-  if (pathname === "/wishlist" || pathname.startsWith("/wishlist/")) return "wishlist";
-  if (pathname === "/add" || pathname === "/runs/new" || /^\/runs\/[^/]+\/issues\/new$/.test(pathname)) return "add";
-  if (pathname === "/" || pathname.startsWith("/collection") || pathname.startsWith("/runs/") || pathname.startsWith("/copies/")) {
-    return "collection";
-  }
-  return null;
-}
 
 export function NavLinks({ wantedCount }: { wantedCount: number }) {
   const current = sectionFor(usePathname());
   const links = [
-    { section: "collection", href: "/", label: "Collection" },
+    { section: "collection", href: "/collection", label: "Collection" },
     { section: "wishlist", href: "/wishlist", label: "Wishlist" },
     { section: "add", href: "/add", label: "Add" }
   ] as const;

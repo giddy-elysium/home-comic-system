@@ -13,7 +13,7 @@ export function TopBar({ wantedCount }: { wantedCount: number }) {
       >
         Skip to content
       </a>
-      <Link href="/" className="font-display text-[24px] leading-none font-semibold italic">
+      <Link href="/collection" className="font-display text-[24px] leading-none font-semibold italic">
         Comic Collection
       </Link>
       <NavLinks wantedCount={wantedCount} />
