@@ -11,6 +11,7 @@ Comic Collection Portal is a single-page [Next.js](https://nextjs.org/) app (App
 | `src/lib/` | Shared logic: the series catalog (`catalog.ts`), collection types and helpers (`collection.ts`), and reading and writing marks (`collection-store.ts`). |
 | `src/db/` | The database: connection (`index.ts`), schema (`schema.ts`), migrations (`migrations/`) and series seed data (`seed/catalog/`). |
 | `scripts/` | Developer tools, such as refreshing series data from publisher sites. |
+| `tests/` | Automated tests (`npm test`) and their fixtures. Tests run against temporary databases. |
 | `docs/` | This documentation. |
 | `data/` | Your collection database (`collection.db`). Created automatically and ignored by git. |
 
