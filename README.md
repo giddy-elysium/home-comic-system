@@ -39,7 +39,7 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm run typecheck` | Check TypeScript types |
 | `npm test` | Run the automated tests against temporary databases |
 | `npm run test:coverage` | Run the tests and check code coverage against the minimums |
-| `npm run test:pages` | After `npm run build`, open every page in Chrome, in light and dark, and check it for accessibility problems |
+| `npm run test:pages` | After `npm run build`, open every page in Chrome, in light and dark, check it for accessibility problems, and click through the four main journeys |
 | `npm run sync:series` | Refresh series data from the publishers' sites |
 | `npm run db:generate` | Create a database migration after changing `src/db/schema.ts` |
 

@@ -22,6 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - A "Skip to content" link for keyboard users, and a visible focus ring on every control.
 - A clear message with **Try again** when a page can't load or a save fails.
 - Accessibility checks with axe, the engine Lighthouse uses. `npm test` checks each component, and `npm run test:pages` opens every page in Chrome, in light and dark. CI runs both.
+- Journey tests click through the four main flows (check whether I own a book, browse and pick something to read, complete a run, add my first comics) and check that back returns to the same place.
+- [Contributing](docs/CONTRIBUTING.md) lists the tests each kind of change needs.
 - Each CI run shows the number of tests and how much code they cover in its summary. The run fails if coverage drops below the minimum. `npm run test:coverage` runs the same check locally.
 
 ### Changed

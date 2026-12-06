@@ -4,9 +4,22 @@
 
 1. Create a branch from `main`.
 2. Make the change, and add an entry under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md).
-3. Run `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `npm run build` and `npm run test:pages`. Coverage must stay at or above 90% of lines, 85% of branches and 90% of functions. Tests live in `tests/` and use temporary databases, never `data/collection.db`. Component tests render each component and check it with axe, the accessibility engine Lighthouse uses. Page tests in `e2e/` do the same for every page in Chrome, in light and dark.
+3. Run `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `npm run build` and `npm run test:pages`. Coverage must stay at or above 90% of lines, 85% of branches and 90% of functions. Tests live in `tests/` and use temporary databases, never `data/collection.db`. Component tests render each component and check it with axe, the accessibility engine Lighthouse uses. Page tests in `e2e/` do the same for every page in Chrome, in light and dark, and click through the four Page Map flows.
 4. Open a pull request, and link its issue with `Closes #123`. CI runs the same checks as the `build` job, and the `check` job checks the pull request title.
 5. Squash-merge once CI passes. `build` and `check` are required checks: GitHub blocks the merge until both pass. The pull request title becomes the commit message on `main`.
+
+## Tests
+
+A change isn't done until it brings the tests for what it changes:
+
+| The change | Tests it adds | Where |
+| --- | --- | --- |
+| Logic in `src/lib` | Unit tests, including bad input | `tests/` |
+| A database table, column or migration | Tests against a temporary database, including upgrading a copy of the previous version's data | `tests/` |
+| A server action or an `/api` route | Tests that it saves or returns the right thing and rejects invalid input | `tests/` |
+| A shared component | What it does and how it is announced, checked with axe | `tests/components.test.tsx` |
+| A page | Add its URL to the page checks | `e2e/accessibility.spec.ts` |
+| A step in one of the [Page Map](https://github.com/giddy-elysium/home-comic-system/wiki/Page-Map) flows | Update the journey | `e2e/journeys.spec.ts` |
 
 ## Issues
 

@@ -47,6 +47,6 @@ body:
     id: verification
     attributes:
       label: Verification
-      description: The fixtures, screens, commands or measurements that show the issue is ready to close.
+      description: The fixtures, screens, commands or measurements that show the issue is ready to close, and the tests it adds (see Tests in docs/CONTRIBUTING.md).
     validations:
       required: true

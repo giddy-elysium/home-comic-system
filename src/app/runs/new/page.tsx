@@ -14,7 +14,7 @@ export default async function NewRunPage({ searchParams }: Props) {
       title="Add a series"
       intro="A run the catalogue doesn't know yet. If a run with the same title and start year exists, you'll be taken to it instead."
       submitLabel="Add series and continue"
-      cancelHref="/add"
+      cancelHref={title ? `/add?q=${encodeURIComponent(title)}` : "/add"}
     >
       <Field label="Publisher">
         <Select defaultValue="">
