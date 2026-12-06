@@ -80,4 +80,4 @@ Pull request titles and commit messages start with a [Keep a Changelog](https://
 
 ## License
 
-This project is released under the MIT License.
+Copyright (c) 2026 Desmond Collins. Released under the [MIT License](LICENSE).

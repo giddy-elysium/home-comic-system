@@ -2,6 +2,20 @@
   "name": "comic-collection-portal",
   "version": "0.4.0",
   "private": true,
+  "description": "A home comic collection app: see what you own, what you want and what's missing from each run.",
+  "author": {
+    "name": "Desmond Collins",
+    "url": "https://github.com/giddy-elysium"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/giddy-elysium/home-comic-system#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giddy-elysium/home-comic-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/giddy-elysium/home-comic-system/issues"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -46,11 +60,6 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   },
-  "engines": {
-    "node": ">=24.13.1",
-    "npm": ">=11.8.0"
-  },
-  "packageManager": "npm@11.8.0",
   "overrides": {
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.25.0"
@@ -60,5 +69,18 @@
   "allowScripts": {
     "better-sqlite3": true,
     "esbuild": true
-  }
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=24.13.1",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": ">=11.8.0",
+      "onFail": "error"
+    }
+  },
+  "packageManager": "npm@11.8.0"
 }

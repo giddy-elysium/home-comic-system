@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Changed
 
+- `package.json` names the author, licence and repository, and states the Node and npm versions in `devEngines`, so `npm install` stops with a clear message on an older version.
 - The app opens on your collection at `/collection`. The single dashboard page is replaced by the Collection, Run and Issue pages.
 - Covers are shown whole, whatever their shape, instead of being cropped.
 - Owned and Wanted are now labels you can read at a glance, and the buttons show which one is on.
