@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Each CI run shows the number of tests and how much code they cover in its summary. The run fails if coverage drops below the minimum. `npm run test:coverage` runs the same check locally.
+
+### Changed
+
+- Only better-sqlite3 and esbuild may run install scripts. They are listed in `allowScripts` in `package.json`, ready for when npm starts blocking unapproved scripts.
+- CI no longer sends Next.js usage telemetry.
+
 ## [0.4.0] - 2026-12-06
 
 ### Added

@@ -12,6 +12,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,5 +32,22 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      - name: Test with coverage
+        run: |
+          set -o pipefail
+          npm run test:coverage 2>&1 | tee test-output.txt
+      - name: Summarise tests
+        if: ${{ !cancelled() }}
+        run: |
+          count() { grep -oP "ℹ $1 \K[0-9]+" test-output.txt | tail -1; }
+          IFS='|' read -r _ lines branches funcs _ < <(grep 'ℹ all files' test-output.txt | tail -1)
+          {
+            echo "### Tests"
+            echo
+            echo "| Tests | Passed | Failed | Lines | Branches | Functions |"
+            echo "| --- | --- | --- | --- | --- | --- |"
+            echo "| $(count tests) | $(count pass) | $(count fail) | ${lines// /}% | ${branches// /}% | ${funcs// /}% |"
+            echo
+            echo "Coverage counts the files the tests load (database and collection logic). Minimums: 90% lines, 85% branches, 90% functions."
+          } >> "$GITHUB_STEP_SUMMARY"
       - run: npm run build
