@@ -39,10 +39,11 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm run typecheck` | Check TypeScript types |
 | `npm test` | Run the automated tests against temporary databases |
 | `npm run test:coverage` | Run the tests and check code coverage against the minimums |
+| `npm run test:pages` | After `npm run build`, open every page in Chrome, in light and dark, and check it for accessibility problems |
 | `npm run sync:series` | Refresh series data from the publishers' sites |
 | `npm run db:generate` | Create a database migration after changing `src/db/schema.ts` |
 
-CI runs `lint`, `typecheck`, `test:coverage` and `build` on every pull request, and shows the test count and coverage in the run summary.
+CI runs `lint`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count and coverage in the run summary.
 
 ### Optional configuration
 

@@ -23,9 +23,10 @@ export function BoughtButton({ seriesId, issueNumber, label }: { seriesId: strin
 
   return (
     <div className="flex flex-col items-start gap-1.5">
-      <Button variant="primary" onClick={save} disabled={saving} aria-label={`I bought ${label}`}>
+      <Button variant="primary" onClick={save} disabled={saving}>
         <ShoppingBag aria-hidden className="size-4" />
         {saving ? "Saving…" : "I bought it"}
+        <span className="sr-only"> for {label}</span>
       </Button>
       {failed && (
         <p role="alert" className="flex items-center gap-1.5 text-label leading-tight font-semibold text-danger">

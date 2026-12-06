@@ -78,6 +78,7 @@ export function SearchBox() {
     <form
       ref={container}
       role="search"
+      aria-label="Search runs and issues"
       className="relative ml-auto"
       onSubmit={(event) => {
         event.preventDefault();

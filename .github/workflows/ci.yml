@@ -48,6 +48,8 @@ jobs:
             echo "| --- | --- | --- | --- | --- | --- |"
             echo "| $(count tests) | $(count pass) | $(count fail) | ${lines// /}% | ${branches// /}% | ${funcs// /}% |"
             echo
-            echo "Coverage counts the files the tests load (database and collection logic). Minimums: 90% lines, 85% branches, 90% functions."
+            echo "Coverage counts the files the tests load (database, collection logic and components). Minimums: 90% lines, 85% branches, 90% functions."
           } >> "$GITHUB_STEP_SUMMARY"
       - run: npm run build
+      - name: Check every page for accessibility problems
+        run: npm run test:pages

@@ -25,7 +25,7 @@ export default async function AddPage({ searchParams }: Props) {
       <h1 className="font-display text-display font-semibold">Add a comic</h1>
       <p className="mt-2 text-muted">Start by finding the run in the catalogue, so nothing is added twice.</p>
 
-      <form action="/add" role="search" className="mt-6 flex gap-3">
+      <form action="/add" role="search" aria-label="Find a run in the catalogue" className="mt-6 flex gap-3">
         <label className="flex-1">
           <span className="sr-only">Find a run</span>
           <TextInput name="q" type="search" defaultValue={query} placeholder="Title, publisher or year" autoFocus />

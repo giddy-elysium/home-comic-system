@@ -4,7 +4,7 @@
 
 1. Create a branch from `main`.
 2. Make the change, and add an entry under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md).
-3. Run `npm run lint`, `npm run typecheck`, `npm run test:coverage` and `npm run build`. Coverage must stay at or above 90% of lines, 85% of branches and 90% of functions. Tests live in `tests/` and use temporary databases, never `data/collection.db`.
+3. Run `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `npm run build` and `npm run test:pages`. Coverage must stay at or above 90% of lines, 85% of branches and 90% of functions. Tests live in `tests/` and use temporary databases, never `data/collection.db`. Component tests render each component and check it with axe, the accessibility engine Lighthouse uses. Page tests in `e2e/` do the same for every page in Chrome, in light and dark.
 4. Open a pull request, and link its issue with `Closes #123`. CI runs the same checks as the `build` job, and the `check` job checks the pull request title.
 5. Squash-merge once CI passes. `build` and `check` are required checks: GitHub blocks the merge until both pass. The pull request title becomes the commit message on `main`.
 
