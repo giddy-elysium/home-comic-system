@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Added
 
-- Dependabot checks weekly for npm package and GitHub Actions updates. It skips major versions of `@types/node`, which must match the Node.js version the app runs on, and of TypeScript and ESLint until Next.js supports their new major versions.
+- Dependabot checks weekly for npm package and GitHub Actions updates. It skips major versions of `@types/node`, which must match the Node.js version the app runs on, of TypeScript and ESLint until Next.js supports their new major versions, and of better-sqlite3 until version 13 ships ready-made Windows builds.
 - README badges for CI status, version, license, Node.js, Next.js and Dependabot.
 - `DATABASE_PATH` setting to choose where the collection database is stored.
 - Documentation in `docs/` covering the app's architecture and database.
