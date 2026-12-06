@@ -57,11 +57,20 @@ npm run sync:series
 
 ## Documentation
 
-See [docs/](docs/README.md) for how the app is organised and how the database works.
+The design lives in the [wiki](https://github.com/giddy-elysium/home-comic-system/wiki):
+
+- [Current architecture](https://github.com/giddy-elysium/home-comic-system/wiki/Current-Architecture): how the app works today, and its known limits.
+- [Target architecture](https://github.com/giddy-elysium/home-comic-system/wiki/Target-Architecture): where the code is heading.
+- [Data model](https://github.com/giddy-elysium/home-comic-system/wiki/Data-Model): series, issues, editions, copies, the wishlist and reading status.
+- [Architecture decisions](https://github.com/giddy-elysium/home-comic-system/wiki/Architecture-Decisions): what was decided, and why.
+
+Docs that must match your checked-out version stay in [docs/](docs/README.md): the [database guide](docs/database.md) and the [contributing guide](docs/CONTRIBUTING.md).
 
 ## Roadmap
 
-Planned work is tracked on the [roadmap board](https://github.com/users/giddy-elysium/projects/2), with one [milestone](https://github.com/giddy-elysium/home-comic-system/milestones) per version.
+- [Roadmap](https://github.com/giddy-elysium/home-comic-system/wiki/Roadmap): each milestone's outcome, and what blocks each release. Milestones are named after the version they ship as.
+- [Project board](https://github.com/users/giddy-elysium/projects/2): Backlog, Ready, In Progress, Review and Done.
+- [Ready issues](https://github.com/users/giddy-elysium/projects/2/views/1?filterQuery=status%3AReady): where to start.
 
 ## Contributing
 

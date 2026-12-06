@@ -6,15 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
 ### Added
 
-- Dependabot checks weekly for npm package and GitHub Actions updates. It skips major versions of `@types/node`, which must match the Node.js version the app runs on, and of TypeScript and ESLint until Next.js supports their new major versions.
+- Dependabot checks weekly for npm package and GitHub Actions updates. It skips major versions of `@types/node`, which must match the Node.js version the app runs on, of TypeScript and ESLint until Next.js supports their new major versions, and of better-sqlite3 until version 13 ships ready-made Windows builds.
 - README badges for CI status, version, license, Node.js, Next.js and Dependabot.
 - `DATABASE_PATH` setting to choose where the collection database is stored.
-- Documentation in `docs/` covering the app's architecture and database.
+- Documentation: design, data model, decisions and roadmap in the [wiki](https://github.com/giddy-elysium/home-comic-system/wiki), and guides to the database and contributing in `docs/`.
 - `npm run sync:series` to refresh series data.
 - Contributing guide in `docs/CONTRIBUTING.md`, covering pull request titles, the changelog and releasing.
-- Pull request titles are checked for a Keep a Changelog type.
+- Pull request titles are checked for a Keep a Changelog type. Pull requests can only merge into `main` once CI and the title check pass.
+- An issue form that asks for the user story, problem, scope, acceptance criteria and verification.
 - Pushing a version tag creates a GitHub Release with that version's changelog notes.
 - Automated tests check that saved marks survive upgrades and that moving marks from the browser never overwrites what is already saved. They run in CI with `npm test`.
 
@@ -89,7 +92,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Import of a League of Comic Geeks pull list through the API.
 - Script to download issue and cover data from publisher sites.
 
-[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/giddy-elysium/home-comic-system/releases/tag/v0.1.0

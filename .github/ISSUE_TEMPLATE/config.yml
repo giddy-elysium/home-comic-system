@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Roadmap
+    url: https://github.com/giddy-elysium/home-comic-system/wiki/Roadmap
+    about: Check the milestones and existing issues before filing a new one.

@@ -1,0 +1,52 @@
+name: Plan a change
+description: A problem to solve or an outcome to deliver, written so it can be prioritised and verified.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in plain English. Use a title that describes the problem or outcome, such as "See which cover I own before buying another". Keep each section as short as the work allows.
+  - type: textarea
+    id: story
+    attributes:
+      label: User story or objective
+      description: Who needs what, and in which situation. For engineering work, state the objective directly.
+      placeholder: As a collector standing in a comic shop, I want to check the exact cover I own so I can decide whether to buy the copy in my hand.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What happens today, where the friction is, and the evidence. Mark anything still to verify.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this is worth doing
+      description: The decision it makes easier, the failure it prevents, or the feature it enables.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and dependencies
+      description: What this issue delivers, what it doesn't, and the issues it depends on (use "Blocked by #123").
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Observable behaviour, including an edge case or failure path. For performance work, say what to measure, under which conditions, and how.
+      value: |
+        - [ ] **Given** …, **when** …, **then** …
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification
+      description: The fixtures, screens, commands or measurements that show the issue is ready to close.
+    validations:
+      required: true
