@@ -13,7 +13,7 @@ export function PreviewBadge({ className }: { className?: string }) {
   );
 }
 
-export function PreviewSection({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
+export function PreviewSection({ title, note, children, actions }: { title: string; note: string; children: React.ReactNode; actions?: React.ReactNode }) {
   return (
     <section className="mt-10" aria-label={`${title} (preview)`}>
       <div className="flex items-center gap-3">
@@ -24,6 +24,7 @@ export function PreviewSection({ title, note, children }: { title: string; note:
       <div className="mt-4" inert>
         {children}
       </div>
+      {actions && <div className="mt-4 flex gap-3">{actions}</div>}
     </section>
   );
 }

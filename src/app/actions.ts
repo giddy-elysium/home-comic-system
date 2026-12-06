@@ -1,11 +1,13 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { z } from "zod";
 
 import { parseBrowserMarks } from "@/lib/browser-import";
 import { isCatalogIssue } from "@/lib/catalog";
 import { importIssueStatuses, writeIssueStatus } from "@/lib/collection-store";
+import { themeCookie, themes } from "@/lib/theme";
 
 const setIssueStatusInput = z
   .object({
@@ -28,4 +30,12 @@ export async function importBrowserMarks(raw: string) {
     revalidatePath("/", "layout");
   }
   return { inserted, skipped, rejected };
+}
+
+export async function setTheme(input: unknown) {
+  const theme = z.enum(themes).parse(input);
+  const store = await cookies();
+  if (theme === "system") store.delete(themeCookie);
+  else store.set(themeCookie, theme, { maxAge: 60 * 60 * 24 * 365, sameSite: "lax", path: "/" });
+  revalidatePath("/", "layout");
 }

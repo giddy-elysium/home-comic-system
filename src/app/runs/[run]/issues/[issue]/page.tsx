@@ -5,7 +5,7 @@ import { connection } from "next/server";
 
 import { IssueStatusControl } from "@/components/collection/issue-status-control";
 import { Breadcrumbs } from "@/components/shell/breadcrumbs";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { CoverImage } from "@/components/ui/cover-image";
 import { PreviewSection } from "@/components/ui/preview";
 import { StatusLabel } from "@/components/ui/status-label";
@@ -82,7 +82,20 @@ export default async function IssuePage({ params }: Props) {
             </div>
           </PreviewSection>
 
-          <PreviewSection title="Your copies" note="One row per copy you own, with its grade, certificate and box. Sample data.">
+          <PreviewSection
+            title="Your copies"
+            note="One row per copy you own, with its grade, certificate and box. Sample data."
+            actions={
+              <>
+                <Link href={`${runHref}/issues/${issue.issueNumber}/copies/new`} className={buttonVariants({ variant: "primary" })}>
+                  Add a copy
+                </Link>
+                <Link href="/copies/sample" className={buttonVariants()}>
+                  Edit the sample copy
+                </Link>
+              </>
+            }
+          >
             <table className="w-full max-w-[720px] border-collapse rounded-control bg-surface text-small">
               <thead>
                 <tr className="caption border-b border-border text-left">
@@ -103,9 +116,6 @@ export default async function IssuePage({ params }: Props) {
                 </tr>
               </tbody>
             </table>
-            <Button variant="primary" className="mt-4">
-              Add a copy
-            </Button>
           </PreviewSection>
 
           <PreviewSection title="Reading" note="Read or unread and a rating, separate from owning it.">
