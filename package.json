@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --import tsx --conditions=react-server --test \"tests/**/*.test.ts\"",
+    "test:coverage": "node --import tsx --conditions=react-server --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=90 --test \"tests/**/*.test.ts\"",
     "db:generate": "drizzle-kit generate",
     "sync:series": "node scripts/sync-series-data.mjs"
   },
@@ -43,5 +44,9 @@
       "esbuild": "^0.25.0"
     },
     "encoding-sniffer": "^1.0.2"
+  },
+  "allowScripts": {
+    "better-sqlite3": true,
+    "esbuild": true
   }
 }

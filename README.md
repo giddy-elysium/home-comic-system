@@ -38,10 +38,11 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm run lint` | Check the code with ESLint |
 | `npm run typecheck` | Check TypeScript types |
 | `npm test` | Run the automated tests against temporary databases |
+| `npm run test:coverage` | Run the tests and check code coverage against the minimums |
 | `npm run sync:series` | Refresh series data from the publishers' sites |
 | `npm run db:generate` | Create a database migration after changing `src/db/schema.ts` |
 
-CI runs `lint`, `typecheck`, `test` and `build` on every pull request.
+CI runs `lint`, `typecheck`, `test:coverage` and `build` on every pull request, and shows the test count and coverage in the run summary.
 
 ### Optional configuration
 
