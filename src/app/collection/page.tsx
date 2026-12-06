@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { CoverCard } from "@/components/collection/cover-card";
+import { buttonVariants } from "@/components/ui/button";
 import { CoverImage } from "@/components/ui/cover-image";
 import { PreviewBadge } from "@/components/ui/preview";
 import { Progress } from "@/components/ui/progress";
@@ -27,6 +28,8 @@ export default async function CollectionPage({ searchParams }: { searchParams: S
   const collection = readCollection();
   const publishers = [...new Set(catalog.map((series) => series.publisher))];
   const runs = catalog.filter((series) => !publisher || series.publisher === publisher);
+  const owned = countCollectionStatus(collection, "owned");
+  const wanted = countCollectionStatus(collection, "wanted");
 
   return (
     <div className="grid grid-cols-[240px_1fr] gap-12 px-12 pt-8 pb-16">
@@ -87,9 +90,20 @@ export default async function CollectionPage({ searchParams }: { searchParams: S
       <main className="min-w-0">
         <h1 className="font-display text-display font-semibold">Collection</h1>
         <p className="mt-2 text-muted">
-          {runs.length} {runs.length === 1 ? "run" : "runs"} · {countCollectionStatus(collection, "owned")} issues owned ·{" "}
-          {countCollectionStatus(collection, "wanted")} wanted
+          {runs.length} {runs.length === 1 ? "run" : "runs"} · {owned} issues owned · {wanted} wanted
         </p>
+
+        {owned + wanted === 0 && (
+          <div className="mt-6 flex items-center gap-6 rounded-control border border-dashed border-border-strong p-5">
+            <div>
+              <h2 className="text-body font-semibold">Your collection is empty</h2>
+              <p className="mt-1 text-small text-muted">Find a run, then mark the issues you own or want.</p>
+            </div>
+            <Link href="/add" className={buttonVariants({ variant: "primary", className: "ml-auto" })}>
+              Add your first comic
+            </Link>
+          </div>
+        )}
 
         <div className="mt-6 flex items-center gap-3">
           <div role="group" aria-label="View" className="inline-flex overflow-hidden rounded-control border border-border-strong bg-surface">

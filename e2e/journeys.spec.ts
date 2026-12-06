@@ -18,11 +18,12 @@ async function progress(page: Page) {
 }
 
 test("4. Add my first comics: a run not in the catalogue, then one that is", async ({ page }) => {
-  await page.goto("/collection?view=list");
-  await expect(page.getByText("Nothing owned or wanted yet")).toBeVisible();
-
-  await page.getByRole("link", { name: "Add", exact: true }).click();
+  await page.goto("/collection");
+  await page.getByRole("link", { name: "Add your first comic" }).click();
   await expect(page).toHaveURL("/add");
+  await page.goBack();
+  await expect(page).toHaveURL("/collection");
+  await page.getByRole("link", { name: "Add", exact: true }).click();
 
   await page.getByRole("searchbox", { name: "Find a run" }).fill("saga");
   await page.getByRole("button", { name: "Find" }).click();
