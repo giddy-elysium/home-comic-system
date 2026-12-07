@@ -31,13 +31,13 @@
   },
   "dependencies": {
     "@scalar/api-reference": "^1.87.0",
-    "better-sqlite3": "^12.11.1",
+    "better-sqlite3": "^13.2.0",
     "cheerio": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.88.0",
-    "next": "^16.5.0",
+    "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
@@ -57,8 +57,8 @@
     "axe-core": "^4.14.1",
     "drizzle-kit": "^0.31.11",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.0",
-    "jsdom": "^29.1.1",
+    "eslint-config-next": "^16.5.1",
+    "jsdom": "^31.0.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
@@ -70,20 +70,20 @@
     "encoding-sniffer": "^1.0.2"
   },
   "allowScripts": {
-    "better-sqlite3": true,
+    "better-sqlite3": false,
     "esbuild": true
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": ">=24.13.1",
+      "version": ">=24.23.0",
       "onFail": "error"
     },
     "packageManager": {
       "name": "npm",
-      "version": ">=11.8.0",
+      "version": ">=11.21.3",
       "onFail": "error"
     }
   },
-  "packageManager": "npm@11.8.0"
+  "packageManager": "npm@11.21.3"
 }

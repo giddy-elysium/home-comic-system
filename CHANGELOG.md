@@ -16,6 +16,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 ### Changed
 
 - CI also runs on every push to a `release/` working branch, not only on pull requests and `main`.
+- better-sqlite3 13, which includes its compiled binary for Windows, macOS and Linux. Installing no longer downloads it with the unmaintained `prebuild-install`, and no install script runs for it: `allowScripts` now denies one, because npm would otherwise try to compile it.
+- The app needs Node 24.23.0 or later and npm 11.21.3 or later, which comes with it. An older npm stops with a clear message instead of failing to compile better-sqlite3. CI uses the latest Node 24.
+- Dependabot now offers new major versions of better-sqlite3.
+- Next.js 16.5.1, jsdom 31 for the component tests, and `actions/cache` 6 in CI.
 
 ## [0.5.0] - 2026-12-06
 
