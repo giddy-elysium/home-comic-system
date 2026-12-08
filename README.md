@@ -36,6 +36,7 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm run build` | Create a production build |
 | `npm start` | Serve the production build (run `npm run build` first) |
 | `npm run lint` | Check the code with ESLint |
+| `npm run format` | Format every file with Prettier (`format:check` only checks) |
 | `npm run typecheck` | Check TypeScript types |
 | `npm test` | Run the automated tests against temporary databases |
 | `npm run test:coverage` | Run the tests and check code coverage against the minimums |
@@ -44,7 +45,7 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm run sync:series` | Refresh series data from the publishers' sites |
 | `npm run db:generate` | Create a database migration after changing `src/db/schema.ts` |
 
-CI runs `lint`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count, coverage and documented API routes in the run summary.
+CI runs `lint`, `format:check`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count, coverage and documented API routes in the run summary.
 
 The app documents its own API at `/api-docs` (also linked from Settings): every route, with requests you can try, the Server Actions and their inputs, and the outside services it uses. It works offline. The OpenAPI document is at `/api/openapi.json`, and a copy is kept in [docs/openapi.json](docs/openapi.json).
 

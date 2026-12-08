@@ -28,7 +28,9 @@
     "sync:series": "node scripts/sync-series-data.mjs",
     "test:pages": "playwright test",
     "docs:api": "node --import tsx scripts/write-openapi.ts",
-    "check:install": "node --import tsx scripts/check-install.ts"
+    "check:install": "node --import tsx scripts/check-install.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@scalar/api-reference": "^1.87.0",
@@ -59,7 +61,10 @@
     "drizzle-kit": "1.0.0-rc.6",
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.5.1",
+    "eslint-config-prettier": "^10.2.0",
     "jsdom": "^31.0.1",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"

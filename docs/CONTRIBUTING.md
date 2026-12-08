@@ -4,7 +4,7 @@
 
 1. Create a branch from `main`.
 2. Make the change, and add an entry under `Unreleased` in [CHANGELOG.md](../CHANGELOG.md).
-3. Run `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `npm run build` and `npm run test:pages`. Coverage must stay at or above 90% of lines, 85% of branches and 90% of functions. Tests live in `tests/` and use temporary databases, never `data/collection.db`. Component tests render each component and check it with axe, the accessibility engine Lighthouse uses. Page tests in `e2e/` do the same for every page in Chrome, in light and dark, and click through the four Page Map flows.
+3. Run `npm run format`, then `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `npm run build` and `npm run test:pages`. Coverage must stay at or above 90% of lines, 85% of branches and 90% of functions. Tests live in `tests/` and use temporary databases, never `data/collection.db`. Component tests render each component and check it with axe, the accessibility engine Lighthouse uses. Page tests in `e2e/` do the same for every page in Chrome, in light and dark, and click through the four Page Map flows.
 4. Open a pull request, and link its issue with `Closes #123`. CI runs the same checks as the `build` job, and the `check` job checks the pull request title.
 5. Squash-merge once CI passes. `build` and `check` are required checks: GitHub blocks the merge until both pass. The pull request title becomes the commit message on `main`.
 
@@ -20,6 +20,16 @@ A change isn't done until it brings the tests for what it changes:
 | A shared component | What it does and how it is announced, checked with axe | `tests/components.test.tsx` |
 | A page | Add its URL to the page checks | `e2e/accessibility.spec.ts` |
 | A step in one of the [Page Map](https://github.com/giddy-elysium/home-comic-system/wiki/Page-Map) flows | Update the journey | `e2e/journeys.spec.ts` |
+
+## Formatting
+
+[Prettier](https://prettier.io/) formats every file, and sorts Tailwind classes. `npm run format` formats the project, and CI runs `npm run format:check`, which fails and names each file that isn't formatted. Migrations, the seed catalogue, `docs/openapi.json` and the lock file are left as their tools write them (`.prettierignore`). `.editorconfig` and `.gitattributes` keep files in UTF-8 with LF line endings.
+
+A commit that only reformats goes in `.git-blame-ignore-revs`, so blame shows who really wrote each line. GitHub reads the file. Locally, run this once:
+
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
 
 ## Dependencies
 

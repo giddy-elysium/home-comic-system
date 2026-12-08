@@ -1,0 +1,8 @@
+src/db/migrations/
+src/db/seed/
+docs/openapi.json
+package-lock.json
+data/
+playwright-report/
+test-results/
+coverage/
