@@ -80,7 +80,8 @@
   },
   "allowScripts": {
     "better-sqlite3": false,
-    "esbuild": true
+    "esbuild": true,
+    "vue-demi": false
   },
   "devEngines": {
     "runtime": {
