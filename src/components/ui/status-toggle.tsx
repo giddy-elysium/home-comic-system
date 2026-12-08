@@ -18,15 +18,7 @@ const options = [
   { value: "wanted", label: "Wanted", Icon: Star, pressed: "bg-wanted text-on-wanted" }
 ] as const;
 
-export function StatusToggle({
-  status,
-  saving = false,
-  failed = false,
-  onChange,
-  onRetry,
-  compact = false,
-  label = "Collection status"
-}: StatusToggleProps) {
+export function StatusToggle({ status, saving = false, failed = false, onChange, onRetry, compact = false, label = "Collection status" }: StatusToggleProps) {
   return (
     <div>
       <div
@@ -57,11 +49,7 @@ export function StatusToggle({
                 isOn && pressed
               )}
             >
-              {busy ? (
-                <LoaderCircle aria-hidden className="size-3.5 animate-spin" />
-              ) : (
-                <Icon aria-hidden className="size-3.5" strokeWidth={3} />
-              )}
+              {busy ? <LoaderCircle aria-hidden className="size-3.5 animate-spin" /> : <Icon aria-hidden className="size-3.5" strokeWidth={3} />}
               {!compact && (busy ? "Saving…" : optionLabel)}
             </button>
           );

@@ -14,9 +14,15 @@ function Fields({ schema, label }: { schema: z.ZodType; label: string }) {
       <caption className="sr-only">{label}</caption>
       <thead className="caption">
         <tr className="border-b border-border">
-          <th scope="col" className="py-2 pr-4">Field</th>
-          <th scope="col" className="py-2 pr-4">Type</th>
-          <th scope="col" className="py-2">About</th>
+          <th scope="col" className="py-2 pr-4">
+            Field
+          </th>
+          <th scope="col" className="py-2 pr-4">
+            Type
+          </th>
+          <th scope="col" className="py-2">
+            About
+          </th>
         </tr>
       </thead>
       <tbody>
@@ -42,10 +48,12 @@ export default function ApiDocsPage() {
   return (
     <div className="max-w-[1100px] px-12 pt-8 pb-16">
       <section aria-labelledby="api-title">
-        <h1 id="api-title" className="font-display text-display font-semibold">API</h1>
+        <h1 id="api-title" className="font-display text-display font-semibold">
+          API
+        </h1>
         <p className="mt-2 max-w-[720px] text-muted">
-          What the app offers, what each part expects and returns, and the outside services it relies on. It&apos;s generated from the same definitions the app uses to
-          check its input, so it can&apos;t fall out of date.
+          What the app offers, what each part expects and returns, and the outside services it relies on. It&apos;s generated from the same definitions the app
+          uses to check its input, so it can&apos;t fall out of date.
         </p>
         <p className="mt-3 text-small">
           <Link href="/api/openapi.json" className="underline underline-offset-3">
@@ -70,8 +78,8 @@ export default function ApiDocsPage() {
           Server Actions
         </h2>
         <p className="mt-1 max-w-[720px] text-small text-muted">
-          How the app saves changes. Pages call these directly; they aren&apos;t addresses other programs can use. Each one checks its input against the schema below
-          and rejects anything else.
+          How the app saves changes. Pages call these directly; they aren&apos;t addresses other programs can use. Each one checks its input against the schema
+          below and rejects anything else.
         </p>
         <ul className="mt-4 flex flex-col gap-4">
           {serverActions.map((action) => (
@@ -79,9 +87,9 @@ export default function ApiDocsPage() {
               <h3 className="font-mono text-h3 font-semibold">{action.name}</h3>
               <p className="mt-1">{action.summary}</p>
               <p className="mt-1 text-small text-muted">Used by: {action.usedBy}</p>
-              <h4 className="caption mt-5">Input</h4>
+              <h4 className="mt-5 caption">Input</h4>
               <Fields schema={action.input} label={`${action.name} input`} />
-              <h4 className="caption mt-5">Returns</h4>
+              <h4 className="mt-5 caption">Returns</h4>
               {action.returns ? (
                 <Fields schema={action.returns} label={`${action.name} result`} />
               ) : (
@@ -100,9 +108,15 @@ export default function ApiDocsPage() {
         <table className="mt-4 w-full text-left text-small">
           <thead className="caption">
             <tr className="border-b border-border">
-              <th scope="col" className="py-2 pr-4">Service</th>
-              <th scope="col" className="py-2 pr-4">What for</th>
-              <th scope="col" className="py-2">When</th>
+              <th scope="col" className="py-2 pr-4">
+                Service
+              </th>
+              <th scope="col" className="py-2 pr-4">
+                What for
+              </th>
+              <th scope="col" className="py-2">
+                When
+              </th>
             </tr>
           </thead>
           <tbody>

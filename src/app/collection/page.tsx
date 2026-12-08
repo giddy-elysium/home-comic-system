@@ -35,7 +35,7 @@ export default async function CollectionPage({ searchParams }: { searchParams: S
     <div className="grid grid-cols-[240px_1fr] gap-12 px-12 pt-8 pb-16">
       <aside aria-label="Filters" className="flex flex-col gap-6 text-small">
         <div>
-          <h2 className="caption mb-2">Publisher</h2>
+          <h2 className="mb-2 caption">Publisher</h2>
           <ul>
             {publishers.map((name) => {
               const on = publisher === name;
@@ -48,10 +48,7 @@ export default async function CollectionPage({ searchParams }: { searchParams: S
                   >
                     <span
                       aria-hidden
-                      className={cn(
-                        "grid size-[18px] place-items-center rounded border-[1.5px] border-border-strong",
-                        on && "border-text bg-text text-bg"
-                      )}
+                      className={cn("grid size-[18px] place-items-center rounded border-[1.5px] border-border-strong", on && "border-text bg-text text-bg")}
                     >
                       {on && <Check className="size-3" strokeWidth={3} />}
                     </span>
@@ -67,7 +64,7 @@ export default async function CollectionPage({ searchParams }: { searchParams: S
           ["Reading", ["All", "Unread", "Read"]]
         ].map(([heading, options]) => (
           <div key={heading as string} inert>
-            <h2 className="caption mb-2 flex items-center gap-2">
+            <h2 className="mb-2 flex items-center gap-2 caption">
               {heading} <PreviewBadge />
             </h2>
             <ul className="text-muted">
@@ -192,7 +189,10 @@ function CollectionList({ runs, collection }: { runs: typeof catalog; collection
   if (rows.length === 0) {
     return (
       <p className="mt-12 text-muted">
-        Nothing owned or wanted yet. Open a run from <Link href="/collection" className="underline underline-offset-3">Shelves</Link>{" "}
+        Nothing owned or wanted yet. Open a run from{" "}
+        <Link href="/collection" className="underline underline-offset-3">
+          Shelves
+        </Link>{" "}
         and mark the issues you have.
       </p>
     );
@@ -201,7 +201,7 @@ function CollectionList({ runs, collection }: { runs: typeof catalog; collection
   return (
     <table className="mt-8 w-full border-collapse rounded-control bg-surface text-small">
       <thead>
-        <tr className="caption border-b border-border text-left">
+        <tr className="border-b border-border text-left caption">
           <th className="w-16 p-3 font-semibold">
             <span className="sr-only">Cover</span>
           </th>

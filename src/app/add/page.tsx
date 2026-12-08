@@ -35,7 +35,7 @@ export default async function AddPage({ searchParams }: Props) {
         </button>
       </form>
 
-      <h2 className="caption mt-10">{query ? `Runs matching “${query}”` : "Runs in the catalogue"}</h2>
+      <h2 className="mt-10 caption">{query ? `Runs matching “${query}”` : "Runs in the catalogue"}</h2>
       {runs.length === 0 ? (
         <p className="mt-3 text-muted">That run isn&apos;t in the catalogue yet.</p>
       ) : (
@@ -46,7 +46,7 @@ export default async function AddPage({ searchParams }: Props) {
                 <Link href={`/runs/${series.id}`} className="font-semibold underline-offset-3 hover:underline">
                   {series.title}
                 </Link>
-                <p className="caption mt-1">
+                <p className="mt-1 caption">
                   {series.publisher} · {series.rangeLabel}
                 </p>
               </div>

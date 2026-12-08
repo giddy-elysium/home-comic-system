@@ -26,7 +26,7 @@ export function StatusLabel({ kind, className }: { kind: LabelKind; className?: 
   return (
     <span
       className={cn(
-        "inline-flex h-[26px] items-center gap-1.5 whitespace-nowrap rounded-control px-2.5 text-label font-bold tracking-[0.02em]",
+        "inline-flex h-[26px] items-center gap-1.5 rounded-control px-2.5 text-label font-bold tracking-[0.02em] whitespace-nowrap",
         styles[kind],
         className
       )}
@@ -38,9 +38,5 @@ export function StatusLabel({ kind, className }: { kind: LabelKind; className?: 
 }
 
 export function NewBadge() {
-  return (
-    <span className="rounded-control bg-new px-[7px] py-[5px] text-[11px] leading-none font-extrabold tracking-[0.08em] text-on-new">
-      NEW
-    </span>
-  );
+  return <span className="rounded-control bg-new px-[7px] py-[5px] text-[11px] leading-none font-extrabold tracking-[0.08em] text-on-new">NEW</span>;
 }

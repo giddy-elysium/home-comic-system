@@ -99,7 +99,10 @@ test("breadcrumbs link back up and mark the current page", async () => {
     <Breadcrumbs items={[{ label: "Collection", href: "/collection" }, { label: "New Mutants", href: "/runs/new-mutants" }, { label: "#4" }]} />
   );
 
-  assert.deepEqual([...view.querySelectorAll("a")].map((link) => link.getAttribute("href")), ["/collection", "/runs/new-mutants"]);
+  assert.deepEqual(
+    [...view.querySelectorAll("a")].map((link) => link.getAttribute("href")),
+    ["/collection", "/runs/new-mutants"]
+  );
   assert.equal(view.querySelector('[aria-current="page"]')?.textContent, "#4");
   await assertAccessible(view);
 });
@@ -201,6 +204,9 @@ test("the theme choice is a labelled group with the current theme selected", asy
   const radios = [...view.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
 
   assert.equal(view.querySelector("legend")?.textContent, "Theme");
-  assert.deepEqual(radios.map((radio) => radio.checked), [false, false, true]);
+  assert.deepEqual(
+    radios.map((radio) => radio.checked),
+    [false, false, true]
+  );
   await assertAccessible(view);
 });

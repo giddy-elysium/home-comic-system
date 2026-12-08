@@ -4,7 +4,12 @@ import type { CollectionState, IssueStatus } from "./collection";
 export type SearchHit = { issue: CatalogIssue; status: IssueStatus | null };
 export type SearchGroup = { series: CatalogSeries; hits: SearchHit[]; matchedIssue: boolean };
 
-const normalise = (text: string) => text.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+const normalise = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
 export function parseQuery(query: string) {
   const words = normalise(query.replace(/#/g, " ")).split(" ").filter(Boolean);

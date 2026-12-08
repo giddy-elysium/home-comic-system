@@ -2,13 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import {
-  allowedWarningsFile,
-  checkInstall,
-  installSummary,
-  parseInstallWarnings,
-  type AllowedWarning
-} from "../scripts/check-install";
+import { allowedWarningsFile, checkInstall, installSummary, parseInstallWarnings, type AllowedWarning } from "../scripts/check-install";
 
 const output = `
 added 812 packages in 21s
@@ -46,14 +40,20 @@ test("a clean install passes and says so", () => {
 test("a new deprecated package fails and the summary names it", () => {
   const result = checkInstall(parseInstallWarnings(output), [vueDemi]);
 
-  assert.deepEqual(result.failing.map((w) => w.name), ["@esbuild-kit/esm-loader", "prebuild-install"]);
+  assert.deepEqual(
+    result.failing.map((w) => w.name),
+    ["@esbuild-kit/esm-loader", "prebuild-install"]
+  );
   const summary = installSummary(result);
   assert.match(summary, /2 warnings that must be fixed/);
   assert.match(summary, /`@esbuild-kit\/esm-loader@2\.6\.5` \| Merged into tsx: https:\/\/tsx\.hirok\.io \| \*\*Fails\*\*/);
 });
 
 test("an allowed warning passes and the summary gives its reason and issue", () => {
-  const result = checkInstall(parseInstallWarnings(output).filter((w) => w.name === "vue-demi"), [vueDemi]);
+  const result = checkInstall(
+    parseInstallWarnings(output).filter((w) => w.name === "vue-demi"),
+    [vueDemi]
+  );
 
   assert.deepEqual(result.failing, []);
   assert.match(installSummary(result), /only allowed warnings[\s\S]*`vue-demi@0\.14\.10`.*Allowed: Only picks between Vue 2 and 3 \(#93\)/);

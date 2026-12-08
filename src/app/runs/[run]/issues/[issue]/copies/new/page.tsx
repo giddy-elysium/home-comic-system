@@ -34,11 +34,7 @@ export default async function NewCopyPage({ params, searchParams }: Props) {
       />
       <PreviewForm
         title={`Add a copy of ${series.title} #${issue.issueNumber}`}
-        intro={
-          fromWishlist
-            ? "Saving this marks the wishlist entry as bought."
-            : "One physical copy. If you own two covers, add a copy for each."
-        }
+        intro={fromWishlist ? "Saving this marks the wishlist entry as bought." : "One physical copy. If you own two covers, add a copy for each."}
         submitLabel="Save copy"
         after={<CopySaveFailed />}
         cancelHref={fromWishlist ? "/wishlist" : issueHref}

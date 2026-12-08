@@ -23,7 +23,10 @@ export default async function SettingsPage() {
         <ThemeChoice theme={theme} />
       </section>
 
-      <PreviewSection title="Back up and restore" note="Save a copy of your collection to a file, and restore it later. Until this is built, copy data/collection.db while the app is stopped.">
+      <PreviewSection
+        title="Back up and restore"
+        note="Save a copy of your collection to a file, and restore it later. Until this is built, copy data/collection.db while the app is stopped."
+      >
         <div className="flex gap-3">
           <Button variant="primary">Back up now</Button>
           <Button>Restore from a backup…</Button>
@@ -36,8 +39,8 @@ export default async function SettingsPage() {
           Marks from version 0.3.0
         </h2>
         <p className="mt-1 text-small text-muted">
-          Version 0.3.0 kept your marks in the browser. They are copied into your collection automatically the first time you open
-          this version, without replacing anything you have marked since.
+          Version 0.3.0 kept your marks in the browser. They are copied into your collection automatically the first time you open this version, without
+          replacing anything you have marked since.
         </p>
       </section>
 

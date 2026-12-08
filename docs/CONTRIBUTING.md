@@ -12,14 +12,14 @@
 
 A change isn't done until it brings the tests for what it changes:
 
-| The change | Tests it adds | Where |
-| --- | --- | --- |
-| Logic in `src/lib` | Unit tests, including bad input | `tests/` |
-| A database table, column or migration | Tests against a temporary database, including upgrading a copy of the previous version's data | `tests/` |
-| A server action or an `/api` route | Its input and output as zod schemas in `src/lib/api/contracts.ts`, and a route's entry in `src/lib/api/openapi.ts`. Tests that it saves or returns the right thing and rejects invalid input. Then `npm run docs:api` | `tests/api.test.ts`, `tests/actions.test.ts` |
-| A shared component | What it does and how it is announced, checked with axe | `tests/components.test.tsx` |
-| A page | Add its URL to the page checks | `e2e/accessibility.spec.ts` |
-| A step in one of the [Page Map](https://github.com/giddy-elysium/home-comic-system/wiki/Page-Map) flows | Update the journey | `e2e/journeys.spec.ts` |
+| The change                                                                                              | Tests it adds                                                                                                                                                                                                         | Where                                        |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Logic in `src/lib`                                                                                      | Unit tests, including bad input                                                                                                                                                                                       | `tests/`                                     |
+| A database table, column or migration                                                                   | Tests against a temporary database, including upgrading a copy of the previous version's data                                                                                                                         | `tests/`                                     |
+| A server action or an `/api` route                                                                      | Its input and output as zod schemas in `src/lib/api/contracts.ts`, and a route's entry in `src/lib/api/openapi.ts`. Tests that it saves or returns the right thing and rejects invalid input. Then `npm run docs:api` | `tests/api.test.ts`, `tests/actions.test.ts` |
+| A shared component                                                                                      | What it does and how it is announced, checked with axe                                                                                                                                                                | `tests/components.test.tsx`                  |
+| A page                                                                                                  | Add its URL to the page checks                                                                                                                                                                                        | `e2e/accessibility.spec.ts`                  |
+| A step in one of the [Page Map](https://github.com/giddy-elysium/home-comic-system/wiki/Page-Map) flows | Update the journey                                                                                                                                                                                                    | `e2e/journeys.spec.ts`                       |
 
 ## Formatting
 
@@ -50,14 +50,14 @@ New issues use the **Plan a change** form, which asks for the user story, proble
 
 Titles and commit messages start with one of the six [Keep a Changelog](https://keepachangelog.com/en/2.0.0/) change types:
 
-| Type | Use for |
-| --- | --- |
-| `Added` | New features |
-| `Changed` | Changes to existing behaviour |
+| Type         | Use for                            |
+| ------------ | ---------------------------------- |
+| `Added`      | New features                       |
+| `Changed`    | Changes to existing behaviour      |
 | `Deprecated` | Features that will be removed soon |
-| `Removed` | Features that have been removed |
-| `Fixed` | Bug fixes |
-| `Security` | Vulnerability fixes |
+| `Removed`    | Features that have been removed    |
+| `Fixed`      | Bug fixes                          |
+| `Security`   | Vulnerability fixes                |
 
 For example: `Fixed: saved issue marks wiped on page load in dev mode`. When a change covers more than one type, use the main one in the title and list the others in the body.
 

@@ -30,20 +30,20 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 
 ### Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the development server with hot reload |
-| `npm run build` | Create a production build |
-| `npm start` | Serve the production build (run `npm run build` first) |
-| `npm run lint` | Check the code with ESLint |
-| `npm run format` | Format every file with Prettier (`format:check` only checks) |
-| `npm run typecheck` | Check TypeScript types |
-| `npm test` | Run the automated tests against temporary databases |
-| `npm run test:coverage` | Run the tests and check code coverage against the minimums |
-| `npm run test:pages` | After `npm run build`, open every page in Chrome, in light and dark, check it for accessibility problems, and click through the four main journeys |
-| `npm run docs:api` | Write the OpenAPI document to `docs/openapi.json` after changing a route |
-| `npm run sync:series` | Refresh series data from the publishers' sites |
-| `npm run db:generate` | Create a database migration after changing `src/db/schema.ts` |
+| Command                 | What it does                                                                                                                                       |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`           | Start the development server with hot reload                                                                                                       |
+| `npm run build`         | Create a production build                                                                                                                          |
+| `npm start`             | Serve the production build (run `npm run build` first)                                                                                             |
+| `npm run lint`          | Check the code with ESLint                                                                                                                         |
+| `npm run format`        | Format every file with Prettier (`format:check` only checks)                                                                                       |
+| `npm run typecheck`     | Check TypeScript types                                                                                                                             |
+| `npm test`              | Run the automated tests against temporary databases                                                                                                |
+| `npm run test:coverage` | Run the tests and check code coverage against the minimums                                                                                         |
+| `npm run test:pages`    | After `npm run build`, open every page in Chrome, in light and dark, check it for accessibility problems, and click through the four main journeys |
+| `npm run docs:api`      | Write the OpenAPI document to `docs/openapi.json` after changing a route                                                                           |
+| `npm run sync:series`   | Refresh series data from the publishers' sites                                                                                                     |
+| `npm run db:generate`   | Create a database migration after changing `src/db/schema.ts`                                                                                      |
 
 CI runs `lint`, `format:check`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count, coverage and documented API routes in the run summary.
 

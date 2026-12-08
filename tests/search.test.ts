@@ -34,12 +34,21 @@ test("lists a whole run when no issue number is typed", () => {
 });
 
 test("matches publishers, and an issue number on its own across runs", () => {
-  assert.deepEqual(searchCatalog("image", catalog, collection).map((group) => group.series.id), ["a-man-among-ye"]);
-  assert.deepEqual(searchCatalog("#1", catalog, collection).map((group) => group.series.id), ["new-mutants", "a-man-among-ye"]);
+  assert.deepEqual(
+    searchCatalog("image", catalog, collection).map((group) => group.series.id),
+    ["a-man-among-ye"]
+  );
+  assert.deepEqual(
+    searchCatalog("#1", catalog, collection).map((group) => group.series.id),
+    ["new-mutants", "a-man-among-ye"]
+  );
 });
 
 test("filters by a year inside the run's years", () => {
-  assert.deepEqual(searchCatalog("mutants 2021", catalog, collection).map((group) => group.series.id), ["new-mutants"]);
+  assert.deepEqual(
+    searchCatalog("mutants 2021", catalog, collection).map((group) => group.series.id),
+    ["new-mutants"]
+  );
   assert.deepEqual(searchCatalog("mutants 1991", catalog, collection), []);
 });
 
@@ -64,5 +73,8 @@ test("keeps two runs with the same title apart, and a year picks one", () => {
     ]
   );
 
-  assert.deepEqual(searchCatalog("x-men 1991 4", runs, marks).map((group) => group.series.id), ["x-men-1991"]);
+  assert.deepEqual(
+    searchCatalog("x-men 1991 4", runs, marks).map((group) => group.series.id),
+    ["x-men-1991"]
+  );
 });

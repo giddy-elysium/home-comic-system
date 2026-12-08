@@ -38,9 +38,7 @@ export const catalog: CatalogSeries[] = [
 ];
 
 export function isCatalogIssue(seriesId: string, issueNumber: number) {
-  return catalog.some(
-    (series) => series.id === seriesId && series.issues.some((issue) => issue.issueNumber === issueNumber)
-  );
+  return catalog.some((series) => series.id === seriesId && series.issues.some((issue) => issue.issueNumber === issueNumber));
 }
 
 export function findSeries(seriesId: string) {

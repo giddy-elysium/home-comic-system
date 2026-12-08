@@ -65,7 +65,10 @@ export default async function IssuePage({ params }: Props) {
             </a>
           </nav>
 
-          <PreviewSection title="Covers" note="Every cover of this issue, and which ones you own or want. The catalogue only has the main cover so far, so Cover B is a sample.">
+          <PreviewSection
+            title="Covers"
+            note="Every cover of this issue, and which ones you own or want. The catalogue only has the main cover so far, so Cover B is a sample."
+          >
             <div className="flex items-start gap-6">
               <div className="flex flex-col items-start gap-2">
                 <CoverImage src={issue.imageUrl} alt="" size="m" />
@@ -98,7 +101,7 @@ export default async function IssuePage({ params }: Props) {
           >
             <table className="w-full max-w-[720px] border-collapse rounded-control bg-surface text-small">
               <thead>
-                <tr className="caption border-b border-border text-left">
+                <tr className="border-b border-border text-left caption">
                   {["Cover", "Grade", "Certificate", "Box", "Paid"].map((heading) => (
                     <th key={heading} className="p-3 font-semibold">
                       {heading}

@@ -22,12 +22,12 @@ If you copy the file while the app is running, also copy any `collection.db-wal`
 
 There is one table, `issue_statuses`:
 
-| Column | Type | Meaning |
-| --- | --- | --- |
-| `series_id` | text | Series ID from the catalog, such as `new-mutants` |
-| `issue_number` | integer | Issue number within the series |
-| `status` | text | `owned` or `wanted` |
-| `updated_at` | integer | When the status last changed (Unix time) |
+| Column         | Type    | Meaning                                           |
+| -------------- | ------- | ------------------------------------------------- |
+| `series_id`    | text    | Series ID from the catalog, such as `new-mutants` |
+| `issue_number` | integer | Issue number within the series                    |
+| `status`       | text    | `owned` or `wanted`                               |
+| `updated_at`   | integer | When the status last changed (Unix time)          |
 
 Each issue has at most one row; the primary key is `series_id` and `issue_number` together. An issue with no row is unmarked.
 

@@ -27,9 +27,10 @@ function parseImageIssuePage(html, issueUrl) {
   const $ = cheerio.load(html);
   const title = $('meta[property="og:title"]').attr("content")?.trim() ?? "";
   const imageUrl = $('meta[property="og:image"]').attr("content")?.trim() ?? "";
-  const publishedText = $(".entry-meta p")
-    .text()
-    .match(/Published:\s*([A-Za-z]+\s+\d{1,2},\s+\d{4})/)?.[1] ?? "";
+  const publishedText =
+    $(".entry-meta p")
+      .text()
+      .match(/Published:\s*([A-Za-z]+\s+\d{1,2},\s+\d{4})/)?.[1] ?? "";
   const issueNumber = Number.parseInt(title.match(/#(\d+)/)?.[1] ?? "", 10);
 
   if (!title || !imageUrl || Number.isNaN(issueNumber)) {

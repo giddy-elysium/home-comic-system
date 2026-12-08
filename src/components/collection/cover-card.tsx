@@ -25,9 +25,7 @@ export function CoverCard({ seriesId, issue, status, withToggle = false, notOwne
       <div className="flex items-center gap-2">
         <StatusLabel kind={status ?? notOwnedLabel} />
       </div>
-      {withToggle && (
-        <IssueStatusControl seriesId={seriesId} issueNumber={issue.issueNumber} status={status} compact label={`#${issue.issueNumber} status`} />
-      )}
+      {withToggle && <IssueStatusControl seriesId={seriesId} issueNumber={issue.issueNumber} status={status} compact label={`#${issue.issueNumber} status`} />}
     </div>
   );
 }

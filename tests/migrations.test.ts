@@ -5,8 +5,7 @@ import { fixtureSql, useTempDatabase } from "./helpers";
 import { closeDb, getDb } from "@/db";
 import { readCollection } from "@/lib/collection-store";
 
-const migrationCount = () =>
-  (getDb().$client.prepare("SELECT count(*) AS n FROM __drizzle_migrations").get() as { n: number }).n;
+const migrationCount = () => (getDb().$client.prepare("SELECT count(*) AS n FROM __drizzle_migrations").get() as { n: number }).n;
 
 test("a database from before variant tracking keeps every mark and its saved time", () => {
   useTempDatabase(fixtureSql("collection-before-variants.sql"));
@@ -16,9 +15,11 @@ test("a database from before variant tracking keeps every mark and its saved tim
     "a-man-among-ye": { 1: "owned", 8: "wanted" }
   });
 
-  const row = getDb().query.issueStatuses.findFirst({
-    where: { seriesId: "new-mutants", issueNumber: 1 }
-  }).sync();
+  const row = getDb()
+    .query.issueStatuses.findFirst({
+      where: { seriesId: "new-mutants", issueNumber: 1 }
+    })
+    .sync();
   assert.deepEqual(row?.updatedAt, new Date(1764950400 * 1000));
 });
 

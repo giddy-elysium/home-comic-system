@@ -89,7 +89,11 @@ test("every route under src/app/api is documented, or listed as internal", () =>
     [],
     "Add the route to src/lib/api/openapi.ts"
   );
-  assert.deepEqual(documented.filter((route) => !routes.includes(route)), [], "A documented route no longer exists");
+  assert.deepEqual(
+    documented.filter((route) => !routes.includes(route)),
+    [],
+    "A documented route no longer exists"
+  );
 });
 
 test("docs/openapi.json matches the app. Run npm run docs:api after changing a route", () => {
