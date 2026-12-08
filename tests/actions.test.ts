@@ -1,4 +1,4 @@
-import { useTempDatabase } from "./helpers";
+import { issueId, useTempDatabase } from "./helpers";
 
 import assert from "node:assert/strict";
 import { before, beforeEach, mock, test } from "node:test";
@@ -31,49 +31,30 @@ beforeEach(() => {
 });
 
 test("marking an issue saves it and refreshes every page; null clears it", async () => {
-  await actions.setIssueStatus({ seriesId: "new-mutants", issueNumber: 4, status: "owned" });
-  await actions.setIssueStatus({ seriesId: "new-mutants", issueNumber: 5, status: "wanted" });
-  assert.deepEqual(store.readCollection(), { "new-mutants": { 4: "owned", 5: "wanted" } });
+  const [four, five] = [await issueId("new-mutants-2019", "4"), await issueId("new-mutants-2019", "5")];
+  await actions.setIssueStatus({ issueId: four, status: "owned" });
+  await actions.setIssueStatus({ issueId: five, status: "wanted" });
+  assert.deepEqual(store.readCollection(), { [four]: "owned", [five]: "wanted" });
 
-  await actions.setIssueStatus({ seriesId: "new-mutants", issueNumber: 4, status: null });
-  assert.deepEqual(store.readCollection(), { "new-mutants": { 5: "wanted" } });
+  await actions.setIssueStatus({ issueId: four, status: null });
+  assert.deepEqual(store.readCollection(), { [five]: "wanted" });
   assert.deepEqual(revalidated, ["/", "/", "/"]);
 });
 
-test("marking rejects an unknown run, issue or status, and saves nothing", async () => {
+test("marking rejects an unknown issue or status, and saves nothing", async () => {
+  const one = await issueId("new-mutants-2019", "1");
   const bad = [
-    { seriesId: "no-such-run", issueNumber: 1, status: "owned" },
-    { seriesId: "new-mutants", issueNumber: 999, status: "owned" },
-    { seriesId: "new-mutants", issueNumber: 0, status: "owned" },
-    { seriesId: "new-mutants", issueNumber: 1.5, status: "owned" },
-    { seriesId: "new-mutants", issueNumber: 1, status: "read" },
-    { seriesId: "new-mutants", issueNumber: "1", status: "owned" },
+    { issueId: 999_999, status: "owned" },
+    { issueId: 0, status: "owned" },
+    { issueId: 1.5, status: "owned" },
+    { issueId: one, status: "read" },
+    { issueId: String(one), status: "owned" },
+    { seriesId: "new-mutants", issueNumber: 1, status: "owned" },
     null
   ];
   for (const input of bad) {
     await assert.rejects(actions.setIssueStatus(input as never), Error, JSON.stringify(input));
   }
-  assert.deepEqual(store.readCollection(), {});
-  assert.deepEqual(revalidated, []);
-});
-
-test("importing 0.3.0 marks adds new ones, keeps newer ones and counts the rest", async () => {
-  await actions.setIssueStatus({ seriesId: "new-mutants", issueNumber: 4, status: "wanted" });
-  revalidated.length = 0;
-
-  const result = await actions.importBrowserMarks(
-    JSON.stringify({ "new-mutants": { 4: "owned", 5: "owned", 999: "owned", 6: "read" }, "no-such-run": { 1: "owned" } })
-  );
-
-  assert.deepEqual(result, { inserted: 1, skipped: 1, rejected: 3 });
-  assert.deepEqual(store.readCollection(), { "new-mutants": { 4: "wanted", 5: "owned" } });
-  assert.deepEqual(revalidated, ["/"]);
-});
-
-test("importing nothing new, or text that isn't marks, changes nothing", async () => {
-  assert.deepEqual(await actions.importBrowserMarks("not json"), { inserted: 0, skipped: 0, rejected: 0 });
-  assert.deepEqual(await actions.importBrowserMarks("[1,2]"), { inserted: 0, skipped: 0, rejected: 0 });
-  await assert.rejects(actions.importBrowserMarks({ "new-mutants": { 4: "owned" } } as never));
   assert.deepEqual(store.readCollection(), {});
   assert.deepEqual(revalidated, []);
 });

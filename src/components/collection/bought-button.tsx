@@ -29,7 +29,7 @@ export function BoughtNotice() {
   );
 }
 
-export function BoughtButton({ seriesId, issueNumber, label }: { seriesId: string; issueNumber: number; label: string }) {
+export function BoughtButton({ issueId, label }: { issueId: number; label: string }) {
   const [saving, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
 
@@ -37,7 +37,7 @@ export function BoughtButton({ seriesId, issueNumber, label }: { seriesId: strin
     setFailed(false);
     startTransition(async () => {
       try {
-        await setIssueStatus({ seriesId, issueNumber, status: "owned" });
+        await setIssueStatus({ issueId, status: "owned" });
         window.dispatchEvent(new CustomEvent(boughtEvent, { detail: label }));
       } catch {
         setFailed(true);

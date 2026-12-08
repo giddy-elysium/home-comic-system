@@ -27,18 +27,16 @@ export function searchCatalog(query: string, series: CatalogSeries[], collection
     const title = normalise(`${entry.title} ${entry.publisher}`);
     if (!text.every((word) => title.includes(word))) return [];
 
-    const [start, end] = entry.rangeLabel.split("-").map(Number);
-    if (year && !(Number(year) >= start && Number(year) <= (end || start))) return [];
+    if (year && !(Number(year) >= entry.startYear && Number(year) <= (entry.endYear ?? Number.POSITIVE_INFINITY))) return [];
 
-    const state = collection[entry.id] ?? {};
-    const issues = issueNumber === undefined ? entry.issues : entry.issues.filter((issue) => issue.issueNumber === issueNumber);
+    const issues = issueNumber === undefined ? entry.issues : entry.issues.filter((issue) => issue.kind === "main" && issue.label === String(issueNumber));
     if (issues.length === 0) return [];
 
     return [
       {
         series: entry,
         matchedIssue: issueNumber !== undefined,
-        hits: issues.map((issue) => ({ issue, status: state[issue.issueNumber] ?? null }))
+        hits: issues.map((issue) => ({ issue, status: collection[issue.id] ?? null }))
       }
     ];
   });

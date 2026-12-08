@@ -34,16 +34,6 @@ export default async function SettingsPage() {
         <p className="mt-3 text-small text-muted">Last backup: never</p>
       </PreviewSection>
 
-      <section aria-labelledby="import-heading" className="mt-10">
-        <h2 id="import-heading" className="font-display text-h2 font-semibold">
-          Marks from version 0.3.0
-        </h2>
-        <p className="mt-1 text-small text-muted">
-          Version 0.3.0 kept your marks in the browser. They are copied into your collection automatically the first time you open this version, without
-          replacing anything you have marked since.
-        </p>
-      </section>
-
       <section aria-labelledby="api-heading" className="mt-10">
         <h2 id="api-heading" className="font-display text-h2 font-semibold">
           For developers

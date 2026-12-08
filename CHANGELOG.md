@@ -17,6 +17,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Changed
 
+- **The catalogue is stored in the database.** Publishers, runs, issues and their covers and printings each have an id that never changes and a key for addresses. Correcting a title or a printed label keeps both, so links and marks keep working. The JSON files in `src/db/seed/catalog/` are now seed data, loaded each time the app starts without duplicating anything ([Database](docs/database.md#schema)).
+  - Runs with the same title are told apart by publisher and start year. Their keys include the year: New Mutants is now `/runs/new-mutants-2019`, and A Man Among Ye is `/runs/a-man-among-ye-2020`. The old addresses no longer work.
+  - An issue can be `#0`, `#½`, `Annual #1` or any other printed label, with a kind (main run, annual, special, one-shot or collected edition). A run lists the main run in order, then the others.
+  - Release dates are stored as dates, so `February 16, 2022` shows as 16 February 2022, and a missing one shows as unknown.
+  - Owned and wanted marks point at the issue's id. Marks saved before this version were test data and are removed on upgrade.
+  - `npm run sync:series` writes the new seed format, and keeps each issue's key and the run's details.
 - CI also runs on every push to a `release/` working branch, not only on pull requests and `main`.
 - better-sqlite3 13, which includes its compiled binary for Windows, macOS and Linux. Installing no longer downloads it with the unmaintained `prebuild-install`, and no install script runs for it: `allowScripts` now denies one, because npm would otherwise try to compile it.
 - The app needs Node 24.23.0 or later and npm 11.21.3 or later, which comes with it. An older npm stops with a clear message instead of failing to compile better-sqlite3. CI uses the latest Node 24.
@@ -26,6 +32,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - vue-demi's install script is denied in `allowScripts`, so installing no longer warns about it. It comes with Scalar, which draws the API reference, and only switches between Vue 2 and 3. The app serves Scalar's ready-built bundle, so the script has nothing to do.
 - Linting now catches a plain `<a>` to a page in the app, such as `<a href="/collection">`, which Next.js's own check misses. Use `Link` for those.
 - Next.js 16.5.1, jsdom 31 for the component tests, and `actions/cache` 6 in CI.
+
+### Removed
+
+- Copying marks from version 0.3.0, which kept them in the browser. They were for the two test runs, whose keys have changed. The Settings note about it is gone too.
 
 ## [0.5.0] - 2026-12-06
 

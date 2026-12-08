@@ -8,7 +8,7 @@ import { CoverImage } from "@/components/ui/cover-image";
 import { PreviewBadge } from "@/components/ui/preview";
 import { Progress } from "@/components/ui/progress";
 import { StatusLabel } from "@/components/ui/status-label";
-import { catalog } from "@/lib/catalog";
+import { issueHref, issueName, mainRun, readCatalog, runHref, runName, yearsLabel, type CatalogSeries } from "@/lib/catalog";
 import { countCollectionStatus, countStatus } from "@/lib/collection";
 import { readCollection } from "@/lib/collection-store";
 import { hrefWith, pickString } from "@/lib/query";
@@ -26,6 +26,7 @@ export default async function CollectionPage({ searchParams }: { searchParams: S
   const query = { view: view === "list" ? "list" : undefined, publisher };
 
   const collection = readCollection();
+  const catalog = readCatalog();
   const publishers = [...new Set(catalog.map((series) => series.publisher))];
   const runs = catalog.filter((series) => !publisher || series.publisher === publisher);
   const owned = countCollectionStatus(collection, "owned");
@@ -138,31 +139,30 @@ export default async function CollectionPage({ searchParams }: { searchParams: S
 
         {view === "shelves" &&
           runs.map((series) => {
-            const state = collection[series.id] ?? {};
-            const owned = countStatus(state, "owned");
+            const owned = countStatus(mainRun(series), collection, "owned");
             return (
               <section key={series.id} aria-labelledby={`shelf-${series.id}`} className="mt-12">
                 <div className="flex items-baseline gap-4">
                   <h2 id={`shelf-${series.id}`} className="font-display text-h2 font-semibold">
-                    <Link href={`/runs/${series.id}`}>{series.title}</Link>
+                    <Link href={runHref(series)}>{series.title}</Link>
                   </h2>
                   <span className="caption">
-                    {series.publisher} · {series.rangeLabel}
+                    {series.publisher} · {yearsLabel(series)}
                   </span>
                   <span className="ml-auto text-small font-semibold">
-                    {owned} of {series.issueCount} <span className="font-normal text-muted">main run</span>
+                    {owned} of {mainRun(series).length} <span className="font-normal text-muted">main run</span>
                   </span>
                 </div>
                 <div className="mt-3">
-                  <Progress value={owned} max={series.issueCount} label={`${series.title} progress`} />
+                  <Progress value={owned} max={mainRun(series).length} label={`${series.title} progress`} />
                 </div>
                 <div className="mt-6 flex items-start gap-6 overflow-x-auto border-b-[10px] border-shelf pb-6 pl-2">
                   {series.issues.slice(0, shelfLength).map((issue) => (
-                    <CoverCard key={issue.issueNumber} seriesId={series.id} issue={issue} status={state[issue.issueNumber] ?? null} />
+                    <CoverCard key={issue.id} series={series} issue={issue} status={collection[issue.id] ?? null} />
                   ))}
                   {series.issues.length > shelfLength && (
                     <Link
-                      href={`/runs/${series.id}`}
+                      href={runHref(series)}
                       className="flex h-[225px] w-[150px] shrink-0 items-center justify-center rounded-cover border border-border-strong text-small font-semibold"
                     >
                       See all {series.issues.length} ›
@@ -179,11 +179,9 @@ export default async function CollectionPage({ searchParams }: { searchParams: S
   );
 }
 
-function CollectionList({ runs, collection }: { runs: typeof catalog; collection: ReturnType<typeof readCollection> }) {
+function CollectionList({ runs, collection }: { runs: CatalogSeries[]; collection: ReturnType<typeof readCollection> }) {
   const rows = runs.flatMap((series) =>
-    series.issues
-      .filter((issue) => collection[series.id]?.[issue.issueNumber])
-      .map((issue) => ({ series, issue, status: collection[series.id][issue.issueNumber] }))
+    series.issues.filter((issue) => collection[issue.id]).map((issue) => ({ series, issue, status: collection[issue.id] }))
   );
 
   if (rows.length === 0) {
@@ -217,15 +215,15 @@ function CollectionList({ runs, collection }: { runs: typeof catalog; collection
       </thead>
       <tbody>
         {rows.map(({ series, issue, status }) => (
-          <tr key={`${series.id}-${issue.issueNumber}`} className="border-b border-border">
+          <tr key={issue.id} className="border-b border-border">
             <td className="p-3">
               <CoverImage src={issue.imageUrl} alt="" size="s" />
             </td>
             <td className="p-3">
-              <Link href={`/runs/${series.id}/issues/${issue.issueNumber}`} className="font-semibold underline-offset-3 hover:underline">
-                {series.title} ({series.rangeLabel.slice(0, 4)})
+              <Link href={issueHref(series, issue)} className="font-semibold underline-offset-3 hover:underline">
+                {runName(series)}
               </Link>
-              <div className="text-muted">#{issue.issueNumber}</div>
+              <div className="text-muted">{issueName(issue)}</div>
             </td>
             <td className="p-3">
               <StatusLabel kind={status} />

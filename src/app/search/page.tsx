@@ -3,7 +3,7 @@ import { connection } from "next/server";
 
 import { CoverCard } from "@/components/collection/cover-card";
 import { Progress } from "@/components/ui/progress";
-import { catalog } from "@/lib/catalog";
+import { mainRun, readCatalog, runHref, yearsLabel } from "@/lib/catalog";
 import { countStatus } from "@/lib/collection";
 import { readCollection } from "@/lib/collection-store";
 import { pickString } from "@/lib/query";
@@ -20,7 +20,7 @@ export default async function SearchPage({ searchParams }: Props) {
   await connection();
   const query = (pickString((await searchParams).q) ?? "").trim().slice(0, 100);
   const collection = readCollection();
-  const groups = query ? searchCatalog(query, catalog, collection) : [];
+  const groups = query ? searchCatalog(query, readCatalog(), collection) : [];
   const total = groups.reduce((sum, group) => sum + group.hits.length, 0);
 
   return (
@@ -53,29 +53,29 @@ export default async function SearchPage({ searchParams }: Props) {
       )}
 
       {groups.map(({ series, hits }) => {
-        const owned = countStatus(collection[series.id] ?? {}, "owned");
+        const owned = countStatus(mainRun(series), collection, "owned");
         return (
           <section key={series.id} aria-labelledby={`result-${series.id}`} className="mt-12">
             <div className="flex items-baseline gap-4">
               <h2 id={`result-${series.id}`} className="font-display text-h2 font-semibold">
-                <Link href={`/runs/${series.id}`} className="underline-offset-4 hover:underline">
+                <Link href={runHref(series)} className="underline-offset-4 hover:underline">
                   {series.title}
                 </Link>
               </h2>
               <span className="caption">
-                {series.publisher} · {series.rangeLabel}
+                {series.publisher} · {yearsLabel(series)}
               </span>
               <span className="ml-auto text-small font-semibold">
-                {owned} of {series.issueCount} <span className="font-normal text-muted">owned</span>
+                {owned} of {mainRun(series).length} <span className="font-normal text-muted">owned</span>
               </span>
             </div>
             <div className="mt-3">
-              <Progress value={owned} max={series.issueCount} label={`${series.title} progress`} />
+              <Progress value={owned} max={mainRun(series).length} label={`${series.title} progress`} />
             </div>
             <ul className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-10">
               {hits.map(({ issue, status }) => (
-                <li key={issue.issueNumber}>
-                  <CoverCard seriesId={series.id} issue={issue} status={status} withToggle notOwnedLabel="not-owned" />
+                <li key={issue.id}>
+                  <CoverCard series={series} issue={issue} status={status} withToggle notOwnedLabel="not-owned" />
                 </li>
               ))}
             </ul>

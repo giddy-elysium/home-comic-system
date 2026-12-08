@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import * as cheerio from "cheerio";
@@ -38,22 +38,41 @@ function parseImageIssuePage(html, issueUrl) {
   }
 
   return {
-    issueNumber,
+    key: String(issueNumber),
+    label: String(issueNumber),
+    kind: "main",
+    sortKey: issueNumber,
     title,
     releaseDate: publishedText,
-    imageUrl: absoluteImageUrl(imageUrl),
-    issueUrl
+    issueUrl,
+    editions: [{ key: "a", name: "Cover A", default: true, imageUrl: absoluteImageUrl(imageUrl) }]
   };
 }
 
-function dedupeAndSortIssues(issues) {
-  const byNumber = new Map();
+function mergeIssues(existing, fetched) {
+  const byKey = new Map(existing.map((issue) => [issue.key, issue]));
 
-  for (const issue of issues) {
-    byNumber.set(issue.issueNumber, issue);
+  for (const issue of fetched) {
+    const current = byKey.get(issue.key);
+    byKey.set(
+      issue.key,
+      current
+        ? {
+            ...current,
+            title: issue.title,
+            releaseDate: issue.releaseDate,
+            issueUrl: issue.issueUrl,
+            editions: mergeEditions(current.editions, issue.editions)
+          }
+        : issue
+    );
   }
 
-  return [...byNumber.values()].sort((left, right) => left.issueNumber - right.issueNumber);
+  return [...byKey.values()].sort((left, right) => left.sortKey - right.sortKey);
+}
+
+function mergeEditions(existing, fetched) {
+  return existing.map((edition) => (edition.default ? { ...edition, imageUrl: fetched[0].imageUrl } : edition));
 }
 
 async function syncAManAmongYe() {
@@ -77,21 +96,18 @@ async function syncAManAmongYe() {
     issues.push(parseImageIssuePage(releaseHtml, releaseUrl));
   }
 
-  return {
-    fileName: "a-man-among-ye.json",
-    issues: dedupeAndSortIssues(issues)
-  };
+  return { fileName: "a-man-among-ye-2020.json", issues };
 }
 
 async function main() {
-  await mkdir(outputDir, { recursive: true });
-
   const datasets = [await syncAManAmongYe()];
 
   for (const dataset of datasets) {
     const targetFile = path.join(outputDir, dataset.fileName);
-    await writeFile(targetFile, `${JSON.stringify(dataset.issues, null, 2)}\n`, "utf8");
-    console.log(`Wrote ${dataset.fileName} with ${dataset.issues.length} issues.`);
+    const run = JSON.parse(await readFile(targetFile, "utf8"));
+    run.issues = mergeIssues(run.issues, dataset.issues);
+    await writeFile(targetFile, `${JSON.stringify(run, null, 2)}\n`, "utf8");
+    console.log(`Wrote ${dataset.fileName} with ${run.issues.length} issues.`);
   }
 }
 

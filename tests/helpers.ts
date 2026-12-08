@@ -32,3 +32,10 @@ export function useTempDatabase(seedSql?: string) {
   process.env.DATABASE_PATH = file;
   return file;
 }
+
+export async function issueId(runKey: string, issueKey: string) {
+  const { findIssue } = await import("@/lib/catalog");
+  const found = findIssue(runKey, issueKey);
+  if (!found) throw new Error(`No issue ${runKey}/${issueKey}`);
+  return found.issue.id;
+}

@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-import { isCatalogIssue } from "@/lib/catalog";
 import { themes } from "@/lib/theme";
 
 export const quickResultLimit = 6;
@@ -18,7 +17,7 @@ export const searchQuery = z
 
 export const quickResult = z
   .object({
-    href: z.string().meta({ description: "The issue's page in the app.", examples: ["/runs/new-mutants/issues/4"] }),
+    href: z.string().meta({ description: "The issue's page in the app.", examples: ["/runs/new-mutants-2019/issues/4"] }),
     runLabel: z.string().meta({ description: "The run's title, publisher and start year.", examples: ["New Mutants · Marvel · 2019"] }),
     issueLabel: z.string().meta({ examples: ["#4"] }),
     imageUrl: z.string().meta({ description: "The cover image. Empty when the catalogue has none." }),
@@ -42,30 +41,14 @@ export const searchResponse = z
 
 export const issueStatusInput = z
   .object({
-    seriesId: z.string().meta({ description: "The run's id.", examples: ["new-mutants"] }),
-    issueNumber: z
+    issueId: z
       .number()
       .int()
       .positive()
-      .meta({ examples: [4] }),
+      .meta({ description: "The issue's id in the catalogue.", examples: [4] }),
     status: status.meta({ description: "`owned`, `wanted`, or `null` to clear the mark." })
   })
-  .refine((input) => isCatalogIssue(input.seriesId, input.issueNumber), "Unknown series or issue.")
   .meta({ id: "IssueStatusInput" });
-
-export const browserMarksInput = z.string().meta({
-  id: "BrowserMarksInput",
-  description: 'The JSON text version 0.3.0 kept in the browser: `{ runId: { issueNumber: "owned" | "wanted" } }`.',
-  examples: ['{"new-mutants":{"4":"owned","5":"wanted"}}']
-});
-
-export const browserMarksResult = z
-  .object({
-    inserted: z.number().int().nonnegative().meta({ description: "Marks added." }),
-    skipped: z.number().int().nonnegative().meta({ description: "Marks you already had, which are kept as they are." }),
-    rejected: z.number().int().nonnegative().meta({ description: "Entries that aren't a known issue or status." })
-  })
-  .meta({ id: "BrowserMarksResult" });
 
 export const themeInput = z.enum(themes).meta({ id: "ThemeInput", description: "`system` follows the computer's setting." });
 
@@ -76,13 +59,6 @@ export const serverActions = [
     input: issueStatusInput,
     returns: undefined,
     usedBy: "Owned and Wanted buttons, I bought it"
-  },
-  {
-    name: "importBrowserMarks",
-    summary: "Copy marks from version 0.3.0 into the collection, without replacing newer ones.",
-    input: browserMarksInput,
-    returns: browserMarksResult,
-    usedBy: "The first visit after upgrading"
   },
   { name: "setTheme", summary: "Save the theme in a cookie for a year, or clear it for System.", input: themeInput, returns: undefined, usedBy: "Settings" }
 ] as const;

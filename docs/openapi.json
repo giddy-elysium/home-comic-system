@@ -100,7 +100,7 @@
             "type": "string",
             "description": "The issue's page in the app.",
             "examples": [
-              "/runs/new-mutants/issues/4"
+              "/runs/new-mutants-2019/issues/4"
             ]
           },
           "runLabel": {

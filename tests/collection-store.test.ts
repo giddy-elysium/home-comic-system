@@ -1,31 +1,44 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { useTempDatabase } from "./helpers";
-import { closeDb } from "@/db";
+import { issueId, useTempDatabase } from "./helpers";
+import { closeDb, getDb } from "@/db";
 import { readCollection, writeIssueStatus } from "@/lib/collection-store";
 
-test("saving, changing and clearing a mark persist after reopening", () => {
+test("saving, changing and clearing a mark persist after reopening", async () => {
   useTempDatabase();
+  const four = await issueId("new-mutants-2019", "4");
 
-  writeIssueStatus("new-mutants", 4, "wanted");
+  writeIssueStatus(four, "wanted");
   closeDb();
-  assert.deepEqual(readCollection(), { "new-mutants": { 4: "wanted" } });
+  assert.deepEqual(readCollection(), { [four]: "wanted" });
 
-  writeIssueStatus("new-mutants", 4, "owned");
+  writeIssueStatus(four, "owned");
   closeDb();
-  assert.deepEqual(readCollection(), { "new-mutants": { 4: "owned" } });
+  assert.deepEqual(readCollection(), { [four]: "owned" });
 
-  writeIssueStatus("new-mutants", 4, null);
+  writeIssueStatus(four, null);
   closeDb();
   assert.deepEqual(readCollection(), {});
 });
 
-test("clearing an issue with no mark changes nothing", () => {
+test("clearing an issue with no mark changes nothing", async () => {
   useTempDatabase();
-  writeIssueStatus("new-mutants", 5, "owned");
+  const five = await issueId("new-mutants-2019", "5");
+  writeIssueStatus(five, "owned");
 
-  writeIssueStatus("new-mutants", 6, null);
+  writeIssueStatus(await issueId("new-mutants-2019", "6"), null);
 
-  assert.deepEqual(readCollection(), { "new-mutants": { 5: "owned" } });
+  assert.deepEqual(readCollection(), { [five]: "owned" });
+});
+
+test("a mark must point at an issue in the catalogue", () => {
+  useTempDatabase();
+  getDb();
+
+  assert.throws(
+    () => writeIssueStatus(999_999, "owned"),
+    (error: Error) => /FOREIGN KEY/.test(String(error.cause))
+  );
+  assert.deepEqual(readCollection(), {});
 });

@@ -1,4 +1,4 @@
-import { useTempDatabase } from "./helpers";
+import { issueId, useTempDatabase } from "./helpers";
 
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -37,13 +37,13 @@ beforeEach(() => {
 });
 
 test("search returns the issue first, with whether you own it, and is never cached", async () => {
-  writeIssueStatus("new-mutants", 4, "owned");
+  writeIssueStatus(await issueId("new-mutants-2019", "4"), "owned");
   const { response, body } = await search("new mutants 4");
 
   assert.equal(response.headers.get("Cache-Control"), "no-store");
   assert.equal(body.total, 1);
   assert.deepEqual(body.results[0], {
-    href: "/runs/new-mutants/issues/4",
+    href: "/runs/new-mutants-2019/issues/4",
     runLabel: "New Mutants · Marvel · 2019",
     issueLabel: "#4",
     imageUrl: body.results[0].imageUrl,

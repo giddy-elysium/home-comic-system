@@ -55,7 +55,7 @@ Copy `.env.example` to `.env.local` to override settings. The only setting today
 
 ### Refreshing series data
 
-Issue and cover data for the supported series is committed in `src/db/seed/catalog/`. To re-download it from the publishers' sites:
+Issue and cover data for the supported series is committed in `src/db/seed/catalog/`, one file per run, and loaded into the database when the app starts ([Database](docs/database.md#the-catalogue-seed)). To refresh A Man Among Ye from Image's site, keeping each issue's key:
 
 ```bash
 npm run sync:series

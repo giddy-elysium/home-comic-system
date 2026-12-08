@@ -1,5 +1,5 @@
 src/db/migrations/
-src/db/seed/
+src/db/seed/catalog/
 docs/openapi.json
 package-lock.json
 data/

@@ -7,14 +7,13 @@ import { StatusToggle } from "@/components/ui/status-toggle";
 import type { IssueStatus } from "@/lib/collection";
 
 type IssueStatusControlProps = {
-  seriesId: string;
-  issueNumber: number;
+  issueId: number;
   status: IssueStatus | null;
   compact?: boolean;
   label?: string;
 };
 
-export function IssueStatusControl({ seriesId, issueNumber, status, compact, label }: IssueStatusControlProps) {
+export function IssueStatusControl({ issueId, status, compact, label }: IssueStatusControlProps) {
   const [shown, setShown] = useOptimistic(status);
   const [saving, startTransition] = useTransition();
   const [failed, setFailed] = useState<IssueStatus | null | undefined>(undefined);
@@ -24,7 +23,7 @@ export function IssueStatusControl({ seriesId, issueNumber, status, compact, lab
     startTransition(async () => {
       setShown(next);
       try {
-        await setIssueStatus({ seriesId, issueNumber, status: next });
+        await setIssueStatus({ issueId, status: next });
       } catch {
         setFailed(next);
       }

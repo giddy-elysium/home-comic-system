@@ -8,6 +8,7 @@ import { drizzle, type BetterSQLite3Database } from "drizzle-orm/better-sqlite3"
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 
 import { relations } from "./relations";
+import { seedCatalogue } from "./seed";
 
 type Db = BetterSQLite3Database<typeof relations> & { $client: Database.Database };
 
@@ -23,6 +24,7 @@ function openDb(): Db {
 
   const db = drizzle({ client: sqlite, relations });
   migrate(db, { migrationsFolder: path.join(projectRoot, "src", "db", "migrations") });
+  seedCatalogue(db);
   return db;
 }
 
