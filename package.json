@@ -1,6 +1,6 @@
 {
   "name": "comic-collection-portal",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "description": "A home comic collection app: see what you own, what you want and what's missing from each run.",
   "author": {

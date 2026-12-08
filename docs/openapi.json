@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Comic Collection API",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "The routes the app serves. Saving goes through Server Actions, listed on the API page in the app.",
     "license": {
       "name": "MIT",

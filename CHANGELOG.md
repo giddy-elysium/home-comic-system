@@ -6,13 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-08
+
 ### Added
 
 - **API reference** at `/api-docs`, linked from Settings: every route with requests you can try, the Server Actions with their inputs and results, and the outside services the app uses. It's generated from the same zod definitions the app checks input with, works offline, and follows the app's light and dark themes.
 - The OpenAPI 3.1 document at `/api/openapi.json`, with a copy in `docs/openapi.json` (`npm run docs:api`). Tests check it is valid, up to date, and covers every route under `src/app/api`. CI shows the documented routes in its summary and keeps the file with each run.
 - Prettier formats every file in one style and sorts Tailwind classes. `npm run format` formats the project, and CI fails when `npm run format:check` finds a file that isn't formatted. ESLint leaves style to Prettier. `.editorconfig` sets UTF-8, LF line endings and two-space indents for editors. The commit that formatted everything is in `.git-blame-ignore-revs`, so blame skips it ([Contributing](docs/CONTRIBUTING.md#formatting)).
 - CI fails when installing prints a deprecated package or an install script not covered by `allowScripts`, and lists each one in its summary. A warning that can't be fixed yet goes in `install-warnings.json` with a reason and an issue. `npm run check:install` runs the same check locally ([Contributing](docs/CONTRIBUTING.md#dependencies)).
-- Tests for the search API and for saving marks, the 0.3.0 import and the theme, including invalid input.
+- Tests for the search API and for saving marks and the theme, including invalid input.
 - An app icon, so browsers show it in the tab instead of asking for a missing one.
 
 ### Changed
@@ -22,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
   - An issue can be `#0`, `#½`, `Annual #1` or any other printed label, with a kind (main run, annual, special, one-shot or collected edition). A run lists the main run in order, then the others.
   - Release dates are stored as dates, so `February 16, 2022` shows as 16 February 2022, and a missing one shows as unknown.
   - Marks saved before this version were test data and are removed on upgrade.
+  - `npm run sync:series` writes the new seed format, and keeps each issue's key and the run's details.
 - **Copies, wishlist entries and reading replace the single owned or wanted mark** ([Database](docs/database.md#schema)).
   - Each physical copy is its own row, with its cover (or unknown), and room for condition, grade, certificate, signature, location, price paid, purchase date and notes.
   - A wishlist entry is for an issue or one cover. Buying it records when, rather than deleting it.
@@ -30,13 +33,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
   - **I bought it** adds the copy and marks the wishlist entry bought together, so a failed save leaves neither.
   - Upgrading turns each owned mark into one copy with the cover unknown, and each wanted mark into a wishlist entry for any cover, keeping when each was saved.
 - Before upgrading the database, the app copies it to `data/backups/`. If any step of the upgrade fails, none of it is kept, and the error says where the copy is ([Database](docs/database.md#before-an-upgrade)).
-  - `npm run sync:series` writes the new seed format, and keeps each issue's key and the run's details.
 - CI also runs on every push to a `release/` working branch, not only on pull requests and `main`.
 - better-sqlite3 13, which includes its compiled binary for Windows, macOS and Linux. Installing no longer downloads it with the unmaintained `prebuild-install`, and no install script runs for it: `allowScripts` now denies one, because npm would otherwise try to compile it.
 - The app needs Node 24.23.0 or later and npm 11.21.3 or later, which comes with it. An older npm stops with a clear message instead of failing to compile better-sqlite3. CI uses the latest Node 24.
 - Dependabot now offers new major versions of better-sqlite3.
 - ESLint 10, so installing no longer warns that ESLint 9 is unsupported. Dependabot now offers new major versions of ESLint. The React, accessibility and import rules that Next.js uses don't list ESLint 10 yet, so `overrides` lets them use it. They pass on it as they are.
-- Drizzle 1.0 (release candidate 1.0.0-rc.6, pinned exactly), so installing no longer warns about the deprecated `@esbuild-kit` packages, and the `esbuild` override for them is gone. Each migration is now a folder in `src/db/migrations/`. A database from an earlier version keeps every mark: the first time the app opens it, Drizzle records its migration by name and runs nothing twice.
+- Drizzle 1.0 (release candidate 1.0.0-rc.6, pinned exactly), so installing no longer warns about the deprecated `@esbuild-kit` packages, and the `esbuild` override for them is gone. Each migration is now a folder in `src/db/migrations/`. The first time the app opens a database from an earlier version, Drizzle records the migrations it already has by name, and runs nothing twice.
 - vue-demi's install script is denied in `allowScripts`, so installing no longer warns about it. It comes with Scalar, which draws the API reference, and only switches between Vue 2 and 3. The app serves Scalar's ready-built bundle, so the script has nothing to do.
 - Linting now catches a plain `<a>` to a page in the app, such as `<a href="/collection">`, which Next.js's own check misses. Use `Link` for those.
 - Next.js 16.5.1, jsdom 31 for the component tests, and `actions/cache` 6 in CI.
@@ -162,7 +164,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Import of a League of Comic Geeks pull list through the API.
 - Script to download issue and cover data from publisher sites.
 
-[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.2.0...v0.3.0
