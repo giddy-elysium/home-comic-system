@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - better-sqlite3 13, which includes its compiled binary for Windows, macOS and Linux. Installing no longer downloads it with the unmaintained `prebuild-install`, and no install script runs for it: `allowScripts` now denies one, because npm would otherwise try to compile it.
 - The app needs Node 24.23.0 or later and npm 11.21.3 or later, which comes with it. An older npm stops with a clear message instead of failing to compile better-sqlite3. CI uses the latest Node 24.
 - Dependabot now offers new major versions of better-sqlite3.
+- ESLint 10, so installing no longer warns that ESLint 9 is unsupported. Dependabot now offers new major versions of ESLint. The React, accessibility and import rules that Next.js uses don't list ESLint 10 yet, so `overrides` lets them use it. They pass on it as they are.
+- Linting now catches a plain `<a>` to a page in the app, such as `<a href="/collection">`, which Next.js's own check misses. Use `Link` for those.
 - Next.js 16.5.1, jsdom 31 for the component tests, and `actions/cache` 6 in CI.
 
 ## [0.5.0] - 2026-12-06
