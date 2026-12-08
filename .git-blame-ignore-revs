@@ -1,0 +1,4 @@
+# Formatting-only commits. git blame skips them; see docs/CONTRIBUTING.md#formatting.
+
+# Format every file with Prettier (#94)
+5472bb71da66036e4f1025de8735a03c4e92a964
