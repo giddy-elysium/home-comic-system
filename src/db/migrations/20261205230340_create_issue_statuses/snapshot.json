@@ -1,0 +1,65 @@
+{
+  "dialect": "sqlite",
+  "id": "81bff555-9c0a-4b25-b660-05f296528217",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "version": "7",
+  "ddl": [
+    {
+      "name": "issue_statuses",
+      "entityType": "tables"
+    },
+    {
+      "table": "issue_statuses",
+      "name": "series_id",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "issue_statuses",
+      "name": "issue_number",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "issue_statuses",
+      "name": "status",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "issue_statuses",
+      "name": "updated_at",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "issue_statuses",
+      "name": "issue_statuses_series_id_issue_number_pk",
+      "columns": [
+        "series_id",
+        "issue_number"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    }
+  ],
+  "renames": []
+}

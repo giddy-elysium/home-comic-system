@@ -7,9 +7,9 @@ import Database from "better-sqlite3";
 import { drizzle, type BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 
-import * as schema from "./schema";
+import { relations } from "./relations";
 
-type Db = BetterSQLite3Database<typeof schema> & { $client: Database.Database };
+type Db = BetterSQLite3Database<typeof relations> & { $client: Database.Database };
 
 const globalForDb = globalThis as unknown as { db?: Db };
 
@@ -21,7 +21,7 @@ function openDb(): Db {
   const sqlite = new Database(file);
   sqlite.pragma("journal_mode = WAL");
 
-  const db = drizzle(sqlite, { schema });
+  const db = drizzle({ client: sqlite, relations });
   migrate(db, { migrationsFolder: path.join(projectRoot, "src", "db", "migrations") });
   return db;
 }

@@ -42,6 +42,6 @@ The schema is defined in TypeScript in `src/db/schema.ts`, using [Drizzle ORM](h
    npm run db:generate -- --name add_issue_notes
    ```
 
-3. Commit the new files in `src/db/migrations/` together with the schema change.
+3. Commit the new folder in `src/db/migrations/`, such as `20261208214610_add_issue_notes/` with its `migration.sql` and `snapshot.json`, together with the schema change.
 
 The app applies any new migrations automatically when it starts, so there is no separate migrate step.

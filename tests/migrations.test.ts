@@ -17,9 +17,16 @@ test("a database from before variant tracking keeps every mark and its saved tim
   });
 
   const row = getDb().query.issueStatuses.findFirst({
-    where: (s, { and, eq }) => and(eq(s.seriesId, "new-mutants"), eq(s.issueNumber, 1))
+    where: { seriesId: "new-mutants", issueNumber: 1 }
   }).sync();
   assert.deepEqual(row?.updatedAt, new Date(1764950400 * 1000));
+});
+
+test("a database migrated by Drizzle 0.x has its applied migration recorded by name", () => {
+  useTempDatabase(fixtureSql("collection-before-variants.sql"));
+
+  const names = getDb().$client.prepare("SELECT name FROM __drizzle_migrations").pluck().all();
+  assert.deepEqual(names, ["20261205230340_create_issue_statuses"]);
 });
 
 test("reopening a database does not apply migrations twice", () => {
