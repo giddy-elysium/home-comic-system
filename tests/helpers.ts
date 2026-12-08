@@ -21,7 +21,7 @@ export function fixtureSql(name: string) {
   return readFileSync(path.join(__dirname, "fixtures", name), "utf8");
 }
 
-export function useTempDatabase(seedSql?: string) {
+export function tempDatabase(seedSql?: string) {
   closeDb();
   const file = path.join(tempRoot, `collection-${++count}.db`);
   if (seedSql) {

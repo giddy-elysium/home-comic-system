@@ -18,9 +18,13 @@ Stop the app, then copy `data/collection.db` somewhere safe. To restore, stop th
 
 If you copy the file while the app is running, also copy any `collection.db-wal` and `collection.db-shm` files next to it. They hold recent changes that haven't been written to the main file yet.
 
+### Before an upgrade
+
+When a new version changes the database, the app copies it to `data/backups/` first, named with the date and time, such as `collection-2026-12-08T22-57-41-122Z-before-upgrade.db`. All the changes are made together: if one fails, none are kept, and the error names the backup. To go back, stop the app and copy the backup over `data/collection.db`, with the version of the app you had before.
+
 ## Schema
 
-The catalogue (what exists) has four tables, and your marks have one.
+The catalogue (what exists) has four tables, and your collection (what you have) has three.
 
 Every catalogue row has two identities that never change:
 
@@ -29,13 +33,15 @@ Every catalogue row has two identities that never change:
 
 Correcting a title or a printed label changes neither, so links and marks keep working. `new` is never a key, because `/runs/new` and `/runs/<key>/issues/new` are the add pages.
 
-| Table            | Holds                                                                                                                                                                                                                                                                                                                  |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `publishers`     | `key` and `name`, such as `marvel` and Marvel.                                                                                                                                                                                                                                                                         |
-| `series`         | One run or volume: `publisher_id`, `title`, `start_year`, and `end_year`, which is empty while the run is ongoing. X-Men (1991) and X-Men (2019) are two rows.                                                                                                                                                         |
-| `issues`         | `series_id`, the printed `label` (`4`, `½`, `Annual 1`), its `kind` (`main`, `annual`, `special`, `one-shot` or `collected`), a `sort_key`, the `title`, and `release_date` as `YYYY-MM-DD`, or empty when unknown. A run lists its main issues by sort key, then annuals, specials, one-shots and collected editions. |
-| `editions`       | Each cover and printing of an issue: `name` (Cover A, 3rd printing), `printing`, `is_default`, and the cover's `image_url`, `image_width` and `image_height`. Every issue has exactly one default edition, which gives its cover.                                                                                      |
-| `issue_statuses` | Your marks: `issue_id`, `status` (`owned` or `wanted`) and `updated_at`. An issue with no row is unmarked.                                                                                                                                                                                                             |
+| Table              | Holds                                                                                                                                                                                                                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `publishers`       | `key` and `name`, such as `marvel` and Marvel.                                                                                                                                                                                                                                                                         |
+| `series`           | One run or volume: `publisher_id`, `title`, `start_year`, and `end_year`, which is empty while the run is ongoing. X-Men (1991) and X-Men (2019) are two rows.                                                                                                                                                         |
+| `issues`           | `series_id`, the printed `label` (`4`, `½`, `Annual 1`), its `kind` (`main`, `annual`, `special`, `one-shot` or `collected`), a `sort_key`, the `title`, and `release_date` as `YYYY-MM-DD`, or empty when unknown. A run lists its main issues by sort key, then annuals, specials, one-shots and collected editions. |
+| `editions`         | Each cover and printing of an issue: `name` (Cover A, 3rd printing), `printing`, `is_default`, and the cover's `image_url`, `image_width` and `image_height`. Every issue has exactly one default edition, which gives its cover.                                                                                      |
+| `copies`           | One row per physical copy: `issue_id`, `edition_id` (empty when you don't know which cover), and the optional `condition`, `grade`, `certificate`, `signature`, `location`, `price_paid_cents`, `purchase_date` and `notes`, with `created_at` and `updated_at`. Owning two covers is two copies.                      |
+| `wishlist_entries` | An issue you want: `issue_id`, `edition_id` (empty for any cover), `created_at`, and `acquired_at`, set when you buy it rather than deleting the entry. There is at most one open entry per issue and cover.                                                                                                           |
+| `reading_statuses` | `issue_id`, `read`, an optional `rating` from 1 to 5, and `updated_at`, separate from owning the issue.                                                                                                                                                                                                                |
 
 Each catalogue row records its `source`: `catalogue` for rows from the seed, and `user` for ones you add later, which a catalogue refresh will leave alone.
 

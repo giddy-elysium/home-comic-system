@@ -21,7 +21,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
   - Runs with the same title are told apart by publisher and start year. Their keys include the year: New Mutants is now `/runs/new-mutants-2019`, and A Man Among Ye is `/runs/a-man-among-ye-2020`. The old addresses no longer work.
   - An issue can be `#0`, `#½`, `Annual #1` or any other printed label, with a kind (main run, annual, special, one-shot or collected edition). A run lists the main run in order, then the others.
   - Release dates are stored as dates, so `February 16, 2022` shows as 16 February 2022, and a missing one shows as unknown.
-  - Owned and wanted marks point at the issue's id. Marks saved before this version were test data and are removed on upgrade.
+  - Marks saved before this version were test data and are removed on upgrade.
+- **Copies, wishlist entries and reading replace the single owned or wanted mark** ([Database](docs/database.md#schema)).
+  - Each physical copy is its own row, with its cover (or unknown), and room for condition, grade, certificate, signature, location, price paid, purchase date and notes.
+  - A wishlist entry is for an issue or one cover. Buying it records when, rather than deleting it.
+  - Read or unread and a rating from 1 to 5 are kept per issue, separately from owning it.
+  - Marking an issue owned adds one copy, with its cover when the issue has only one. Marking it wanted or clearing it removes that copy, but never a copy with details recorded.
+  - **I bought it** adds the copy and marks the wishlist entry bought together, so a failed save leaves neither.
+  - Upgrading turns each owned mark into one copy with the cover unknown, and each wanted mark into a wishlist entry for any cover, keeping when each was saved.
+- Before upgrading the database, the app copies it to `data/backups/`. If any step of the upgrade fails, none of it is kept, and the error says where the copy is ([Database](docs/database.md#before-an-upgrade)).
   - `npm run sync:series` writes the new seed format, and keeps each issue's key and the run's details.
 - CI also runs on every push to a `release/` working branch, not only on pull requests and `main`.
 - better-sqlite3 13, which includes its compiled binary for Windows, macOS and Linux. Installing no longer downloads it with the unmaintained `prebuild-install`, and no install script runs for it: `allowScripts` now denies one, because npm would otherwise try to compile it.

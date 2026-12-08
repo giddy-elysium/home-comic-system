@@ -1,4 +1,4 @@
-import { issueId, useTempDatabase } from "./helpers";
+import { issueId, tempDatabase } from "./helpers";
 
 import assert from "node:assert/strict";
 import { before, beforeEach, mock, test } from "node:test";
@@ -25,7 +25,7 @@ before(async () => {
 });
 
 beforeEach(() => {
-  useTempDatabase();
+  tempDatabase();
   revalidated.length = 0;
   cookieJar.clear();
 });

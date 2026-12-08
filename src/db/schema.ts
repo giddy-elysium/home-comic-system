@@ -77,12 +77,64 @@ export const editions = sqliteTable(
   ]
 );
 
-export const issueStatuses = sqliteTable("issue_statuses", {
-  issueId: integer("issue_id")
-    .primaryKey()
-    .references(() => issues.id),
-  status: text("status", { enum: ["owned", "wanted"] }).notNull(),
-  updatedAt: integer("updated_at", { mode: "timestamp" })
+const timestamp = (name: string) =>
+  integer(name, { mode: "timestamp" })
     .notNull()
-    .$defaultFn(() => new Date())
-});
+    .$defaultFn(() => new Date());
+
+export const copies = sqliteTable(
+  "copies",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    issueId: integer("issue_id")
+      .notNull()
+      .references(() => issues.id),
+    editionId: integer("edition_id").references(() => editions.id),
+    condition: text("condition"),
+    grade: real("grade"),
+    certificate: text("certificate"),
+    signature: text("signature"),
+    location: text("location"),
+    pricePaidCents: integer("price_paid_cents"),
+    purchaseDate: text("purchase_date"),
+    notes: text("notes"),
+    createdAt: timestamp("created_at"),
+    updatedAt: timestamp("updated_at")
+  },
+  (table) => [
+    index("copies_issue_idx").on(table.issueId),
+    check("copies_price", sql`${table.pricePaidCents} IS NULL OR ${table.pricePaidCents} >= 0`),
+    check("copies_purchase_date", sql`${table.purchaseDate} IS NULL OR ${table.purchaseDate} GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'`)
+  ]
+);
+
+export const wishlistEntries = sqliteTable(
+  "wishlist_entries",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    issueId: integer("issue_id")
+      .notNull()
+      .references(() => issues.id),
+    editionId: integer("edition_id").references(() => editions.id),
+    createdAt: timestamp("created_at"),
+    acquiredAt: integer("acquired_at", { mode: "timestamp" })
+  },
+  (table) => [
+    uniqueIndex("wishlist_one_open_idx")
+      .on(table.issueId, sql`coalesce(${table.editionId}, 0)`)
+      .where(sql`${table.acquiredAt} IS NULL`)
+  ]
+);
+
+export const readingStatuses = sqliteTable(
+  "reading_statuses",
+  {
+    issueId: integer("issue_id")
+      .primaryKey()
+      .references(() => issues.id),
+    read: integer("read", { mode: "boolean" }).notNull(),
+    rating: integer("rating"),
+    updatedAt: timestamp("updated_at")
+  },
+  (table) => [check("reading_rating", sql`${table.rating} IS NULL OR ${table.rating} BETWEEN 1 AND 5`)]
+);

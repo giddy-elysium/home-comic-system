@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
 
-import { useTempDatabase } from "./helpers";
+import { tempDatabase } from "./helpers";
 import { getDb } from "@/db";
 import { normaliseReleaseDate, seedCatalogue, seedRun, type SeedRun } from "@/db/seed";
 import { findIssue, findSeries, issueName, readCatalog, yearsLabel } from "@/lib/catalog";
@@ -52,7 +52,7 @@ const tableCounts = () =>
     .get();
 
 beforeEach(() => {
-  useTempDatabase();
+  tempDatabase();
   seedCatalogue(getDb(), [xMen1991, xMen2019]);
 });
 

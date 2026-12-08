@@ -1,4 +1,4 @@
-import { issueId, useTempDatabase } from "./helpers";
+import { issueId, tempDatabase } from "./helpers";
 
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -33,7 +33,7 @@ function routesUnder(folder: string, prefix = "/api"): string[] {
 }
 
 beforeEach(() => {
-  useTempDatabase();
+  tempDatabase();
 });
 
 test("search returns the issue first, with whether you own it, and is never cached", async () => {
