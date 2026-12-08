@@ -24,6 +24,7 @@ export default defineConfig({
     { name: "light", testMatch: "accessibility.spec.ts", use: { baseURL: pages.baseURL, colorScheme: "light" } },
     { name: "dark", testMatch: "accessibility.spec.ts", use: { baseURL: pages.baseURL, colorScheme: "dark" } },
     { name: "keyboard", testMatch: "keyboard.spec.ts", use: { baseURL: pages.baseURL } },
+    { name: "api", testMatch: "api-docs.spec.ts", use: { baseURL: pages.baseURL } },
     { name: "journeys", testMatch: "journeys.spec.ts", use: { baseURL: journeys.baseURL } }
   ],
   webServer: servers.map(({ port, baseURL, databasePath }) => ({

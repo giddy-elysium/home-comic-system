@@ -22,20 +22,22 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --import tsx --import ./tests/setup/server-only.mjs --test \"tests/**/*.test.{ts,tsx}\"",
-    "test:coverage": "node --import tsx --import ./tests/setup/server-only.mjs --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=90 --test \"tests/**/*.test.{ts,tsx}\"",
+    "test": "node --import tsx --import ./tests/setup/server-only.mjs --experimental-test-module-mocks --disable-warning=ExperimentalWarning --test \"tests/**/*.test.{ts,tsx}\"",
+    "test:coverage": "node --import tsx --import ./tests/setup/server-only.mjs --experimental-test-module-mocks --disable-warning=ExperimentalWarning --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=90 --test-coverage-branches=85 --test-coverage-functions=90 --test \"tests/**/*.test.{ts,tsx}\"",
     "db:generate": "drizzle-kit generate",
     "sync:series": "node scripts/sync-series-data.mjs",
-    "test:pages": "playwright test"
+    "test:pages": "playwright test",
+    "docs:api": "node --import tsx scripts/write-openapi.ts"
   },
   "dependencies": {
-    "better-sqlite3": "^12.11.1",
+    "@scalar/api-reference": "^1.87.0",
+    "better-sqlite3": "^13.2.0",
     "cheerio": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.88.0",
-    "next": "^16.5.0",
+    "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
@@ -45,6 +47,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
+    "@scalar/openapi-parser": "^0.29.33",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/better-sqlite3": "^9.6.0",
     "@types/jsdom": "^30.0.0",
@@ -53,9 +56,9 @@
     "@types/react-dom": "^19.3.0",
     "axe-core": "^4.14.1",
     "drizzle-kit": "^0.31.11",
-    "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.0",
-    "jsdom": "^29.1.1",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.1",
+    "jsdom": "^31.0.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3"
@@ -64,23 +67,32 @@
     "@esbuild-kit/core-utils": {
       "esbuild": "^0.25.0"
     },
-    "encoding-sniffer": "^1.0.2"
+    "encoding-sniffer": "^1.0.2",
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    }
   },
   "allowScripts": {
-    "better-sqlite3": true,
+    "better-sqlite3": false,
     "esbuild": true
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": ">=24.13.1",
+      "version": ">=24.23.0",
       "onFail": "error"
     },
     "packageManager": {
       "name": "npm",
-      "version": ">=11.8.0",
+      "version": ">=11.21.3",
       "onFail": "error"
     }
   },
-  "packageManager": "npm@11.8.0"
+  "packageManager": "npm@11.21.3"
 }

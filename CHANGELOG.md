@@ -6,6 +6,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **API reference** at `/api-docs`, linked from Settings: every route with requests you can try, the Server Actions with their inputs and results, and the outside services the app uses. It's generated from the same zod definitions the app checks input with, works offline, and follows the app's light and dark themes.
+- The OpenAPI 3.1 document at `/api/openapi.json`, with a copy in `docs/openapi.json` (`npm run docs:api`). Tests check it is valid, up to date, and covers every route under `src/app/api`. CI shows the documented routes in its summary and keeps the file with each run.
+- Tests for the search API and for saving marks, the 0.3.0 import and the theme, including invalid input.
+- An app icon, so browsers show it in the tab instead of asking for a missing one.
+
+### Changed
+
+- CI also runs on every push to a `release/` working branch, not only on pull requests and `main`.
+- better-sqlite3 13, which includes its compiled binary for Windows, macOS and Linux. Installing no longer downloads it with the unmaintained `prebuild-install`, and no install script runs for it: `allowScripts` now denies one, because npm would otherwise try to compile it.
+- The app needs Node 24.23.0 or later and npm 11.21.3 or later, which comes with it. An older npm stops with a clear message instead of failing to compile better-sqlite3. CI uses the latest Node 24.
+- Dependabot now offers new major versions of better-sqlite3.
+- ESLint 10, so installing no longer warns that ESLint 9 is unsupported. Dependabot now offers new major versions of ESLint. The React, accessibility and import rules that Next.js uses don't list ESLint 10 yet, so `overrides` lets them use it. They pass on it as they are.
+- Linting now catches a plain `<a>` to a page in the app, such as `<a href="/collection">`, which Next.js's own check misses. Use `Link` for those.
+- Next.js 16.5.1, jsdom 31 for the component tests, and `actions/cache` 6 in CI.
+
 ## [0.5.0] - 2026-12-06
 
 ### Added

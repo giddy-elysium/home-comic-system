@@ -3,7 +3,7 @@
 [![CI](https://github.com/giddy-elysium/home-comic-system/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/giddy-elysium/home-comic-system/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/tag/giddy-elysium/home-comic-system?label=version&sort=semver)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Node.js 24](https://img.shields.io/badge/node-%E2%89%A524.13.1-339933?logo=node.js&logoColor=white)](.nvmrc)
+[![Node.js 24](https://img.shields.io/badge/node-%E2%89%A524.23.0-339933?logo=node.js&logoColor=white)](.nvmrc)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025E8C?logo=dependabot&logoColor=white)](.github/dependabot.yml)
 [![Keep a Changelog v2.0.0](https://img.shields.io/badge/changelog-Keep%20a%20Changelog%20v2.0.0-%23E05735)](CHANGELOG.md)
@@ -16,8 +16,8 @@ Browse series with their covers, mark each issue as owned or wanted, and see you
 
 ### Requirements
 
-- **Node.js 24** (24.13.1 or later). The version is pinned in `.nvmrc`, so with nvm or fnm you can run `nvm use` / `fnm use`.
-- **npm 11** (11.8.0 or later), which comes with Node 24.
+- **Node.js 24** (24.23.0 or later, which comes with npm 11.21.3). The version is pinned in `.nvmrc`, so with nvm or fnm you can run `nvm use` / `fnm use`.
+- **npm 11** (11.21.3 or later).
 
 ### Install and run
 
@@ -40,10 +40,13 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm test` | Run the automated tests against temporary databases |
 | `npm run test:coverage` | Run the tests and check code coverage against the minimums |
 | `npm run test:pages` | After `npm run build`, open every page in Chrome, in light and dark, check it for accessibility problems, and click through the four main journeys |
+| `npm run docs:api` | Write the OpenAPI document to `docs/openapi.json` after changing a route |
 | `npm run sync:series` | Refresh series data from the publishers' sites |
 | `npm run db:generate` | Create a database migration after changing `src/db/schema.ts` |
 
-CI runs `lint`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count and coverage in the run summary.
+CI runs `lint`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count, coverage and documented API routes in the run summary.
+
+The app documents its own API at `/api-docs` (also linked from Settings): every route, with requests you can try, the Server Actions and their inputs, and the outside services it uses. It works offline. The OpenAPI document is at `/api/openapi.json`, and a copy is kept in [docs/openapi.json](docs/openapi.json).
 
 ### Optional configuration
 

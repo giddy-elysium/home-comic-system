@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/**"]
   pull_request:
 
 permissions:
@@ -23,8 +23,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          check-latest: true
           cache: npm
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: .next/cache
           key: nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**') }}
@@ -49,7 +50,17 @@ jobs:
             echo "| $(count tests) | $(count pass) | $(count fail) | ${lines// /}% | ${branches// /}% | ${funcs// /}% |"
             echo
             echo "Coverage counts the files the tests load (database, collection logic and components). Minimums: 90% lines, 85% branches, 90% functions."
+            echo
+            echo "### API"
+            echo
+            node -e 'const d = require("./docs/openapi.json"); console.log(`OpenAPI ${d.openapi}, version ${d.info.version}: ${Object.keys(d.paths).map((p) => "\`" + p + "\`").join(", ")}. Checked as valid and up to date by the API tests. Browse it at \`/api-docs\` in the running app.`)'
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the OpenAPI document with this run
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: openapi
+          path: docs/openapi.json
       - run: npm run build
-      - name: Check every page for accessibility problems
+      - name: Test pages, keyboard use, journeys and the API page
         run: npm run test:pages
