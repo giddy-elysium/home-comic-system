@@ -7,9 +7,12 @@ coverage
 
 *.tsbuildinfo
 next-env.d.ts
-data/*.db
-data/*.db-*
+data/**/*.db
+data/**/*.db-*
 
 # Playwright
 /test-results/
 /playwright-report/
+
+# npm ci output for npm run check:install
+install-output.txt

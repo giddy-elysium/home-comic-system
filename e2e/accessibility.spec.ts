@@ -5,7 +5,9 @@ import { pages } from "./pages";
 
 async function problems(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
-  return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => [n.target.join(" "), n.any[0]?.message].filter(Boolean).join(" → ")).join("; ")})`);
+  return results.violations.map(
+    (v) => `${v.id}: ${v.help} (${v.nodes.map((n) => [n.target.join(" "), n.any[0]?.message].filter(Boolean).join(" → ")).join("; ")})`
+  );
 }
 
 for (const url of pages) {
@@ -18,7 +20,7 @@ for (const url of pages) {
 }
 
 test("the wishlist with wanted issues, and search with quick results open, have no accessibility problems", async ({ page }) => {
-  await page.goto("/runs/new-mutants");
+  await page.goto("/runs/new-mutants-2019");
   for (const issue of ["#4", "#7"]) {
     const wanted = page.getByRole("group", { name: `${issue} status` }).getByRole("button", { name: "Wanted" });
     if ((await wanted.getAttribute("aria-pressed")) !== "true") await wanted.click();

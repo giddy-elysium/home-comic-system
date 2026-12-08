@@ -30,8 +30,14 @@ jobs:
           path: .next/cache
           key: nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**') }}
           restore-keys: nextjs-${{ hashFiles('package-lock.json') }}-
-      - run: npm ci
+      - name: Install
+        run: |
+          set -o pipefail
+          npm ci 2>&1 | tee install-output.txt
+      - name: Check the install printed no warnings
+        run: npm run check:install -- install-output.txt
       - run: npm run lint
+      - run: npm run format:check
       - run: npm run typecheck
       - name: Test with coverage
         run: |

@@ -4,7 +4,7 @@ import { connection } from "next/server";
 
 import { buttonVariants } from "@/components/ui/button";
 import { TextInput } from "@/components/ui/field";
-import { catalog } from "@/lib/catalog";
+import { mainRun, readCatalog, runHref, yearsLabel } from "@/lib/catalog";
 import { countStatus } from "@/lib/collection";
 import { readCollection } from "@/lib/collection-store";
 import { pickString } from "@/lib/query";
@@ -18,6 +18,7 @@ export default async function AddPage({ searchParams }: Props) {
   await connection();
   const query = (pickString((await searchParams).q) ?? "").trim().slice(0, 100);
   const collection = readCollection();
+  const catalog = readCatalog();
   const runs = query ? searchCatalog(query, catalog, collection).map((group) => group.series) : catalog;
 
   return (
@@ -35,7 +36,7 @@ export default async function AddPage({ searchParams }: Props) {
         </button>
       </form>
 
-      <h2 className="caption mt-10">{query ? `Runs matching “${query}”` : "Runs in the catalogue"}</h2>
+      <h2 className="mt-10 caption">{query ? `Runs matching “${query}”` : "Runs in the catalogue"}</h2>
       {runs.length === 0 ? (
         <p className="mt-3 text-muted">That run isn&apos;t in the catalogue yet.</p>
       ) : (
@@ -43,17 +44,17 @@ export default async function AddPage({ searchParams }: Props) {
           {runs.map((series) => (
             <li key={series.id} className="flex items-center gap-4 border-b border-border py-3">
               <div>
-                <Link href={`/runs/${series.id}`} className="font-semibold underline-offset-3 hover:underline">
+                <Link href={runHref(series)} className="font-semibold underline-offset-3 hover:underline">
                   {series.title}
                 </Link>
-                <p className="caption mt-1">
-                  {series.publisher} · {series.rangeLabel}
+                <p className="mt-1 caption">
+                  {series.publisher} · {yearsLabel(series)}
                 </p>
               </div>
               <span className="ml-auto text-small text-muted">
-                {countStatus(collection[series.id] ?? {}, "owned")} of {series.issueCount} owned
+                {countStatus(mainRun(series), collection, "owned")} of {mainRun(series).length} owned
               </span>
-              <Link href={`/runs/${series.id}?show=missing`} className={buttonVariants()}>
+              <Link href={`${runHref(series)}?show=missing`} className={buttonVariants()}>
                 Mark what I own
               </Link>
             </li>

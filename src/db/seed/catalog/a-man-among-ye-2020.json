@@ -1,0 +1,149 @@
+{
+  "key": "a-man-among-ye-2020",
+  "title": "A Man Among Ye",
+  "publisher": {
+    "key": "image",
+    "name": "Image"
+  },
+  "startYear": 2020,
+  "endYear": 2022,
+  "sourceUrl": "https://imagecomics.com/comics/series/a-man-among-ye",
+  "issues": [
+    {
+      "key": "1",
+      "label": "1",
+      "kind": "main",
+      "sortKey": 1,
+      "title": "A Man Among Ye #1",
+      "releaseDate": "June 17, 2020",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-1",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/AMAY001Cov_Fullsize.jpg?mtime=1614293834"
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "label": "2",
+      "kind": "main",
+      "sortKey": 2,
+      "title": "A Man Among Ye #2",
+      "releaseDate": "August 19, 2020",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-2",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye02_solicit.jpg?mtime=1614293835"
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "label": "3",
+      "kind": "main",
+      "sortKey": 3,
+      "title": "A Man Among Ye #3",
+      "releaseDate": "October 28, 2020",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-3",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye03_solicit.jpg?mtime=1614293835"
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "label": "4",
+      "kind": "main",
+      "sortKey": 4,
+      "title": "A Man Among Ye #4",
+      "releaseDate": "January 13, 2021",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-4",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye04_solicit_web.jpg?mtime=1614293835"
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "label": "5",
+      "kind": "main",
+      "sortKey": 5,
+      "title": "A Man Among Ye #5",
+      "releaseDate": "July 14, 2021",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-5",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye_05a.jpg?mtime=1619203623"
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "label": "6",
+      "kind": "main",
+      "sortKey": 6,
+      "title": "A Man Among Ye #6",
+      "releaseDate": "August 11, 2021",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-6",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye06a_cov.jpg?mtime=1621624563"
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "label": "7",
+      "kind": "main",
+      "sortKey": 7,
+      "title": "A Man Among Ye #7",
+      "releaseDate": "October 27, 2021",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-7",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamong_07a.jpg?mtime=1624645263"
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "label": "8",
+      "kind": "main",
+      "sortKey": 8,
+      "title": "A Man Among Ye #8",
+      "releaseDate": "February 16, 2022",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-8",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamong08a.jpg?mtime=1627082823"
+        }
+      ]
+    }
+  ]
+}

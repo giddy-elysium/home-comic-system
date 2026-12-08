@@ -21,10 +21,7 @@ export function NavLinks({ wantedCount }: { wantedCount: number }) {
           key={section}
           href={href}
           aria-current={current === section ? "page" : undefined}
-          className={cn(
-            "flex items-center gap-2 border-b-[3px] border-transparent pt-[3px] text-muted",
-            current === section && "border-accent text-text"
-          )}
+          className={cn("flex items-center gap-2 border-b-[3px] border-transparent pt-[3px] text-muted", current === section && "border-accent text-text")}
         >
           {label}
           {section === "wishlist" && (

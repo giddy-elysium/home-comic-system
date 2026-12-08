@@ -19,7 +19,7 @@ import { PreviewForm } from "@/components/ui/preview-form";
 import { Progress } from "@/components/ui/progress";
 import { NewBadge, StatusLabel } from "@/components/ui/status-label";
 import { StatusToggle } from "@/components/ui/status-toggle";
-import { catalog } from "@/lib/catalog";
+import type { CatalogIssue } from "@/lib/catalog";
 import type { IssueStatus } from "@/lib/collection";
 
 async function assertAccessible(element: Element) {
@@ -96,19 +96,32 @@ test("progress reports how many of the run you own", async () => {
 
 test("breadcrumbs link back up and mark the current page", async () => {
   const view = await render(
-    <Breadcrumbs items={[{ label: "Collection", href: "/collection" }, { label: "New Mutants", href: "/runs/new-mutants" }, { label: "#4" }]} />
+    <Breadcrumbs items={[{ label: "Collection", href: "/collection" }, { label: "New Mutants", href: "/runs/new-mutants-2019" }, { label: "#4" }]} />
   );
 
-  assert.deepEqual([...view.querySelectorAll("a")].map((link) => link.getAttribute("href")), ["/collection", "/runs/new-mutants"]);
+  assert.deepEqual(
+    [...view.querySelectorAll("a")].map((link) => link.getAttribute("href")),
+    ["/collection", "/runs/new-mutants-2019"]
+  );
   assert.equal(view.querySelector('[aria-current="page"]')?.textContent, "#4");
   await assertAccessible(view);
 });
 
 test("a cover card links to its issue and says whether you own it", async () => {
-  const [issue] = catalog[0].issues;
-  const view = await render(<CoverCard seriesId={catalog[0].id} issue={issue} status={null} withToggle notOwnedLabel="not-owned" />);
+  const issue: CatalogIssue = {
+    id: 7,
+    key: "annual-1",
+    label: "Annual 1",
+    kind: "annual",
+    title: "X-Men Annual #1",
+    releaseDate: null,
+    imageUrl: "",
+    issueUrl: ""
+  };
+  const view = await render(<CoverCard series={{ key: "x-men-1991" }} issue={issue} status={null} withToggle notOwnedLabel="not-owned" />);
 
-  assert.equal(view.querySelector("a")?.getAttribute("href"), `/runs/${catalog[0].id}/issues/${issue.issueNumber}`);
+  assert.equal(view.querySelector("a")?.getAttribute("href"), "/runs/x-men-1991/issues/annual-1");
+  assert.match(view.textContent ?? "", /Annual #1/);
   assert.equal(view.querySelector("img")?.getAttribute("alt"), `${issue.title} cover`);
   assert.match(view.textContent ?? "", /Not owned/);
   assert.equal(view.querySelectorAll('[role="group"] button').length, 2);
@@ -130,7 +143,7 @@ test("a link styled as a primary button keeps the primary text colour", () => {
 });
 
 test("I bought it says which issue, starting with the words on the button", async () => {
-  const view = await render(<BoughtButton seriesId="new-mutants" issueNumber={4} label="New Mutants #4" />);
+  const view = await render(<BoughtButton issueId={4} label="New Mutants #4" />);
 
   assert.equal(view.querySelector("button")?.textContent, "I bought it for New Mutants #4");
   await assertAccessible(view);
@@ -201,6 +214,9 @@ test("the theme choice is a labelled group with the current theme selected", asy
   const radios = [...view.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
 
   assert.equal(view.querySelector("legend")?.textContent, "Theme");
-  assert.deepEqual(radios.map((radio) => radio.checked), [false, false, true]);
+  assert.deepEqual(
+    radios.map((radio) => radio.checked),
+    [false, false, true]
+  );
   await assertAccessible(view);
 });

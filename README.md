@@ -30,21 +30,22 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 
 ### Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the development server with hot reload |
-| `npm run build` | Create a production build |
-| `npm start` | Serve the production build (run `npm run build` first) |
-| `npm run lint` | Check the code with ESLint |
-| `npm run typecheck` | Check TypeScript types |
-| `npm test` | Run the automated tests against temporary databases |
-| `npm run test:coverage` | Run the tests and check code coverage against the minimums |
-| `npm run test:pages` | After `npm run build`, open every page in Chrome, in light and dark, check it for accessibility problems, and click through the four main journeys |
-| `npm run docs:api` | Write the OpenAPI document to `docs/openapi.json` after changing a route |
-| `npm run sync:series` | Refresh series data from the publishers' sites |
-| `npm run db:generate` | Create a database migration after changing `src/db/schema.ts` |
+| Command                 | What it does                                                                                                                                       |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`           | Start the development server with hot reload                                                                                                       |
+| `npm run build`         | Create a production build                                                                                                                          |
+| `npm start`             | Serve the production build (run `npm run build` first)                                                                                             |
+| `npm run lint`          | Check the code with ESLint                                                                                                                         |
+| `npm run format`        | Format every file with Prettier (`format:check` only checks)                                                                                       |
+| `npm run typecheck`     | Check TypeScript types                                                                                                                             |
+| `npm test`              | Run the automated tests against temporary databases                                                                                                |
+| `npm run test:coverage` | Run the tests and check code coverage against the minimums                                                                                         |
+| `npm run test:pages`    | After `npm run build`, open every page in Chrome, in light and dark, check it for accessibility problems, and click through the four main journeys |
+| `npm run docs:api`      | Write the OpenAPI document to `docs/openapi.json` after changing a route                                                                           |
+| `npm run sync:series`   | Refresh series data from the publishers' sites                                                                                                     |
+| `npm run db:generate`   | Create a database migration after changing `src/db/schema.ts`                                                                                      |
 
-CI runs `lint`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count, coverage and documented API routes in the run summary.
+CI runs `lint`, `format:check`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count, coverage and documented API routes in the run summary.
 
 The app documents its own API at `/api-docs` (also linked from Settings): every route, with requests you can try, the Server Actions and their inputs, and the outside services it uses. It works offline. The OpenAPI document is at `/api/openapi.json`, and a copy is kept in [docs/openapi.json](docs/openapi.json).
 
@@ -54,7 +55,7 @@ Copy `.env.example` to `.env.local` to override settings. The only setting today
 
 ### Refreshing series data
 
-Issue and cover data for the supported series is committed in `src/db/seed/catalog/`. To re-download it from the publishers' sites:
+Issue and cover data for the supported series is committed in `src/db/seed/catalog/`, one file per run, and loaded into the database when the app starts ([Database](docs/database.md#the-catalogue-seed)). To refresh A Man Among Ye from Image's site, keeping each issue's key:
 
 ```bash
 npm run sync:series

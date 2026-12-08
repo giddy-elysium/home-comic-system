@@ -4,24 +4,16 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import type { z } from "zod";
 
-import { browserMarksInput, issueStatusInput, themeInput } from "@/lib/api/contracts";
-import { parseBrowserMarks } from "@/lib/browser-import";
-import { importIssueStatuses, writeIssueStatus } from "@/lib/collection-store";
+import { issueStatusInput, themeInput } from "@/lib/api/contracts";
+import { isCatalogIssue } from "@/lib/catalog";
+import { writeIssueStatus } from "@/lib/collection-store";
 import { themeCookie } from "@/lib/theme";
 
 export async function setIssueStatus(input: z.input<typeof issueStatusInput>) {
-  const { seriesId, issueNumber, status } = issueStatusInput.parse(input);
-  writeIssueStatus(seriesId, issueNumber, status);
+  const { issueId, status } = issueStatusInput.parse(input);
+  if (!isCatalogIssue(issueId)) throw new Error("Unknown issue.");
+  writeIssueStatus(issueId, status);
   revalidatePath("/", "layout");
-}
-
-export async function importBrowserMarks(raw: string) {
-  const { entries, rejected } = parseBrowserMarks(browserMarksInput.parse(raw));
-  const { inserted, skipped } = importIssueStatuses(entries);
-  if (inserted > 0) {
-    revalidatePath("/", "layout");
-  }
-  return { inserted, skipped, rejected };
 }
 
 export async function setTheme(input: unknown) {

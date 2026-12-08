@@ -1,63 +1,100 @@
-import aManAmongYeIssues from "@/db/seed/catalog/a-man-among-ye.json";
-import newMutantsIssues from "@/db/seed/catalog/new-mutants.json";
+import { getDb } from "@/db";
+import { issueKinds } from "@/db/schema";
+
+export type IssueKind = (typeof issueKinds)[number];
 
 export type CatalogIssue = {
-  issueNumber: number;
+  id: number;
+  key: string;
+  label: string;
+  kind: IssueKind;
   title: string;
-  releaseDate: string;
+  releaseDate: string | null;
   imageUrl: string;
   issueUrl: string;
 };
 
 export type CatalogSeries = {
-  id: string;
+  id: number;
+  key: string;
   title: string;
-  rangeLabel: string;
   publisher: string;
-  issueCount: number;
+  startYear: number;
+  endYear: number | null;
   issues: CatalogIssue[];
 };
 
-export const catalog: CatalogSeries[] = [
-  {
-    id: "new-mutants",
-    title: "New Mutants",
-    rangeLabel: "2019-2022",
-    publisher: "Marvel",
-    issueCount: 33,
-    issues: newMutantsIssues
-  },
-  {
-    id: "a-man-among-ye",
-    title: "A Man Among Ye",
-    rangeLabel: "2020-2022",
-    publisher: "Image",
-    issueCount: 8,
-    issues: aManAmongYeIssues
-  }
-];
+const kindOrder = (kind: IssueKind) => issueKinds.indexOf(kind);
 
-export function isCatalogIssue(seriesId: string, issueNumber: number) {
-  return catalog.some(
-    (series) => series.id === seriesId && series.issues.some((issue) => issue.issueNumber === issueNumber)
+export function compareIssues(a: Pick<CatalogIssue, "kind"> & { sortKey: number }, b: Pick<CatalogIssue, "kind"> & { sortKey: number }) {
+  return kindOrder(a.kind) - kindOrder(b.kind) || a.sortKey - b.sortKey;
+}
+
+export function readCatalog(): CatalogSeries[] {
+  const rows = getDb()
+    .query.series.findMany({
+      with: { publisher: true, issues: { with: { editions: { where: { isDefault: true } } } } },
+      orderBy: { title: "asc", startYear: "asc" }
+    })
+    .sync();
+
+  return rows.map((row) => ({
+    id: row.id,
+    key: row.key,
+    title: row.title,
+    publisher: row.publisher.name,
+    startYear: row.startYear,
+    endYear: row.endYear,
+    issues: row.issues.sort(compareIssues).map((issue) => ({
+      id: issue.id,
+      key: issue.key,
+      label: issue.label,
+      kind: issue.kind,
+      title: issue.title,
+      releaseDate: issue.releaseDate,
+      imageUrl: issue.editions[0]?.imageUrl ?? "",
+      issueUrl: issue.sourceUrl ?? ""
+    }))
+  }));
+}
+
+export function isCatalogIssue(issueId: number) {
+  return (
+    getDb()
+      .query.issues.findFirst({ columns: { id: true }, where: { id: issueId } })
+      .sync() !== undefined
   );
 }
 
-export function findSeries(seriesId: string) {
-  return catalog.find((series) => series.id === seriesId);
+export function findSeries(key: string) {
+  return readCatalog().find((series) => series.key === key);
 }
 
-export function findIssue(seriesId: string, issueKey: string) {
-  const series = findSeries(seriesId);
-  if (!series || !/^\d+$/.test(issueKey)) return undefined;
+export function findIssue(seriesKey: string, issueKey: string) {
+  const series = findSeries(seriesKey);
+  const index = series?.issues.findIndex((issue) => issue.key === issueKey) ?? -1;
+  if (!series || index === -1) return undefined;
 
-  const index = series.issues.findIndex((issue) => issue.issueNumber === Number(issueKey));
-  if (index === -1) return undefined;
-
-  return {
-    series,
-    issue: series.issues[index],
-    previous: series.issues[index - 1],
-    next: series.issues[index + 1]
-  };
+  return { series, issue: series.issues[index], previous: series.issues[index - 1], next: series.issues[index + 1] };
 }
+
+export const mainRun = (series: CatalogSeries) => series.issues.filter((issue) => issue.kind === "main");
+
+export const yearsLabel = (series: Pick<CatalogSeries, "startYear" | "endYear">) =>
+  series.endYear === null
+    ? `${series.startYear}-present`
+    : series.endYear === series.startYear
+      ? `${series.startYear}`
+      : `${series.startYear}-${series.endYear}`;
+
+export const runName = (series: Pick<CatalogSeries, "title" | "startYear">) => `${series.title} (${series.startYear})`;
+
+export const issueName = (issue: Pick<CatalogIssue, "kind" | "label">) => (issue.kind === "main" ? `#${issue.label}` : issue.label.replace(/\s(\S+)$/, " #$1"));
+
+export const runHref = (series: Pick<CatalogSeries, "key">) => `/runs/${series.key}`;
+
+export const issueHref = (series: Pick<CatalogSeries, "key">, issue: Pick<CatalogIssue, "key">) => `${runHref(series)}/issues/${issue.key}`;
+
+const releaseDateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+
+export const formatReleaseDate = (isoDate: string) => releaseDateFormat.format(new Date(`${isoDate}T00:00:00Z`));

@@ -9,7 +9,8 @@ for (const url of pages) {
     if (url === "/api-docs") await expect(page.locator(".scalar-app main")).toBeVisible({ timeout: 15000 });
 
     const expected = await page.evaluate(() => {
-      const selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      const selector =
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
       return [...document.querySelectorAll<HTMLElement>(selector)]
         .filter((element) => !element.closest("[inert], .scalar-app") && element.getAttribute("tabindex") !== "-1")
         .filter((element) => !(element instanceof HTMLInputElement && element.type === "radio" && !element.checked))
@@ -47,7 +48,10 @@ for (const url of pages) {
       if (!focused.hasRing) withoutRing.push(focused.name);
     }
 
-    expect(expected.filter((_, index) => !reached.has(index)), "controls Tab never reached").toEqual([]);
+    expect(
+      expected.filter((_, index) => !reached.has(index)),
+      "controls Tab never reached"
+    ).toEqual([]);
     expect(withoutRing, "controls with no visible focus ring").toEqual([]);
     if (url === "/api-docs") expect(enteredScalar, "Tab moves into the API reference and back out").toBe(true);
   });

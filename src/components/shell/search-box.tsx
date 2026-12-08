@@ -148,7 +148,7 @@ export function SearchBox() {
                 {results.map((result, index) => (
                   <li key={result.href} role="presentation">
                     {(index === 0 || results[index - 1].runLabel !== result.runLabel) && (
-                      <p className="caption px-4 pt-3 pb-1" aria-hidden>
+                      <p className="px-4 pt-3 pb-1 caption" aria-hidden>
                         {result.runLabel}
                       </p>
                     )}

@@ -52,7 +52,9 @@ export function CopySaveFailed() {
         <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0 text-danger" />
         <div>
           <p className="font-semibold">Your copy wasn&apos;t saved</p>
-          <p className="mt-1 text-small text-muted">The collection couldn&apos;t be reached. Nothing was stored, so trying again won&apos;t add a second copy.</p>
+          <p className="mt-1 text-small text-muted">
+            The collection couldn&apos;t be reached. Nothing was stored, so trying again won&apos;t add a second copy.
+          </p>
           <Button variant="primary" className="mt-3">
             Try again
           </Button>

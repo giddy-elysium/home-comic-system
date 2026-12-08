@@ -6,23 +6,58 @@ import path from "node:path";
 import Database from "better-sqlite3";
 import { drizzle, type BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
+import { readMigrationFiles } from "drizzle-orm/migrator";
 
-import * as schema from "./schema";
+import { relations } from "./relations";
+import { seedCatalogue } from "./seed";
 
-type Db = BetterSQLite3Database<typeof schema> & { $client: Database.Database };
+export type Db = BetterSQLite3Database<typeof relations> & { $client: Database.Database };
 
 const globalForDb = globalThis as unknown as { db?: Db };
 
-function openDb(): Db {
-  const projectRoot = path.join(/* turbopackIgnore: true */ process.cwd());
-  const file = path.resolve(projectRoot, process.env.DATABASE_PATH ?? "data/collection.db");
+const projectRoot = () => path.join(/* turbopackIgnore: true */ process.cwd());
+
+export const defaultMigrationsFolder = () => path.join(projectRoot(), "src", "db", "migrations");
+
+function appliedMigrationCount(sqlite: Database.Database) {
+  const table = sqlite.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = '__drizzle_migrations'").get();
+  return table ? (sqlite.prepare("SELECT count(*) AS n FROM __drizzle_migrations").get() as { n: number }).n : 0;
+}
+
+const hasTables = (sqlite: Database.Database) =>
+  sqlite.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").get() !== undefined;
+
+export function backupPath(file: string, now = new Date()) {
+  const stamp = now.toISOString().replace(/[:.]/g, "-");
+  return path.join(path.dirname(file), "backups", `${path.basename(file, ".db")}-${stamp}-before-upgrade.db`);
+}
+
+export function backupDatabase(sqlite: Database.Database, file: string) {
+  const target = backupPath(file);
+  mkdirSync(path.dirname(target), { recursive: true });
+  sqlite.prepare("VACUUM INTO ?").run(target);
+  return target;
+}
+
+export function openDatabase(file: string, migrationsFolder = defaultMigrationsFolder()): Db {
   mkdirSync(path.dirname(file), { recursive: true });
 
   const sqlite = new Database(file);
   sqlite.pragma("journal_mode = WAL");
+  const db = drizzle({ client: sqlite, relations });
 
-  const db = drizzle(sqlite, { schema });
-  migrate(db, { migrationsFolder: path.join(projectRoot, "src", "db", "migrations") });
+  const pending = readMigrationFiles({ migrationsFolder }).length - appliedMigrationCount(sqlite);
+  const backup = pending > 0 && hasTables(sqlite) ? backupDatabase(sqlite, file) : undefined;
+
+  try {
+    migrate(db, { migrationsFolder });
+  } catch (cause) {
+    sqlite.close();
+    const saved = backup ? ` A copy from just before the upgrade is at ${backup}.` : "";
+    throw new Error(`Upgrading the database failed, so ${file} was left as it was.${saved}`, { cause });
+  }
+
+  seedCatalogue(db);
   return db;
 }
 
@@ -32,6 +67,6 @@ export function closeDb() {
 }
 
 export function getDb(): Db {
-  globalForDb.db ??= openDb();
+  globalForDb.db ??= openDatabase(path.resolve(projectRoot(), process.env.DATABASE_PATH ?? "data/collection.db"));
   return globalForDb.db;
 }
