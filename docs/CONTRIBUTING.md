@@ -21,6 +21,17 @@ A change isn't done until it brings the tests for what it changes:
 | A page | Add its URL to the page checks | `e2e/accessibility.spec.ts` |
 | A step in one of the [Page Map](https://github.com/giddy-elysium/home-comic-system/wiki/Page-Map) flows | Update the journey | `e2e/journeys.spec.ts` |
 
+## Dependencies
+
+CI fails when `npm ci` prints a deprecated package or an install script that `allowScripts` doesn't cover, and its summary names each one. To check locally:
+
+```bash
+npm ci > install-output.txt 2>&1
+npm run check:install -- install-output.txt
+```
+
+Fix the warning by upgrading, replacing or overriding the package, or by adding the install script to `allowScripts`. If it can't be fixed yet, add it to `allowedWarnings` in [install-warnings.json](../install-warnings.json) with its `kind` (`deprecated` or `install-script`), the `package` name, a `reason` and the `issue` that tracks it, such as `#123`. CI then passes and shows the warning with its reason.
+
 ## Issues
 
 New issues use the **Plan a change** form, which asks for the user story, problem, scope, acceptance criteria and verification. Check the [roadmap](https://github.com/giddy-elysium/home-comic-system/wiki/Roadmap) first, and extend an existing issue when it already covers the outcome.

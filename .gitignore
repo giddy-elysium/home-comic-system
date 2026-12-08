@@ -13,3 +13,6 @@ data/*.db-*
 # Playwright
 /test-results/
 /playwright-report/
+
+# npm ci output for npm run check:install
+install-output.txt

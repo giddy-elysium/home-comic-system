@@ -27,7 +27,8 @@
     "db:generate": "drizzle-kit generate",
     "sync:series": "node scripts/sync-series-data.mjs",
     "test:pages": "playwright test",
-    "docs:api": "node --import tsx scripts/write-openapi.ts"
+    "docs:api": "node --import tsx scripts/write-openapi.ts",
+    "check:install": "node --import tsx scripts/check-install.ts"
   },
   "dependencies": {
     "@scalar/api-reference": "^1.87.0",
