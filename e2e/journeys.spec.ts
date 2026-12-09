@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 test.describe.configure({ mode: "serial" });
 
 function statusButton(page: Page, issue: number, name: "Owned" | "Wanted") {
-  return page.getByRole("group", { name: `#${issue} status` }).getByRole("button", { name });
+  return page.getByRole("group", { name: `#${issue} covers` }).getByRole("button", { name: `${name === "Owned" ? "Own" : "Want"} Cover A`, exact: true });
 }
 
 async function mark(page: Page, issue: number, name: "Owned" | "Wanted") {
@@ -19,15 +19,15 @@ async function progress(page: Page) {
 
 test("4. Add my first comics: a run not in the catalogue, then one that is", async ({ page }) => {
   await page.goto("/collection");
-  await page.getByRole("link", { name: "Add your first comic" }).click();
-  await expect(page).toHaveURL("/add");
+  await page.getByRole("link", { name: "Find your first comic" }).click();
+  await expect(page).toHaveURL("/find");
   await page.goBack();
   await expect(page).toHaveURL("/collection");
-  await page.getByRole("link", { name: "Add", exact: true }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Find", exact: true }).click();
 
   await page.getByRole("searchbox", { name: "Find a run" }).fill("saga");
-  await page.getByRole("button", { name: "Find" }).click();
-  await expect(page).toHaveURL("/add?q=saga");
+  await page.getByRole("button", { name: "Find", exact: true }).click();
+  await expect(page).toHaveURL("/find?q=saga");
   await expect(page.getByText("That run isn't in the catalogue yet.")).toBeVisible();
 
   await page.getByRole("link", { name: "Add a series" }).click();
@@ -35,10 +35,10 @@ test("4. Add my first comics: a run not in the catalogue, then one that is", asy
   await expect(page.getByRole("textbox", { name: "Title" })).toHaveValue("saga");
   await expect(page.getByRole("button", { name: "Add series and continue" })).toBeDisabled();
   await page.getByRole("link", { name: "Cancel" }).click();
-  await expect(page).toHaveURL("/add?q=saga");
+  await expect(page).toHaveURL("/find?q=saga");
 
   await page.getByRole("searchbox", { name: "Find a run" }).fill("new mutants");
-  await page.getByRole("button", { name: "Find" }).click();
+  await page.getByRole("button", { name: "Find", exact: true }).click();
   await page.getByRole("link", { name: "Mark what I own" }).first().click();
   await expect(page).toHaveURL("/runs/new-mutants-2019?show=missing");
 
@@ -79,7 +79,7 @@ test("2. Browse at home and pick something to read", async ({ page }) => {
   await expect(page.getByText("Reading").first()).toBeVisible();
   await page.getByRole("group", { name: "View" }).getByRole("link", { name: "list" }).click();
   await expect(page).toHaveURL("/collection?view=list&publisher=Marvel");
-  await page.getByRole("group", { name: "View" }).getByRole("link", { name: "shelves" }).click();
+  await page.getByRole("group", { name: "View" }).getByRole("link", { name: "Covers" }).click();
   await expect(page).toHaveURL("/collection?publisher=Marvel");
 
   await page.locator('a[href="/runs/new-mutants-2019"]').first().click();

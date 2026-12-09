@@ -50,6 +50,22 @@ export const issueStatusInput = z
   })
   .meta({ id: "IssueStatusInput" });
 
+export const coverStatusInput = z
+  .object({
+    issueId: z
+      .number()
+      .int()
+      .positive()
+      .meta({ description: "The issue's id in the catalogue.", examples: [4] }),
+    editionId: z
+      .number()
+      .int()
+      .positive()
+      .meta({ description: "The id of one of the issue's covers.", examples: [12] }),
+    status: status.meta({ description: "`owned`, `wanted`, or `null` to clear the mark, for this cover only." })
+  })
+  .meta({ id: "CoverStatusInput" });
+
 export const themeInput = z.enum(themes).meta({ id: "ThemeInput", description: "`system` follows the computer's setting." });
 
 export const serverActions = [
@@ -59,6 +75,13 @@ export const serverActions = [
     input: issueStatusInput,
     returns: undefined,
     usedBy: "Owned and Wanted buttons, I bought it"
+  },
+  {
+    name: "setCoverStatus",
+    summary: "Mark one cover of an issue owned or wanted, or clear it. The issue counts as owned while you own any of its covers.",
+    input: coverStatusInput,
+    returns: undefined,
+    usedBy: "The covers on a run page"
   },
   { name: "setTheme", summary: "Save the theme in a cookie for a year, or clear it for System.", input: themeInput, returns: undefined, usedBy: "Settings" }
 ] as const;

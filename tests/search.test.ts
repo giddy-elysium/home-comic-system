@@ -130,3 +130,13 @@ test("keeps two runs with the same title apart, and a year picks one", () => {
     ["x-men-1991"]
   );
 });
+
+test("dots and apostrophes don't split a title, so mask finds M.A.S.K. and dorc finds D'Orc", () => {
+  const mask = run("m-a-s-k-2026", "M.A.S.K.", "Image", 2026, null, [issue("1")]);
+  const dorc = run("dorc-2026", "D'Orc", "Image", 2026, null, [issue("1")]);
+  const titles = (query: string) => searchCatalog(query, [mask, dorc, newMutants], {}).map((group) => group.series.title);
+  assert.deepEqual(titles("mask"), ["M.A.S.K."]);
+  assert.deepEqual(titles("m.a.s.k. 1"), ["M.A.S.K."]);
+  assert.deepEqual(titles("dorc"), ["D'Orc"]);
+  assert.deepEqual(titles("d'orc"), ["D'Orc"]);
+});

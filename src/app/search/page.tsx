@@ -38,7 +38,7 @@ export default async function SearchPage({ searchParams }: Props) {
         <div className="mt-3 max-w-[720px] text-muted">
           <p>Nothing in the catalogue matches. Check the spelling, or search for the title without the issue number.</p>
           <p className="mt-3">
-            <Link href={`/add?q=${encodeURIComponent(query)}`} className="text-text underline underline-offset-3">
+            <Link href={`/find?q=${encodeURIComponent(query)}`} className="text-text underline underline-offset-3">
               Add it to your collection
             </Link>{" "}
             if it isn&apos;t in the catalogue yet.

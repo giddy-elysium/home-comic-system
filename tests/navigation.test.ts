@@ -11,9 +11,10 @@ test("highlights the section a page belongs to, whatever the route to it", () =>
   assert.equal(sectionFor("/runs/new-mutants-2019/issues/4"), "collection");
   assert.equal(sectionFor("/copies/12"), "collection");
   assert.equal(sectionFor("/wishlist"), "wishlist");
-  assert.equal(sectionFor("/add"), "add");
-  assert.equal(sectionFor("/runs/new"), "add");
-  assert.equal(sectionFor("/runs/new-mutants-2019/issues/new"), "add");
+  assert.equal(sectionFor("/pull-list"), "pull-list");
+  assert.equal(sectionFor("/find"), "find");
+  assert.equal(sectionFor("/runs/new"), "find");
+  assert.equal(sectionFor("/runs/new-mutants-2019/issues/new"), "find");
   assert.equal(sectionFor("/search"), null);
   assert.equal(sectionFor("/settings"), null);
 });

@@ -78,6 +78,25 @@ export function findIssue(seriesKey: string, issueKey: string) {
   return { series, issue: series.issues[index], previous: series.issues[index - 1], next: series.issues[index + 1] };
 }
 
+export type CatalogEdition = { id: number; issueId: number; key: string; name: string; imageUrl: string; isDefault: boolean };
+
+/** Every cover of every issue in a run, the default cover first. */
+export function readRunEditions(seriesId: number): Record<number, CatalogEdition[]> {
+  const rows = getDb()
+    .$client.prepare(
+      "SELECT e.id, e.issue_id AS issueId, e.key, e.name, coalesce(e.image_url, '') AS imageUrl, e.is_default AS isDefault FROM editions e JOIN issues i ON i.id = e.issue_id WHERE i.series_id = ? ORDER BY e.issue_id, e.is_default DESC, e.id"
+    )
+    .all(seriesId) as (Omit<CatalogEdition, "isDefault"> & { isDefault: number })[];
+
+  const byIssue: Record<number, CatalogEdition[]> = {};
+  for (const row of rows) (byIssue[row.issueId] ??= []).push({ ...row, isDefault: row.isDefault === 1 });
+  return byIssue;
+}
+
+export function isEditionOf(editionId: number, issueId: number) {
+  return getDb().$client.prepare("SELECT 1 FROM editions WHERE id = ? AND issue_id = ?").get(editionId, issueId) !== undefined;
+}
+
 export const mainRun = (series: CatalogSeries) => series.issues.filter((issue) => issue.kind === "main");
 
 export const yearsLabel = (series: Pick<CatalogSeries, "startYear" | "endYear">) =>
