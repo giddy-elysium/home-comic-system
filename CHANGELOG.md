@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `npm run import:image -- <series>` reads any Image Comics series into the catalogue, such as `final-boss` or `m-a-s-k`. Each run gets every issue (not only the recent ones), its one-shots, specials and collected editions, a portrait cover and the variant covers, lettered with their artists where Image credits them. `--dry-run` reports without writing ([README](README.md#refreshing-series-data)).
+  - One Image page can hold several runs, so M.A.S.K. and M.A.S.K. Origins come in as two, and the Gehenna page as Naked Aggression, Gehenna in Tokyo and Lust for Conquest.
+  - Reading a series again updates it in place and keeps each run's address. Copies, the wishlist and reading are never changed.
+  - A release that can't be read leaves its run as it was, and is listed at the end with anything else to look at, such as a missing cover or date.
+  - It names itself to Image's site, asks for one page a second, and keeps pages in `data/cache/`.
+
+### Changed
+
+- `npm run sync:series` uses the same reader, so A Man Among Ye now has its two collected editions and its variant covers.
+- A catalogue refresh without a cover or release date keeps the one already stored, rather than clearing it.
+
+### Fixed
+
+- A Man Among Ye shows its real covers, not Image's cropped social-media images (#36).
+- Issue names put `#` only before a number, so a collection reads Vol. 1 TP, not Vol. 1 #TP.
+
 ## [0.6.0] - 2026-12-08
 
 ### Added

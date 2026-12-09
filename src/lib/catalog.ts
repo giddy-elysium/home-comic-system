@@ -89,7 +89,11 @@ export const yearsLabel = (series: Pick<CatalogSeries, "startYear" | "endYear">)
 
 export const runName = (series: Pick<CatalogSeries, "title" | "startYear">) => `${series.title} (${series.startYear})`;
 
-export const issueName = (issue: Pick<CatalogIssue, "kind" | "label">) => (issue.kind === "main" ? `#${issue.label}` : issue.label.replace(/\s(\S+)$/, " #$1"));
+/** "#4", "Annual #1" and "#1 Reprint", but "Vol. 1 TP" and "Masked Vigilante" have no number to mark. */
+export function issueName(issue: Pick<CatalogIssue, "kind" | "label">) {
+  if (issue.kind === "main" || /^(\d|½)/.test(issue.label)) return `#${issue.label}`;
+  return issue.label.replace(/\s(\d[\d.]*|½)$/, " #$1");
+}
 
 export const runHref = (series: Pick<CatalogSeries, "key">) => `/runs/${series.key}`;
 

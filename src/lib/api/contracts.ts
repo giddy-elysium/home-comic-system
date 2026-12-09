@@ -65,14 +65,14 @@ export const serverActions = [
 
 export const outsideServices = [
   {
-    name: "Marvel and Image websites",
-    url: "https://www.marvel.com/comics",
-    use: "`npm run sync:series` reads issue lists and cover links for the catalogue.",
-    when: "Only when you run the script"
+    name: "Image Comics website",
+    url: "https://imagecomics.com/comics/series",
+    use: "`npm run import:image` and `npm run sync:series` read each series' releases, collections and covers for the catalogue, one page a second, and keep pages in `data/cache/`.",
+    when: "Only when you run the scripts"
   },
   {
     name: "Marvel and Image cover images",
-    url: "https://cdn.marvel.com",
+    url: "https://cdn.imagecomics.com",
     use: "Cover images, loaded through Next.js image optimisation.",
     when: "When a page shows a cover"
   }

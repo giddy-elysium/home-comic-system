@@ -15,14 +15,19 @@
       "kind": "main",
       "sortKey": 1,
       "title": "A Man Among Ye #1",
-      "releaseDate": "June 17, 2020",
+      "releaseDate": "2020-06-17",
       "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-1",
       "editions": [
         {
           "key": "a",
           "name": "Cover A",
           "default": true,
-          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/AMAY001Cov_Fullsize.jpg?mtime=1614293834"
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/518905/a-man-among-ye-1_16e4474b0d.jpg"
+        },
+        {
+          "key": "v518906",
+          "name": "Cover B (Stjepan Šejić)",
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/518906/_7fbf059fa9.jpg"
         }
       ]
     },
@@ -32,14 +37,14 @@
       "kind": "main",
       "sortKey": 2,
       "title": "A Man Among Ye #2",
-      "releaseDate": "August 19, 2020",
+      "releaseDate": "2020-08-19",
       "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-2",
       "editions": [
         {
           "key": "a",
           "name": "Cover A",
           "default": true,
-          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye02_solicit.jpg?mtime=1614293835"
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/520096/a-man-among-ye-2_072cfb38a6.jpg"
         }
       ]
     },
@@ -49,14 +54,14 @@
       "kind": "main",
       "sortKey": 3,
       "title": "A Man Among Ye #3",
-      "releaseDate": "October 28, 2020",
+      "releaseDate": "2020-10-28",
       "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-3",
       "editions": [
         {
           "key": "a",
           "name": "Cover A",
           "default": true,
-          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye03_solicit.jpg?mtime=1614293835"
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/550597/a-man-among-ye-3_f5493703f3.jpg"
         }
       ]
     },
@@ -66,14 +71,14 @@
       "kind": "main",
       "sortKey": 4,
       "title": "A Man Among Ye #4",
-      "releaseDate": "January 13, 2021",
+      "releaseDate": "2021-01-13",
       "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-4",
       "editions": [
         {
           "key": "a",
           "name": "Cover A",
           "default": true,
-          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye04_solicit_web.jpg?mtime=1614293835"
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/575794/a-man-among-ye-4_fe1adf63e0.jpg"
         }
       ]
     },
@@ -83,14 +88,24 @@
       "kind": "main",
       "sortKey": 5,
       "title": "A Man Among Ye #5",
-      "releaseDate": "July 14, 2021",
+      "releaseDate": "2021-07-14",
       "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-5",
       "editions": [
         {
           "key": "a",
           "name": "Cover A",
           "default": true,
-          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye_05a.jpg?mtime=1619203623"
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/665654/a-man-among-ye-5_cee8f3879f.jpg"
+        },
+        {
+          "key": "v665655",
+          "name": "Cover B (Abigail Larson)",
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/665655/_8b7607707c.jpg"
+        },
+        {
+          "key": "v665656",
+          "name": "Cover C (Craig Cermak)",
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/665656/_4d5b3fafca.jpg"
         }
       ]
     },
@@ -100,14 +115,19 @@
       "kind": "main",
       "sortKey": 6,
       "title": "A Man Among Ye #6",
-      "releaseDate": "August 11, 2021",
+      "releaseDate": "2021-08-11",
       "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-6",
       "editions": [
         {
           "key": "a",
           "name": "Cover A",
           "default": true,
-          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamongye06a_cov.jpg?mtime=1621624563"
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/668763/a-man-among-ye-6_8a7c00d947.jpg"
+        },
+        {
+          "key": "v668764",
+          "name": "Cover B (Qistina Khalidah)",
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/668764/_616e6a8b7e.jpg"
         }
       ]
     },
@@ -117,14 +137,19 @@
       "kind": "main",
       "sortKey": 7,
       "title": "A Man Among Ye #7",
-      "releaseDate": "October 27, 2021",
+      "releaseDate": "2021-10-27",
       "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-7",
       "editions": [
         {
           "key": "a",
           "name": "Cover A",
           "default": true,
-          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamong_07a.jpg?mtime=1624645263"
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/670677/a-man-among-ye-7_8d8b059d8f.jpg"
+        },
+        {
+          "key": "v670678",
+          "name": "Cover B (Leisha Riddel)",
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/670678/_24992aaf2f.jpg"
         }
       ]
     },
@@ -134,14 +159,53 @@
       "kind": "main",
       "sortKey": 8,
       "title": "A Man Among Ye #8",
-      "releaseDate": "February 16, 2022",
+      "releaseDate": "2022-02-16",
       "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-8",
       "editions": [
         {
           "key": "a",
           "name": "Cover A",
           "default": true,
-          "imageUrl": "https://imagecomics.com/files/releases/_1200x630_fit_center-center_82_none/amanamong08a.jpg?mtime=1627082823"
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/673190/a-man-among-ye-8_d3c546a17d.jpg"
+        },
+        {
+          "key": "v673191",
+          "name": "Cover B (Rebekah Isaacs, Kelly Fitzpatrick)",
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/673191/_040ee1e64b.jpg"
+        }
+      ]
+    },
+    {
+      "key": "vol-1-tp",
+      "label": "Vol. 1 TP",
+      "kind": "collected",
+      "sortKey": 40010.009,
+      "title": "A Man Among Ye, Vol. 1 TP",
+      "releaseDate": "2021-02-10",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-vol-1-tp",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/578959/a-man-among-ye-vol-1-tp_027ff7e0dc.jpg"
+        }
+      ]
+    },
+    {
+      "key": "vol-2-tp",
+      "label": "Vol. 2 TP",
+      "kind": "collected",
+      "sortKey": 40020.008,
+      "title": "A Man Among Ye, Vol. 2 TP",
+      "releaseDate": "2022-03-16",
+      "issueUrl": "https://imagecomics.com/comics/releases/a-man-among-ye-vol-2-tp",
+      "editions": [
+        {
+          "key": "a",
+          "name": "Cover A",
+          "default": true,
+          "imageUrl": "https://cdn.imagecomics.com/assets/i/releases/680247/a-man-among-ye-vol-2-tp_574db7a719.jpg"
         }
       ]
     }
