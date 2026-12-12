@@ -5,6 +5,7 @@ import { normaliseSearchText } from "@/lib/search";
 import type { Fetcher } from "../types";
 
 import { decodePart, imageComicsOrigin } from "./parse";
+import { titleCase } from "./runs";
 
 export const seriesIndexUrl = `${imageComicsOrigin}/comics/series`;
 
@@ -19,7 +20,7 @@ export function parseSeriesIndex(html: string): IndexEntry[] {
     const href = $(element).attr("href") ?? "";
     const segment = /\/comics\/series\/([^/?#]+)\/?$/.exec(href)?.[1];
     const slug = segment ? decodePart(segment).toLowerCase() : undefined;
-    const name = $(element).text().replace(/\s+/g, " ").trim();
+    const name = titleCase($(element).text().replace(/\s+/g, " ").trim());
     if (slug && name && !entries.has(slug)) entries.set(slug, { slug, name, url: `${seriesIndexUrl}/${segment}` });
   });
   return [...entries.values()];

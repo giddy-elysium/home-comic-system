@@ -65,6 +65,7 @@ async function streamed(slug: string) {
 test("Image's series list gives every series once, with its name and address", () => {
   assert.equal(index.length, 688);
   assert.ok(index.some((entry) => entry.slug === "stillwater-by-zdarsky-pérez"));
+  assert.equal(index.find((entry) => entry.slug === "d-orc")?.name, "D'Orc");
   assert.deepEqual(
     index.find((entry) => entry.slug === "final-boss"),
     { slug: "final-boss", name: "Final Boss", url: `${seriesIndexUrl}/final-boss` }

@@ -22,7 +22,14 @@ export async function ImageResults({ query, catalogue }: Props) {
     );
   }
 
-  if (matches.length === 0) return <p className="mt-3 text-muted">No Image Comics series matches &ldquo;{query}&rdquo;.</p>;
+  if (matches.length === 0) {
+    return (
+      <p className="mt-3 text-muted">
+        No Image Comics series matches &ldquo;{query}&rdquo;. A one-shot often sits on its series&apos; page, so try fewer words, or paste the comic&apos;s link
+        from imagecomics.com.
+      </p>
+    );
+  }
 
   return (
     <ul className="mt-3 border-t border-border">
