@@ -42,7 +42,10 @@ test("4. Add my first comics: a run not in the catalogue, then one that is", asy
   await page.getByRole("link", { name: "Mark what I own" }).first().click();
   await expect(page).toHaveURL("/runs/new-mutants-2019?show=missing");
 
-  await mark(page, 1, "Owned");
+  const saved = page.waitForResponse((response) => response.request().method() === "POST" && response.ok());
+  await statusButton(page, 1, "Owned").click();
+  await saved;
+  await expect(page.getByRole("group", { name: "#1 covers" })).toBeHidden();
   await page.goto("/runs/new-mutants-2019");
   await expect(statusButton(page, 1, "Owned")).toHaveAttribute("aria-pressed", "true");
 

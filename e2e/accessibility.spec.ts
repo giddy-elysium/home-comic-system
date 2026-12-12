@@ -22,7 +22,7 @@ for (const url of pages) {
 test("the wishlist with wanted issues, and search with quick results open, have no accessibility problems", async ({ page }) => {
   await page.goto("/runs/new-mutants-2019");
   for (const issue of ["#4", "#7"]) {
-    const wanted = page.getByRole("group", { name: `${issue} status` }).getByRole("button", { name: "Wanted" });
+    const wanted = page.getByRole("group", { name: `${issue} covers` }).getByRole("button", { name: "Want Cover A", exact: true });
     if ((await wanted.getAttribute("aria-pressed")) !== "true") await wanted.click();
     await expect(wanted).toHaveAttribute("aria-pressed", "true");
   }
