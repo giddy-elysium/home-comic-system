@@ -6,6 +6,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-12
+
+### Added
+
+- `npm run import:image -- <series>` reads any Image Comics series into the catalogue, such as `final-boss` or `m-a-s-k`. Each run gets every issue (not only the recent ones), its one-shots, specials and collected editions, a portrait cover and the variant covers, lettered with their artists where Image credits them. `--dry-run` reports without writing ([README](README.md#refreshing-series-data)).
+  - One Image page can hold several runs, so M.A.S.K. and M.A.S.K. Origins come in as two, and the Gehenna page as Naked Aggression, Gehenna in Tokyo and Lust for Conquest.
+  - Reading a series again updates it in place and keeps each run's address. Copies, the wishlist and reading are never changed.
+  - A release that can't be read leaves its run as it was, and is listed at the end with anything else to look at, such as a missing cover or date.
+  - It names itself to Image's site, asks for one page a second, and keeps pages in `data/cache/`.
+
+- **Pull List** (`/pull-list`), a first look: every issue announced for the runs in your catalogue, by month, with whether you own or want it. Choosing the runs to follow comes later.
+
+### Changed
+
+- **Collection shows one cover per run**, in small, medium or large, so more or fewer fit in a row. Under each cover are the run's progress and how many issues you own, are missing and want, with what's still to come and the extras you own (one-shots, specials and collected editions) on medium and large. A run with every released issue owned is marked Complete.
+  - Missing counts only issues that are out, so an announced issue isn't missing until it's released.
+  - Filter by status: complete, missing issues or wanted issues. Covers and List replace Shelves and List.
+- **A run's page shows every cover of every issue**, so you can mark exactly the ones you have. The header shows the run's cover, how many released issues you own, and your copies and variants.
+  - Each issue is a row with its date and a strip of its covers. Click a cover to mark it owned, and use its star to want it. Owning #1 Cover A and Cover C is two copies of one issue: the issue counts once toward the run, and the second cover counts as a variant.
+  - Issues are grouped into the main run, then annuals, specials and one-shots, then collected editions. Missing shows only released issues.
+  - A copy marked owned before covers could be picked says so, and clicking its cover records it on that copy rather than adding another.
+  - Marking a cover while showing Missing, Owned or Wanted keeps its issue in the list, with the new mark, until you reload, leave the page or pick another filter, so a mis-click is easy to undo.
+- **Find replaces Add** in the top bar, which now reads Collection, Wishlist, Pull List and Find. Find searches your catalogue and keeps **Add a series** for a run that isn't there. Searching Image Comics, new releases and opening a pasted Image link show as previews of what's coming. `/add` links go to Find.
+- Search treats dots and apostrophes as part of a word, so `mask` finds M.A.S.K. and `dorc` finds D'Orc.
+- `npm run sync:series` uses the same reader, so A Man Among Ye now has its two collected editions and its variant covers.
+- A catalogue refresh without a cover or release date keeps the one already stored, rather than clearing it.
+
+### Fixed
+
+- A Man Among Ye shows its real covers, not Image's cropped social-media images (#36).
+- Issue names put `#` only before a number, so a collection reads Vol. 1 TP, not Vol. 1 #TP.
+
 ## [0.6.0] - 2026-12-08
 
 ### Added
@@ -164,7 +196,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Import of a League of Comic Geeks pull list through the API.
 - Script to download issue and cover data from publisher sites.
 
-[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.3.0...v0.4.0

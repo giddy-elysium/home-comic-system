@@ -11,7 +11,8 @@ export function NavLinks({ wantedCount }: { wantedCount: number }) {
   const links = [
     { section: "collection", href: "/collection", label: "Collection" },
     { section: "wishlist", href: "/wishlist", label: "Wishlist" },
-    { section: "add", href: "/add", label: "Add" }
+    { section: "pull-list", href: "/pull-list", label: "Pull List" },
+    { section: "find", href: "/find", label: "Find" }
   ] as const;
 
   return (
@@ -27,6 +28,11 @@ export function NavLinks({ wantedCount }: { wantedCount: number }) {
           {section === "wishlist" && (
             <span aria-label={`${wantedCount} wanted`} className="rounded-full bg-shelf px-[7px] py-1 text-caption leading-none font-bold text-text">
               {wantedCount}
+            </span>
+          )}
+          {section === "pull-list" && (
+            <span className="rounded-full border border-dashed border-border-strong px-[7px] py-[3px] text-caption leading-none font-bold tracking-[0.06em] text-muted uppercase">
+              Soon
             </span>
           )}
         </Link>

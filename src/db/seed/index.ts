@@ -70,6 +70,9 @@ export const catalogueSeed: SeedRun[] = [newMutants, aManAmongYe] as SeedRun[];
 type Db = BetterSQLite3Database<typeof relations>;
 
 const excluded = (column: string) => sql.raw(`excluded.${column}`);
+/** A refresh that lacks a value keeps the one already stored, rather than clearing it. */
+const excludedOrKept = (table: string, column: string) => sql.raw(`coalesce(excluded.${column}, ${table}.${column})`);
+const keptWithImage = (column: string) => sql.raw(`CASE WHEN excluded.image_url IS NULL THEN editions.${column} ELSE excluded.${column} END`);
 
 export function seedCatalogue(db: Db, runs: SeedRun[] = catalogueSeed) {
   const parsed = runs.map((run) => seedRun.parse(run));
@@ -128,7 +131,7 @@ export function seedCatalogue(db: Db, runs: SeedRun[] = catalogueSeed) {
               kind: excluded("kind"),
               sortKey: excluded("sort_key"),
               title: excluded("title"),
-              releaseDate: excluded("release_date"),
+              releaseDate: excludedOrKept("issues", "release_date"),
               sourceUrl: excluded("source_url")
             }
           })
@@ -160,9 +163,9 @@ export function seedCatalogue(db: Db, runs: SeedRun[] = catalogueSeed) {
                 name: excluded("name"),
                 printing: excluded("printing"),
                 isDefault: excluded("is_default"),
-                imageUrl: excluded("image_url"),
-                imageWidth: excluded("image_width"),
-                imageHeight: excluded("image_height")
+                imageUrl: excludedOrKept("editions", "image_url"),
+                imageWidth: keptWithImage("image_width"),
+                imageHeight: keptWithImage("image_height")
               }
             })
             .run();
