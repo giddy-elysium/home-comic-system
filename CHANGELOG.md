@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-12
+
 ### Added
 
 - `npm run import:image -- <series>` reads any Image Comics series into the catalogue, such as `final-boss` or `m-a-s-k`. Each run gets every issue (not only the recent ones), its one-shots, specials and collected editions, a portrait cover and the variant covers, lettered with their artists where Image credits them. `--dry-run` reports without writing ([README](README.md#refreshing-series-data)).
@@ -193,7 +195,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Import of a League of Comic Geeks pull list through the API.
 - Script to download issue and cover data from publisher sites.
 
-[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.3.0...v0.4.0
