@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { CoverTile } from "@/components/collection/cover-tile";
+import { KeptIssues, NoneShown, Shown } from "@/components/collection/kept-issues";
 import { Breadcrumbs } from "@/components/shell/breadcrumbs";
 import { Progress } from "@/components/ui/progress";
 import { findSeries, formatReleaseDate, issueHref, issueName, readRunEditions, runHref, runName, yearsLabel, type CatalogIssue } from "@/lib/catalog";
@@ -68,7 +69,9 @@ export default async function RunPage({ params, searchParams }: Props) {
     Filter,
     number
   >;
-  const shown = series.issues.filter((issue) => matches(issue, show));
+  const allIds = series.issues.map((issue) => issue.id);
+  const matching = new Set(series.issues.filter((issue) => matches(issue, show)).map((issue) => issue.id));
+  const matchingOf = (ids: number[]) => ids.filter((id) => matching.has(id));
 
   return (
     <>
@@ -125,86 +128,93 @@ export default async function RunPage({ params, searchParams }: Props) {
           Click a cover you own to mark it. The star marks a cover you want. An issue counts once, however many of its covers you have.
         </p>
 
-        {shown.length === 0 && (
-          <p className="mt-10 text-muted">
-            No {show} issues in this run.{" "}
-            <Link href={runHref(series)} className="underline underline-offset-3">
-              Show all
-            </Link>
-          </p>
-        )}
+        <KeptIssues key={show}>
+          <NoneShown issueIds={allIds} matching={matchingOf(allIds)}>
+            <p className="mt-10 text-muted">
+              No {show} issues in this run.{" "}
+              <Link href={runHref(series)} className="underline underline-offset-3">
+                Show all
+              </Link>
+            </p>
+          </NoneShown>
 
-        {groups.map((group) => {
-          const issues = shown.filter((issue) => (group.kinds as readonly string[]).includes(issue.kind));
-          if (issues.length === 0) return null;
-          return (
-            <section key={group.title} aria-labelledby={`group-${group.kinds[0]}`} className="mt-10">
-              <h2 id={`group-${group.kinds[0]}`} className="border-b border-border pb-2 font-display text-h2 font-semibold">
-                {group.title}
-              </h2>
-              <ul>
-                {issues.map((issue) => {
-                  const issueCovers = editions[issue.id] ?? [];
-                  const owned = ownedCovers(issue).length;
-                  const unknown = covers.unknown[issue.id] ?? 0;
-                  const released = isReleased(issue, on);
-                  const name = issueName(issue);
-                  const status = collection[issue.id];
-                  return (
-                    <li key={issue.id} className="grid grid-cols-[176px_1fr] gap-6 border-b border-border py-5">
-                      <div className="flex flex-col gap-1">
-                        <Link href={issueHref(series, issue)} className="font-display text-h3 font-semibold underline-offset-3 hover:underline">
-                          {name}
-                        </Link>
-                        <span className="text-small text-muted">
-                          {issue.releaseDate
-                            ? released
-                              ? formatReleaseDate(issue.releaseDate)
-                              : `Out ${formatReleaseDate(issue.releaseDate)}`
-                            : "Date unknown"}
-                        </span>
-                        <span
-                          className={cn(
-                            "mt-1 text-small font-semibold",
-                            status === "owned" ? "text-owned" : released && status !== "wanted" ? "text-missing" : "text-muted"
-                          )}
-                        >
-                          {owned > 0
-                            ? `${owned} of ${plural(issueCovers.length, "cover")}`
-                            : unknown > 0
-                              ? "Owned"
-                              : status === "wanted"
-                                ? "Wanted"
-                                : released
-                                  ? "Missing"
-                                  : "Not out yet"}
-                        </span>
-                        {unknown > 0 && (
-                          <span className="text-caption text-muted">
-                            {plural(unknown, "copy", "copies")} without a cover recorded. Click the cover you have.
-                          </span>
-                        )}
-                      </div>
-                      <div role="group" aria-label={`${name} covers`} className="flex flex-wrap items-start gap-3">
-                        {issueCovers.map((edition) => (
-                          <CoverTile
-                            key={edition.id}
-                            issueId={issue.id}
-                            editionId={edition.id}
-                            name={edition.name}
-                            imageUrl={edition.imageUrl}
-                            status={coverStatus(edition.id)}
-                            main={edition.isDefault}
-                          />
-                        ))}
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          );
-        })}
+          {groups.map((group) => {
+            const issues = series.issues.filter((issue) => (group.kinds as readonly string[]).includes(issue.kind));
+            if (issues.length === 0) return null;
+            const groupIds = issues.map((issue) => issue.id);
+            return (
+              <Shown key={group.title} issueIds={groupIds} matching={matchingOf(groupIds)}>
+                <section aria-labelledby={`group-${group.kinds[0]}`} className="mt-10">
+                  <h2 id={`group-${group.kinds[0]}`} className="border-b border-border pb-2 font-display text-h2 font-semibold">
+                    {group.title}
+                  </h2>
+                  <ul>
+                    {issues.map((issue) => {
+                      const issueCovers = editions[issue.id] ?? [];
+                      const owned = ownedCovers(issue).length;
+                      const unknown = covers.unknown[issue.id] ?? 0;
+                      const released = isReleased(issue, on);
+                      const name = issueName(issue);
+                      const status = collection[issue.id];
+                      return (
+                        <Shown key={issue.id} issueIds={[issue.id]} matching={matchingOf([issue.id])}>
+                          <li className="grid grid-cols-[176px_1fr] gap-6 border-b border-border py-5">
+                            <div className="flex flex-col gap-1">
+                              <Link href={issueHref(series, issue)} className="font-display text-h3 font-semibold underline-offset-3 hover:underline">
+                                {name}
+                              </Link>
+                              <span className="text-small text-muted">
+                                {issue.releaseDate
+                                  ? released
+                                    ? formatReleaseDate(issue.releaseDate)
+                                    : `Out ${formatReleaseDate(issue.releaseDate)}`
+                                  : "Date unknown"}
+                              </span>
+                              <span
+                                className={cn(
+                                  "mt-1 text-small font-semibold",
+                                  status === "owned" ? "text-owned" : released && status !== "wanted" ? "text-missing" : "text-muted"
+                                )}
+                              >
+                                {owned > 0
+                                  ? `${owned} of ${plural(issueCovers.length, "cover")}`
+                                  : unknown > 0
+                                    ? "Owned"
+                                    : status === "wanted"
+                                      ? "Wanted"
+                                      : released
+                                        ? "Missing"
+                                        : "Not out yet"}
+                              </span>
+                              {unknown > 0 && (
+                                <span className="text-caption text-muted">
+                                  {plural(unknown, "copy", "copies")} without a cover recorded. Click the cover you have.
+                                </span>
+                              )}
+                            </div>
+                            <div role="group" aria-label={`${name} covers`} className="flex flex-wrap items-start gap-3">
+                              {issueCovers.map((edition) => (
+                                <CoverTile
+                                  key={edition.id}
+                                  issueId={issue.id}
+                                  editionId={edition.id}
+                                  name={edition.name}
+                                  imageUrl={edition.imageUrl}
+                                  status={coverStatus(edition.id)}
+                                  main={edition.isDefault}
+                                />
+                              ))}
+                            </div>
+                          </li>
+                        </Shown>
+                      );
+                    })}
+                  </ul>
+                </section>
+              </Shown>
+            );
+          })}
+        </KeptIssues>
       </main>
     </>
   );

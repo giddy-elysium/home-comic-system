@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
   - Each issue is a row with its date and a strip of its covers. Click a cover to mark it owned, and use its star to want it. Owning #1 Cover A and Cover C is two copies of one issue: the issue counts once toward the run, and the second cover counts as a variant.
   - Issues are grouped into the main run, then annuals, specials and one-shots, then collected editions. Missing shows only released issues.
   - A copy marked owned before covers could be picked says so, and clicking its cover records it on that copy rather than adding another.
+  - Marking a cover while showing Missing, Owned or Wanted keeps its issue in the list, with the new mark, until you reload, leave the page or pick another filter, so a mis-click is easy to undo.
 - **Find replaces Add** in the top bar, which now reads Collection, Wishlist, Pull List and Find. Find searches your catalogue and keeps **Add a series** for a run that isn't there. Searching Image Comics, new releases and opening a pasted Image link show as previews of what's coming. `/add` links go to Find.
 - Search treats dots and apostrophes as part of a word, so `mask` finds M.A.S.K. and `dorc` finds D'Orc.
 - `npm run sync:series` uses the same reader, so A Man Among Ye now has its two collected editions and its variant covers.

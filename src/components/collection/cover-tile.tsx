@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useOptimistic, useState, useTransition } from "react";
 
 import { setCoverStatus } from "@/app/actions";
+import { useKeepIssue } from "@/components/collection/kept-issues";
 import type { IssueStatus } from "@/lib/collection";
 import { cn } from "@/lib/utils";
 
@@ -22,9 +23,11 @@ export function CoverTile({ issueId, editionId, name, imageUrl, status, main = f
   const [shown, setShown] = useOptimistic(status);
   const [saving, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const keepIssue = useKeepIssue();
 
   function save(next: IssueStatus | null) {
     setError(null);
+    keepIssue?.(issueId);
     startTransition(async () => {
       setShown(next);
       try {
