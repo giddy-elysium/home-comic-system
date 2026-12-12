@@ -33,13 +33,13 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@scalar/api-reference": "^1.87.0",
+    "@scalar/api-reference": "^1.87.1",
     "better-sqlite3": "^13.2.0",
     "cheerio": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "drizzle-orm": "1.0.0-rc.6",
-    "lucide-react": "^1.88.0",
+    "lucide-react": "^1.89.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -50,7 +50,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.65.2",
-    "@scalar/openapi-parser": "^0.29.33",
+    "@scalar/openapi-parser": "^0.29.34",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/better-sqlite3": "^9.6.0",
     "@types/jsdom": "^30.0.0",
