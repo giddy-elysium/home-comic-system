@@ -4,9 +4,12 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import type { z } from "zod";
 
-import { coverStatusInput, issueStatusInput, themeInput } from "@/lib/api/contracts";
-import { isCatalogIssue, isEditionOf } from "@/lib/catalog";
+import { getDb } from "@/db";
+import { addImageSeriesInput, coverStatusInput, issueStatusInput, themeInput, type addImageSeriesResult } from "@/lib/api/contracts";
+import { isCatalogIssue, isEditionOf, runHref } from "@/lib/catalog";
 import { writeCoverStatus, writeIssueStatus } from "@/lib/collection-store";
+import { AddSeriesError, addSeries } from "@/lib/sources/add-series";
+import { liveImageComics } from "@/lib/sources/image-comics/live";
 import { themeCookie } from "@/lib/theme";
 
 export async function setIssueStatus(input: z.input<typeof issueStatusInput>) {
@@ -29,4 +32,16 @@ export async function setTheme(input: unknown) {
   if (theme === "system") store.delete(themeCookie);
   else store.set(themeCookie, theme, { maxAge: 60 * 60 * 24 * 365, sameSite: "lax", path: "/" });
   revalidatePath("/", "layout");
+}
+
+export async function addImageSeries(input: z.input<typeof addImageSeriesInput>): Promise<z.infer<typeof addImageSeriesResult>> {
+  const { series, runs } = addImageSeriesInput.parse(input);
+  try {
+    const written = await addSeries(getDb(), liveImageComics(), series, runs);
+    revalidatePath("/", "layout");
+    return { href: runHref(written[0]) };
+  } catch (error) {
+    if (error instanceof AddSeriesError) return { error: error.message };
+    throw error;
+  }
 }

@@ -21,6 +21,8 @@ export type CatalogSeries = {
   publisher: string;
   startYear: number;
   endYear: number | null;
+  /** Where the run was read from, such as its Image Comics series page. */
+  sourceUrl: string | null;
   issues: CatalogIssue[];
 };
 
@@ -45,6 +47,7 @@ export function readCatalog(): CatalogSeries[] {
     publisher: row.publisher.name,
     startYear: row.startYear,
     endYear: row.endYear,
+    sourceUrl: row.sourceUrl,
     issues: row.issues.sort(compareIssues).map((issue) => ({
       id: issue.id,
       key: issue.key,
@@ -109,10 +112,7 @@ export const yearsLabel = (series: Pick<CatalogSeries, "startYear" | "endYear">)
 export const runName = (series: Pick<CatalogSeries, "title" | "startYear">) => `${series.title} (${series.startYear})`;
 
 /** "#4", "Annual #1" and "#1 Reprint", but "Vol. 1 TP" and "Masked Vigilante" have no number to mark. */
-export function issueName(issue: Pick<CatalogIssue, "kind" | "label">) {
-  if (issue.kind === "main" || /^(\d|½)/.test(issue.label)) return `#${issue.label}`;
-  return issue.label.replace(/\s(\d[\d.]*|½)$/, " #$1");
-}
+export { issueName } from "./issue-name";
 
 export const runHref = (series: Pick<CatalogSeries, "key">) => `/runs/${series.key}`;
 

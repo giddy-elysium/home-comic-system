@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Add a series from Image Comics in the app** (#26). Search on Find and the From Image Comics section lists Image's matching series, with a link to any already in your catalogue. Image's list of about 690 series is read once a day.
+  - **Preview and add** reads the series with its progress showing, and Cancel stops it. Each run on the Image page is shown with its years, and its issues grouped into the main run, specials and one-shots, and collected editions, each with its cover, date and number of covers.
+  - Choose which runs to add and what you own in each: none (the default), all released, or a choice of issues. **Add** saves the runs and your copies together, then opens the run page. Each owned issue is recorded with its main cover, which you can change on the run page.
+  - Adding a series again updates it, and adds no second run or copy. An issue you wanted and now own is marked bought.
+  - When Image can't be reached, Find says so and still searches your catalogue, and adding saves nothing.
+  - Series whose address has accents, such as Stillwater by Zdarsky & Pérez, can be read too.
+
 ## [0.7.0] - 2026-12-12
 
 ### Added

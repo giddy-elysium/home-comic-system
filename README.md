@@ -52,7 +52,10 @@ The app documents its own API at `/api-docs` (also linked from Settings): every 
 
 ### Optional configuration
 
-Copy `.env.example` to `.env.local` to override settings. The only setting today is `DATABASE_PATH`, the location of the database file (default `data/collection.db`). You don't need this to run the app.
+Copy `.env.example` to `.env.local` to override settings. You don't need this to run the app.
+
+- `DATABASE_PATH`: the location of the database file (default `data/collection.db`).
+- `IMAGE_COMICS_FIXTURES`: a folder of saved Image Comics pages to read instead of imagecomics.com, such as `tests/fixtures/image-comics`. The page tests use it so they never reach Image's site.
 
 ### Refreshing series data
 
@@ -62,14 +65,14 @@ Issue and cover data for the sample runs is committed in `src/db/seed/catalog/`,
 npm run sync:series
 ```
 
-To add any Image Comics series to your catalogue, give the name from its address on imagecomics.com:
+The easiest way to add an Image Comics series is in the app: search on **Find**, then **Preview and add**. To add series from the command line instead, give the name from its address on imagecomics.com:
 
 ```bash
 npm run import:image -- final-boss m-a-s-k --dry-run   # report only
 npm run import:image -- final-boss m-a-s-k
 ```
 
-One Image page can hold several runs, so M.A.S.K. and M.A.S.K. Origins come in as two. Each run gets its issues, one-shots, specials and collected editions, with portrait covers and variant covers. Reading a series again updates it in place: copies, the wishlist and reading are never changed, and a value Image no longer gives is kept. Anything that couldn't be read is listed at the end. Pages are kept in `data/cache/` and fetched again after 12 hours for lists and 30 days for releases.
+One Image page can hold several runs, so M.A.S.K. and M.A.S.K. Origins come in as two. Each run gets its issues, one-shots, specials and collected editions, with portrait covers and variant covers. Reading a series again updates it in place: copies, the wishlist and reading are never changed, and a value Image no longer gives is kept. Anything that couldn't be read is listed at the end. Pages are kept in `data/cache/` and fetched again after a day for Image's list of series, 12 hours for release lists and 30 days for releases.
 
 ## Documentation
 

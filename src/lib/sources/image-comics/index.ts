@@ -1,16 +1,18 @@
 import { FetchError } from "../fetcher";
-import type { CatalogueSource, Fetcher, ImportProblem, ImportResult } from "../types";
+import type { CatalogueSource, Fetcher, ImportProblem, ImportResult, ReadOptions } from "../types";
 
-import { imageComicsOrigin, parseReleaseList, parseReleasePage, type ListEntry } from "./parse";
+import { decodePart, imageComicsOrigin, parseReleaseList, parseReleasePage, type ListEntry } from "./parse";
 import { buildRuns, titleCase, type Release } from "./runs";
 
 const listMaxAgeMs = 12 * 60 * 60 * 1000;
 const releaseMaxAgeMs = 30 * 24 * 60 * 60 * 1000;
 
 export function seriesSlug(ref: string) {
-  const fromUrl = /imagecomics\.com\/comics\/(?:list\/)?series\/([a-z0-9-]+)/i.exec(ref)?.[1];
-  const value = (fromUrl ?? ref).trim().toLowerCase();
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(value)) throw new Error(`“${ref}” isn't an Image Comics series name or address.`);
+  const fromUrl = /imagecomics\.com\/comics\/(?:list\/)?series\/([^/?#\s]+)/i.exec(ref)?.[1];
+  const value = decodePart(fromUrl ?? ref)
+    .trim()
+    .toLowerCase();
+  if (!/^[\p{Ll}\p{N}]+(-[\p{Ll}\p{N}]+)*$/u.test(value)) throw new Error(`“${ref}” isn't an Image Comics series name or address.`);
   return value;
 }
 
@@ -19,11 +21,12 @@ export const seriesUrl = (slug: string) => `${imageComicsOrigin}/comics/series/$
 const describe = (error: unknown) => (error instanceof Error ? error.message : String(error));
 
 export function imageComicsSource(fetchPage: Fetcher): CatalogueSource {
-  async function readList(url: string) {
+  async function readList(url: string, signal?: AbortSignal) {
     const entries: ListEntry[] = [];
     let seriesName: string | null = null;
     const seen = new Set<string>();
     for (let next: string | null = url; next && !seen.has(next);) {
+      signal?.throwIfAborted();
       seen.add(next);
       const page = parseReleaseList(await fetchPage(next, { maxAgeMs: listMaxAgeMs }));
       seriesName ??= page.seriesName;
@@ -36,20 +39,27 @@ export function imageComicsSource(fetchPage: Fetcher): CatalogueSource {
   return {
     name: "Image Comics",
 
-    async readSeries(ref): Promise<ImportResult> {
+    async readSeries(ref, { onProgress, signal }: ReadOptions = {}): Promise<ImportResult> {
       const slug = seriesSlug(ref);
       const url = seriesUrl(slug);
       const problems: ImportProblem[] = [];
 
+      onProgress?.({ done: 0, total: null });
       let lists;
       try {
         lists = await Promise.all([
-          readList(`${imageComicsOrigin}/comics/list/series/${slug}/releases`),
-          readList(`${imageComicsOrigin}/comics/list/series/${slug}/collected-editions`)
+          readList(`${imageComicsOrigin}/comics/list/series/${slug}/releases`, signal),
+          readList(`${imageComicsOrigin}/comics/list/series/${slug}/collected-editions`, signal)
         ]);
       } catch (error) {
+        if (signal?.aborted) throw error;
         const missing = error instanceof FetchError && error.status === 404;
-        return { runs: [], problems: [{ url, message: missing ? `Image Comics has no series at ${url}.` : describe(error) }] };
+        const message = missing
+          ? `Image Comics has no series at ${url}.`
+          : error instanceof FetchError
+            ? `Image Comics couldn't be reached${error.status ? ` (it answered ${error.status})` : ""}. Try again in a minute.`
+            : describe(error);
+        return { runs: [], problems: [{ url, message }] };
       }
 
       const entries = [...new Map([...lists[0].entries, ...lists[1].entries].map((entry) => [entry.url, entry])).values()];
@@ -57,7 +67,9 @@ export function imageComicsSource(fetchPage: Fetcher): CatalogueSource {
 
       const failed = new Set<string>();
       const releases: Release[] = [];
-      for (const entry of entries) {
+      for (const [index, entry] of entries.entries()) {
+        signal?.throwIfAborted();
+        onProgress?.({ done: index, total: entries.length });
         try {
           const page = parseReleasePage(await fetchPage(entry.url, { maxAgeMs: releaseMaxAgeMs }));
           releases.push({
@@ -74,6 +86,7 @@ export function imageComicsSource(fetchPage: Fetcher): CatalogueSource {
         }
       }
 
+      onProgress?.({ done: entries.length, total: entries.length });
       const seriesName = titleCase(lists[0].seriesName ?? lists[1].seriesName ?? slug.replace(/-/g, " ").toUpperCase());
       const built = buildRuns({ seriesName, seriesUrl: url, releases });
       problems.push(...built.problems);

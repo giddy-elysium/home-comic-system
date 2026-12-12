@@ -22,6 +22,7 @@ const run = (key: string, title: string, publisher: string, startYear: number, e
   publisher,
   startYear,
   endYear,
+  sourceUrl: null,
   issues
 });
 

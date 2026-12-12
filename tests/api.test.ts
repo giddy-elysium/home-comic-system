@@ -28,7 +28,7 @@ async function search(q?: string) {
 function routesUnder(folder: string, prefix = "/api"): string[] {
   return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
     if (entry.isFile()) return entry.name === "route.ts" ? [prefix] : [];
-    return routesUnder(path.join(folder, entry.name), `${prefix}/${entry.name}`);
+    return routesUnder(path.join(folder, entry.name), `${prefix}/${entry.name.replace(/^\[(.+)\]$/, "{$1}")}`);
   });
 }
 
@@ -77,7 +77,15 @@ test("the OpenAPI document is valid, and served as JSON", async () => {
   assert.deepEqual(errors, []);
   assert.ok(valid);
   assert.deepEqual(await openApiRoute().json(), document);
-  assert.deepEqual(Object.keys(document.components.schemas).sort(), ["QuickResult", "SearchResponse"]);
+  assert.deepEqual(Object.keys(document.components.schemas).sort(), [
+    "PreviewIssue",
+    "PreviewRun",
+    "QuickResult",
+    "SearchResponse",
+    "SeriesErrorEvent",
+    "SeriesPreviewEvent",
+    "SeriesProgressEvent"
+  ]);
 });
 
 test("every route under src/app/api is documented, or listed as internal", () => {

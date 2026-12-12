@@ -66,6 +66,97 @@ export const coverStatusInput = z
   })
   .meta({ id: "CoverStatusInput" });
 
+const key = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+
+export const imageSeriesRef = z
+  .string()
+  .regex(/^[\p{Ll}\p{N}]+(-[\p{Ll}\p{N}]+)*$/u)
+  .max(120)
+  .meta({
+    description: "The series' name in its Image Comics address, as in `imagecomics.com/comics/series/final-boss`.",
+    examples: ["final-boss", "m-a-s-k"]
+  });
+
+export const addImageSeriesInput = z
+  .object({
+    series: imageSeriesRef,
+    runs: z
+      .array(
+        z.object({
+          key: key.meta({ description: "The run's key from the preview.", examples: ["final-boss-2024"] }),
+          owned: z
+            .array(key)
+            .max(2000)
+            .meta({ description: "Keys of the issues you own. Each gets a copy of its main cover.", examples: [["1", "2"]] })
+        })
+      )
+      .min(1)
+      .max(50)
+      .meta({ description: "The runs to add, with what you own in each." })
+  })
+  .meta({ id: "AddImageSeriesInput" });
+
+export const addImageSeriesResult = z
+  .object({
+    href: z
+      .string()
+      .optional()
+      .meta({ description: "The first added run's page, when the runs were saved.", examples: ["/runs/final-boss-2024"] }),
+    error: z
+      .string()
+      .optional()
+      .meta({ description: "Why nothing was saved.", examples: ["Nothing was saved. Image Comics couldn't be reached."] })
+  })
+  .meta({ id: "AddImageSeriesResult", description: "Either `href` or `error`." });
+
+const previewIssue = z
+  .object({
+    key,
+    label: z.string().meta({ examples: ["#1", "Vol. 1 TP"] }),
+    kind: z.enum(["main", "annual", "special", "one-shot", "collected"]),
+    title: z.string(),
+    releaseDate: z.string().nullable().meta({ description: "ISO date, or `null` when Image gives none." }),
+    imageUrl: z.string().meta({ description: "The main cover. Empty when Image has none." }),
+    variants: z.number().int().nonnegative().meta({ description: "How many other covers the issue has." })
+  })
+  .meta({ id: "PreviewIssue" });
+
+export const previewRun = z
+  .object({
+    key,
+    title: z.string().meta({ examples: ["Final Boss"] }),
+    startYear: z.number().int(),
+    endYear: z.number().int().nullable(),
+    catalogueHref: z.string().nullable().meta({ description: "The run's page when it is already in your catalogue. Adding it again updates it." }),
+    issues: z.array(previewIssue)
+  })
+  .meta({ id: "PreviewRun" });
+
+export const seriesProgressEvent = z
+  .object({
+    type: z.literal("progress"),
+    done: z.number().int().nonnegative(),
+    total: z.number().int().nonnegative().nullable().meta({ description: "`null` until the release lists are read." })
+  })
+  .meta({ id: "SeriesProgressEvent", description: "Sent before each page is read." });
+
+export const seriesPreviewEvent = z
+  .object({
+    type: z.literal("preview"),
+    runs: z.array(previewRun),
+    problems: z.array(z.object({ url: z.string(), message: z.string() })).meta({ description: "Anything to look at, such as a release that couldn't be read." })
+  })
+  .meta({ id: "SeriesPreviewEvent", description: "Sent once, last, when the series is read." });
+
+export const seriesErrorEvent = z
+  .object({ type: z.literal("error"), message: z.string().meta({ examples: ["Image Comics couldn't be reached. Try again in a minute."] }) })
+  .meta({ id: "SeriesErrorEvent", description: "Sent instead of the preview when the series can't be read." });
+
+export const seriesEvent = z.discriminatedUnion("type", [seriesProgressEvent, seriesPreviewEvent, seriesErrorEvent]);
+
+export type SeriesEvent = z.infer<typeof seriesEvent>;
+export type PreviewRun = z.infer<typeof previewRun>;
+
 export const themeInput = z.enum(themes).meta({ id: "ThemeInput", description: "`system` follows the computer's setting." });
 
 export const serverActions = [
@@ -83,6 +174,14 @@ export const serverActions = [
     returns: undefined,
     usedBy: "The covers on a run page"
   },
+  {
+    name: "addImageSeries",
+    summary:
+      "Add runs from an Image Comics series to the catalogue, with a copy of the main cover of each issue you own, all or nothing. Adding again updates the runs and adds no second copy.",
+    input: addImageSeriesInput,
+    returns: addImageSeriesResult,
+    usedBy: "Add on an Image Comics preview"
+  },
   { name: "setTheme", summary: "Save the theme in a cookie for a year, or clear it for System.", input: themeInput, returns: undefined, usedBy: "Settings" }
 ] as const;
 
@@ -90,8 +189,8 @@ export const outsideServices = [
   {
     name: "Image Comics website",
     url: "https://imagecomics.com/comics/series",
-    use: "`npm run import:image` and `npm run sync:series` read each series' releases, collections and covers for the catalogue, one page a second, and keep pages in `data/cache/`.",
-    when: "Only when you run the scripts"
+    use: "Find searches Image's list of series, and a preview reads a series' releases, collections and covers, one page a second. `npm run import:image` and `npm run sync:series` use the same reader. Pages are kept in `data/cache/`: the list for a day, releases for 30 days.",
+    when: "When you search on Find, open a preview, or run the scripts"
   },
   {
     name: "Marvel and Image cover images",

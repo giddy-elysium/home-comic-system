@@ -4,7 +4,7 @@ import type { CollectionState, IssueStatus } from "./collection";
 export type SearchHit = { issue: CatalogIssue; status: IssueStatus | null };
 export type SearchGroup = { series: CatalogSeries; hits: SearchHit[]; matchedIssue: boolean };
 
-const normalise = (text: string) =>
+export const normaliseSearchText = (text: string) =>
   text
     .toLowerCase()
     // Dots and apostrophes join a word, so "mask" finds M.A.S.K. and "dorc" finds D'Orc.
@@ -14,7 +14,7 @@ const normalise = (text: string) =>
     .trim();
 
 export function parseQuery(query: string) {
-  const words = normalise(query.replace(/#/g, " ")).split(" ").filter(Boolean);
+  const words = normaliseSearchText(query.replace(/#/g, " ")).split(" ").filter(Boolean);
   const year = words.find((word) => /^(19|20)\d{2}$/.test(word));
   const issueWord = [...words].reverse().find((word) => /^\d{1,3}$/.test(word));
   const text = words.filter((word) => word !== year && word !== issueWord);
@@ -26,7 +26,7 @@ export function searchCatalog(query: string, series: CatalogSeries[], collection
   if (text.length === 0 && !year && issueNumber === undefined) return [];
 
   return series.flatMap((entry) => {
-    const title = normalise(`${entry.title} ${entry.publisher}`);
+    const title = normaliseSearchText(`${entry.title} ${entry.publisher}`);
     if (!text.every((word) => title.includes(word))) return [];
 
     if (year && !(Number(year) >= entry.startYear && Number(year) <= (entry.endYear ?? Number.POSITIVE_INFINITY))) return [];

@@ -1,6 +1,9 @@
 import { Link2, Plus, Search } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
+import { Suspense } from "react";
+
+import { ImageResults, ImageResultsLoading } from "@/components/find/image-results";
 
 import { buttonVariants } from "@/components/ui/button";
 import { CoverImage } from "@/components/ui/cover-image";
@@ -95,14 +98,18 @@ export default async function FindPage({ searchParams }: Props) {
       )}
 
       {!link && (
-        <PreviewSection
-          title="From Image Comics"
-          note="Coming next: search all of Image's series, preview a run with its covers and issues, and add the ones you own in one go (#26)."
-        >
-          <div className="rounded-control border border-dashed border-border-strong p-5 text-small text-muted">
-            {query ? `Image Comics series matching “${query}” will show here.` : "Image Comics series that match your search will show here."}
-          </div>
-        </PreviewSection>
+        <section aria-labelledby="from-image" className="mt-10">
+          <h2 id="from-image" className="font-display text-h2 font-semibold">
+            From Image Comics
+          </h2>
+          {query ? (
+            <Suspense key={query} fallback={<ImageResultsLoading />}>
+              <ImageResults query={query} catalogue={catalog} />
+            </Suspense>
+          ) : (
+            <p className="mt-3 text-muted">Search for a title to find it among Image&apos;s series, then preview and add it.</p>
+          )}
+        </section>
       )}
 
       <PreviewSection title="New releases" note="Coming soon: this week's and upcoming Image releases, with a way to add a run to your Pull List.">

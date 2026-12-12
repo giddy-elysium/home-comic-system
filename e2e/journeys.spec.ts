@@ -122,3 +122,50 @@ test("3. Complete a run: want an issue, then buy it from the wishlist", async ({
   expect(await progress(page)).toBe(before + 1);
   await expect(statusButton(page, 12, "Owned")).toHaveAttribute("aria-pressed", "true");
 });
+
+test("5. Add a series from Image Comics with what's out, then add it again", async ({ page }) => {
+  await page.goto("/find?q=final+boss");
+  const image = page.getByRole("region", { name: "From Image Comics" });
+  await image.getByRole("link", { name: /^Preview and (add|update) Final Boss$/ }).click();
+  await expect(page).toHaveURL("/find/image/final-boss?q=final%20boss");
+  await expect(page.getByRole("heading", { name: "Choose what you own" })).toBeFocused();
+  await expect(page.getByText("Nothing marked owned yet.")).toBeVisible();
+
+  await page.getByText(/^All released \(\d+\)$/).click();
+  await expect(page.getByText(/^Marks \d+ issues owned\.$/)).toBeVisible();
+  await page.getByRole("button", { name: "Add Final Boss" }).click();
+  await expect(page).toHaveURL("/runs/final-boss-2025");
+  const owned = await page.getByRole("progressbar", { name: "Final Boss progress" }).getAttribute("aria-valuenow");
+  expect(Number(owned)).toBeGreaterThan(0);
+  const copies = await page.getByRole("list", { name: "In this run" }).locator("li").first().textContent();
+
+  await page.goto("/find?q=final+boss");
+  await expect(image.getByText("In your catalogue:")).toBeVisible();
+  await image.getByRole("link", { name: /^Preview and (add|update) Final Boss$/ }).click();
+  await expect(page.getByText("Already in your catalogue.")).toBeVisible();
+  await page.getByText(/^All released \(\d+\)$/).click();
+  await page.getByRole("button", { name: "Add Final Boss" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/runs/final-boss-2025");
+  await expect(page.getByRole("list", { name: "In this run" }).locator("li").first()).toHaveText(copies!);
+});
+
+test("6. Choose the issues I own from an Image page with two runs", async ({ page }) => {
+  await page.goto("/find/image/m-a-s-k");
+  await expect(page.getByRole("heading", { name: "2 runs on this Image page" })).toBeFocused();
+  const origins = page.getByRole("region", { name: "M.A.S.K. Origins" });
+  await origins.getByRole("checkbox", { name: "Add this run" }).uncheck();
+  await expect(page.getByRole("button", { name: "Add M.A.S.K." })).toBeVisible();
+
+  const mask = page.getByRole("region", { name: "M.A.S.K.", exact: true });
+  await mask.getByText("Let me choose").click();
+  await mask.getByRole("checkbox", { name: "I own M.A.S.K. #1" }).check({ force: true });
+  await mask.getByRole("checkbox", { name: "I own M.A.S.K. #2" }).check({ force: true });
+  await expect(page.getByText("Marks 2 issues owned.")).toBeVisible();
+  await page.getByRole("button", { name: "Add M.A.S.K." }).click();
+
+  await expect(page).toHaveURL("/runs/m-a-s-k-2026");
+  await expect(page.getByRole("progressbar", { name: "M.A.S.K. progress" })).toHaveAttribute("aria-valuenow", "2");
+  await page.goto("/find?q=mask");
+  await expect(page.getByRole("region", { name: "From Image Comics" }).getByRole("link", { name: "M.A.S.K.", exact: true })).toBeVisible();
+});
