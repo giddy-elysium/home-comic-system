@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
+import { Correction } from "@/components/collection/correction";
 import { IssueStatusControl } from "@/components/collection/issue-status-control";
 import { Breadcrumbs } from "@/components/shell/breadcrumbs";
 import { buttonVariants } from "@/components/ui/button";
@@ -41,7 +42,9 @@ export default async function IssuePage({ params }: Props) {
           <h1 className="mt-2 font-display text-display font-semibold">
             {series.title} {name}
           </h1>
+          {issue.title !== `${series.title} ${name}` && <p className="mt-1 font-display text-h3">{issue.title}</p>}
           <p className="mt-2 text-muted">{issue.releaseDate ? `Released ${formatReleaseDate(issue.releaseDate)}` : "Release date unknown"}</p>
+          <Correction target="issue" id={issue.id} title={issue.title} releaseDate={issue.releaseDate} catalogue={issue.catalogue} />
 
           <div className="mt-6 flex items-center gap-4">
             <StatusLabel kind={status ?? "missing"} />

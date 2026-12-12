@@ -16,14 +16,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
   - Series whose address has accents, such as Stillwater by Zdarsky & Pérez, can be read too.
 - **How a run's completion is counted** is written down in [docs/run-completion.md](docs/run-completion.md) (#45). A run page says what its figure counts, with a link to the rules.
 - **Paste an Image Comics link on Find** (#102). A comic's link opens its preview, so a one-shot with no series page, such as Gray Lady, can be added as a run of its own. A comic that belongs to a series opens the series, and a series link opens its preview. A link from another site, or one that isn't a series or a comic, says so and saves nothing.
+- **Correct a run's title, or an issue's title and release date**, on their pages (#44). The page shows what the catalogue has, and Undo my correction goes back to it. Corrections are kept when the catalogue is refreshed.
 
 ### Changed
 
 - Image series whose names Image writes in capitals show in title case on Find, such as Regicide and D'Orc. When no Image series matches, Find suggests fewer words or pasting the comic's link, since a one-shot such as Gehenna in Tokyo sits on its series' page.
+- Find no longer takes the focus when it opens, so `/` moves to the search box on every page, Find included (#18).
+- Refreshing a series is safer (#44). Issues are matched by key and by their address on Image, and an issue that could be either of two stored ones is left alone and listed. A refresh with no date or no portrait cover for an issue keeps the stored one, and a failure part-way writes nothing. `npm run sync:series` checks every run before writing, and replaces each file in one step.
 
 ### Fixed
 
 - Search results count a run the same way as everywhere else, so an issue not out yet no longer lowers its figure (#45, #21).
+- Searching for `½` or `1/2`, such as `X-Men ½`, finds the half issue (#32).
 
 ## [0.7.0] - 2026-12-12
 

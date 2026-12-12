@@ -24,8 +24,8 @@ export class AddSeriesError extends Error {}
 export function saveRuns(db: Db, runs: SeedRun[], owned: Map<string, string[]>) {
   const now = new Date();
   return db.transaction((tx) => {
-    const { written, problems } = importRuns(db, runs);
-    if (problems.length > 0) throw new AddSeriesError(`Nothing was saved. ${problems.map((problem) => problem.message).join(" ")}`);
+    const { written, rejected } = importRuns(db, runs);
+    if (rejected.length > 0) throw new AddSeriesError(`Nothing was saved. ${rejected.map((problem) => problem.message).join(" ")}`);
 
     for (const run of written) {
       const keys = owned.get(normaliseTitle(run.title)) ?? [];

@@ -5,9 +5,10 @@ import { cookies } from "next/headers";
 import type { z } from "zod";
 
 import { getDb } from "@/db";
-import { addImageSeriesInput, coverStatusInput, issueStatusInput, themeInput, type addImageSeriesResult } from "@/lib/api/contracts";
+import { addImageSeriesInput, correctionInput, coverStatusInput, issueStatusInput, themeInput, type addImageSeriesResult } from "@/lib/api/contracts";
 import { isCatalogIssue, isEditionOf, runHref } from "@/lib/catalog";
 import { writeCoverStatus, writeIssueStatus } from "@/lib/collection-store";
+import { correctIssue, correctRun } from "@/lib/corrections";
 import { AddSeriesError, addSeries } from "@/lib/sources/add-series";
 import { liveImageComics } from "@/lib/sources/image-comics/live";
 import { themeCookie } from "@/lib/theme";
@@ -45,4 +46,14 @@ export async function addImageSeries(input: z.input<typeof addImageSeriesInput>)
     if (error instanceof AddSeriesError) return { error: error.message };
     throw error;
   }
+}
+
+export async function correctCatalogue(input: z.input<typeof correctionInput>) {
+  const correction = correctionInput.parse(input);
+  const found =
+    correction.target === "run"
+      ? correctRun(correction.id, correction.title)
+      : correctIssue(correction.id, { title: correction.title, releaseDate: correction.releaseDate || null });
+  if (!found) throw new Error(`Unknown ${correction.target}.`);
+  revalidatePath("/", "layout");
 }

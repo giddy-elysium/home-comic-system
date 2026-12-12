@@ -193,3 +193,56 @@ test("7. Paste an Image link: a one-shot with no series, a series, and a link fr
   await paste("https://www.marvel.com/comics/issue/1");
   await expect(page.getByRole("main").getByRole("alert")).toHaveText(/^Only Image Comics links work for now\..*Nothing was saved\.$/);
 });
+
+test("8. Every screen keeps its place through reload, back and forward", async ({ page }) => {
+  const visits = [
+    "/collection?size=l&status=missing",
+    "/collection?view=list",
+    "/runs/new-mutants-2019?show=owned",
+    "/runs/new-mutants-2019/issues/4",
+    "/wishlist",
+    "/pull-list",
+    "/find?q=mutants",
+    "/search?q=new+mutants+4",
+    "/settings"
+  ];
+  for (const url of visits) {
+    await page.goto(url);
+    const heading = await page.locator("h1").textContent();
+    await page.reload();
+    await expect(page).toHaveURL(url);
+    await expect(page.locator("h1")).toHaveText(heading!);
+  }
+  for (const url of [...visits].reverse().slice(1)) {
+    await page.goBack();
+    await expect(page).toHaveURL(url);
+  }
+  for (const url of visits.slice(1)) {
+    await page.goForward();
+    await expect(page).toHaveURL(url);
+  }
+});
+
+test("9. Correct a run's title and an issue's date, then undo", async ({ page }) => {
+  await page.goto("/runs/a-man-among-ye-2020");
+  await page.getByRole("button", { name: "Correct this run" }).click();
+  await page.getByRole("textbox", { name: "Title" }).fill("A Man Among Ye (corrected)");
+  await page.getByRole("button", { name: "Save correction" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A Man Among Ye (corrected)");
+  await expect(page.getByText("You corrected this run. The catalogue has “A Man Among Ye”.")).toBeVisible();
+
+  await page.goto("/collection");
+  await expect(page.getByRole("main").getByText("A Man Among Ye (corrected)").first()).toBeVisible();
+
+  await page.goto("/runs/a-man-among-ye-2020/issues/1");
+  await page.getByRole("button", { name: "Correct this issue" }).click();
+  await page.getByLabel("Release date").fill("2020-06-01");
+  await page.getByRole("button", { name: "Save correction" }).click();
+  await expect(page.getByText("Released 1 June 2020")).toBeVisible();
+  await page.getByRole("button", { name: "Undo my correction" }).click();
+  await expect(page.getByRole("button", { name: "Undo my correction" })).toBeHidden();
+
+  await page.goto("/runs/a-man-among-ye-2020");
+  await page.getByRole("button", { name: "Undo my correction" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A Man Among Ye");
+});

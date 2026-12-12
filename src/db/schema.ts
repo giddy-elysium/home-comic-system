@@ -22,7 +22,9 @@ export const series = sqliteTable(
     startYear: integer("start_year").notNull(),
     endYear: integer("end_year"),
     source: text("source", { enum: sources }).notNull(),
-    sourceUrl: text("source_url")
+    sourceUrl: text("source_url"),
+    /** Your correction of the title. A catalogue refresh never changes it, and it is shown instead. */
+    correctedTitle: text("corrected_title")
   },
   (table) => [
     index("series_publisher_idx").on(table.publisherId),
@@ -44,7 +46,10 @@ export const issues = sqliteTable(
     title: text("title").notNull(),
     releaseDate: text("release_date"),
     source: text("source", { enum: sources }).notNull(),
-    sourceUrl: text("source_url")
+    sourceUrl: text("source_url"),
+    /** Your corrections. A catalogue refresh never changes them, and they are shown instead. */
+    correctedTitle: text("corrected_title"),
+    correctedReleaseDate: text("corrected_release_date")
   },
   (table) => [
     uniqueIndex("issues_series_key_idx").on(table.seriesId, table.key),

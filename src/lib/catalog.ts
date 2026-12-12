@@ -12,6 +12,8 @@ export type CatalogIssue = {
   releaseDate: string | null;
   imageUrl: string;
   issueUrl: string;
+  /** The catalogue's own values, when you have corrected the title or release date. */
+  catalogue?: { title: string; releaseDate: string | null };
 };
 
 export type CatalogSeries = {
@@ -23,6 +25,8 @@ export type CatalogSeries = {
   endYear: number | null;
   /** Where the run was read from, such as its Image Comics series page. */
   sourceUrl: string | null;
+  /** The catalogue's own title, when you have corrected it. */
+  catalogueTitle?: string;
   issues: CatalogIssue[];
 };
 
@@ -43,7 +47,8 @@ export function readCatalog(): CatalogSeries[] {
   return rows.map((row) => ({
     id: row.id,
     key: row.key,
-    title: row.title,
+    title: row.correctedTitle ?? row.title,
+    ...(row.correctedTitle !== null && { catalogueTitle: row.title }),
     publisher: row.publisher.name,
     startYear: row.startYear,
     endYear: row.endYear,
@@ -53,10 +58,13 @@ export function readCatalog(): CatalogSeries[] {
       key: issue.key,
       label: issue.label,
       kind: issue.kind,
-      title: issue.title,
-      releaseDate: issue.releaseDate,
+      title: issue.correctedTitle ?? issue.title,
+      releaseDate: issue.correctedReleaseDate ?? issue.releaseDate,
       imageUrl: issue.editions[0]?.imageUrl ?? "",
-      issueUrl: issue.sourceUrl ?? ""
+      issueUrl: issue.sourceUrl ?? "",
+      ...((issue.correctedTitle !== null || issue.correctedReleaseDate !== null) && {
+        catalogue: { title: issue.title, releaseDate: issue.releaseDate }
+      })
     }))
   }));
 }

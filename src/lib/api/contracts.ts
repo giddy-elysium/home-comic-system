@@ -161,6 +161,31 @@ export const seriesEvent = z.discriminatedUnion("type", [seriesProgressEvent, se
 export type SeriesEvent = z.infer<typeof seriesEvent>;
 export type PreviewRun = z.infer<typeof previewRun>;
 
+const correctedTitle = z
+  .string()
+  .max(200)
+  .nullable()
+  .meta({ description: "Your title. Empty, `null` or the catalogue's own title clears the correction.", examples: ["Final Boss"] });
+
+export const correctionInput = z
+  .discriminatedUnion("target", [
+    z.object({
+      target: z.literal("run"),
+      id: z.number().int().positive().meta({ description: "The run's id." }),
+      title: correctedTitle
+    }),
+    z.object({
+      target: z.literal("issue"),
+      id: z.number().int().positive().meta({ description: "The issue's id." }),
+      title: correctedTitle,
+      releaseDate: z
+        .union([z.iso.date(), z.literal("")])
+        .nullable()
+        .meta({ description: "Your release date, as `YYYY-MM-DD`. Empty, `null` or the catalogue's own date clears it.", examples: ["2025-12-24"] })
+    })
+  ])
+  .meta({ id: "CorrectionInput" });
+
 export const themeInput = z.enum(themes).meta({ id: "ThemeInput", description: "`system` follows the computer's setting." });
 
 export const serverActions = [
@@ -185,6 +210,14 @@ export const serverActions = [
     input: addImageSeriesInput,
     returns: addImageSeriesResult,
     usedBy: "Add on an Image Comics series or comic preview"
+  },
+  {
+    name: "correctCatalogue",
+    summary:
+      "Correct a run's title, or an issue's title or release date. A catalogue refresh never changes a correction, and it is shown instead of the catalogue's value.",
+    input: correctionInput,
+    returns: undefined,
+    usedBy: "Correct on a run or issue page"
   },
   { name: "setTheme", summary: "Save the theme in a cookie for a year, or clear it for System.", input: themeInput, returns: undefined, usedBy: "Settings" }
 ] as const;

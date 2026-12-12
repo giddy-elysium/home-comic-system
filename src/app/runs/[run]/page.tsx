@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
+import { Correction } from "@/components/collection/correction";
 import { CoverTile } from "@/components/collection/cover-tile";
 import { KeptIssues, NoneShown, Shown } from "@/components/collection/kept-issues";
 import { Breadcrumbs } from "@/components/shell/breadcrumbs";
@@ -86,6 +87,7 @@ export default async function RunPage({ params, searchParams }: Props) {
               {series.publisher} · {yearsLabel(series)}
             </p>
             <h1 className="mt-2 font-display text-display font-semibold">{series.title}</h1>
+            <Correction target="run" id={series.id} title={series.title} catalogue={series.catalogueTitle ? { title: series.catalogueTitle } : undefined} />
 
             <p className="mt-5 text-body">
               <span className="font-display text-h2 font-semibold">{stats.owned}</span>
