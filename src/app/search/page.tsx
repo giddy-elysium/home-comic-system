@@ -3,10 +3,10 @@ import { connection } from "next/server";
 
 import { CoverCard } from "@/components/collection/cover-card";
 import { Progress } from "@/components/ui/progress";
-import { mainRun, readCatalog, runHref, yearsLabel } from "@/lib/catalog";
-import { countStatus } from "@/lib/collection";
+import { readCatalog, runHref, yearsLabel } from "@/lib/catalog";
 import { readCollection } from "@/lib/collection-store";
 import { pickString } from "@/lib/query";
+import { runStats } from "@/lib/run-stats";
 import { searchCatalog } from "@/lib/search";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -53,7 +53,7 @@ export default async function SearchPage({ searchParams }: Props) {
       )}
 
       {groups.map(({ series, hits }) => {
-        const owned = countStatus(mainRun(series), collection, "owned");
+        const stats = runStats(series, collection);
         return (
           <section key={series.id} aria-labelledby={`result-${series.id}`} className="mt-12">
             <div className="flex items-baseline gap-4">
@@ -66,11 +66,11 @@ export default async function SearchPage({ searchParams }: Props) {
                 {series.publisher} · {yearsLabel(series)}
               </span>
               <span className="ml-auto text-small font-semibold">
-                {owned} of {mainRun(series).length} <span className="font-normal text-muted">owned</span>
+                {stats.owned} of {stats.released} <span className="font-normal text-muted">owned</span>
               </span>
             </div>
             <div className="mt-3">
-              <Progress value={owned} max={mainRun(series).length} label={`${series.title} progress`} />
+              <Progress value={stats.owned} max={stats.released} label={`${series.title} progress`} />
             </div>
             <ul className="mt-6 flex flex-wrap items-start gap-x-6 gap-y-10">
               {hits.map(({ issue, status }) => (

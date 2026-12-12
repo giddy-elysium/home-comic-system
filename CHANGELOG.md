@@ -14,7 +14,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
   - Adding a series again updates it, and adds no second run or copy. An issue you wanted and now own is marked bought.
   - When Image can't be reached, Find says so and still searches your catalogue, and adding saves nothing.
   - Series whose address has accents, such as Stillwater by Zdarsky & Pérez, can be read too.
+- **How a run's completion is counted** is written down in [docs/run-completion.md](docs/run-completion.md) (#45). A run page says what its figure counts, with a link to the rules.
 - **Paste an Image Comics link on Find** (#102). A comic's link opens its preview, so a one-shot with no series page, such as Gray Lady, can be added as a run of its own. A comic that belongs to a series opens the series, and a series link opens its preview. A link from another site, or one that isn't a series or a comic, says so and saves nothing.
+
+### Changed
+
+- Image series whose names Image writes in capitals show in title case on Find, such as Regicide and D'Orc. When no Image series matches, Find suggests fewer words or pasting the comic's link, since a one-shot such as Gehenna in Tokyo sits on its series' page.
+
+### Fixed
+
+- Search results count a run the same way as everywhere else, so an issue not out yet no longer lowers its figure (#45, #21).
 
 ## [0.7.0] - 2026-12-12
 

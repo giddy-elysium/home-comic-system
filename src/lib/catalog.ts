@@ -100,8 +100,6 @@ export function isEditionOf(editionId: number, issueId: number) {
   return getDb().$client.prepare("SELECT 1 FROM editions WHERE id = ? AND issue_id = ?").get(editionId, issueId) !== undefined;
 }
 
-export const mainRun = (series: CatalogSeries) => series.issues.filter((issue) => issue.kind === "main");
-
 export const yearsLabel = (series: Pick<CatalogSeries, "startYear" | "endYear">) =>
   series.endYear === null
     ? `${series.startYear}-present`
