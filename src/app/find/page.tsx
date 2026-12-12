@@ -1,10 +1,10 @@
 import { Link2, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { ImageResults, ImageResultsLoading } from "@/components/find/image-results";
-
 import { buttonVariants } from "@/components/ui/button";
 import { CoverImage } from "@/components/ui/cover-image";
 import { TextInput } from "@/components/ui/field";
@@ -15,6 +15,7 @@ import { readCollection } from "@/lib/collection-store";
 import { pickString } from "@/lib/query";
 import { runCover, runStats } from "@/lib/run-stats";
 import { searchCatalog } from "@/lib/search";
+import { imageLinkTarget } from "@/lib/sources/image-comics/links";
 
 export const metadata = { title: "Find · Comic Collection" };
 
@@ -26,6 +27,8 @@ export default async function FindPage({ searchParams }: Props) {
   await connection();
   const query = (pickString((await searchParams).q) ?? "").trim().slice(0, 300);
   const link = isLink(query);
+  const target = link ? imageLinkTarget(query) : null;
+  if (target && "href" in target) redirect(target.href);
   const collection = readCollection();
   const catalog = readCatalog();
   const runs = query && !link ? searchCatalog(query, catalog, collection).map((group) => group.series) : [];
@@ -46,16 +49,19 @@ export default async function FindPage({ searchParams }: Props) {
         </button>
       </form>
 
-      {link && (
-        <PreviewSection
-          title="Open a link"
-          note="Coming next: an Image Comics series or release link opens its preview, so you can add it, even a one-shot with no series page (#102)."
-        >
-          <p className="flex items-center gap-2 rounded-control border border-border bg-surface p-4 text-small">
+      {target && "message" in target && (
+        <section aria-labelledby="open-link" className="mt-10">
+          <h2 id="open-link" className="font-display text-h2 font-semibold">
+            Open a link
+          </h2>
+          <p className="mt-3 flex items-center gap-2 rounded-control border border-border bg-surface p-4 text-small">
             <Link2 aria-hidden className="size-4 shrink-0" />
             <span className="truncate">{query}</span>
           </p>
-        </PreviewSection>
+          <p role="alert" className="mt-3 text-small">
+            {target.message} Nothing was saved.
+          </p>
+        </section>
       )}
 
       {!link && (

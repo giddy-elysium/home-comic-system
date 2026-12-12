@@ -79,7 +79,11 @@ export const imageSeriesRef = z
 
 export const addImageSeriesInput = z
   .object({
-    series: imageSeriesRef,
+    series: imageSeriesRef.meta({ description: "The series' or release's name in its Image Comics address.", examples: ["final-boss", "gray-lady-1"] }),
+    from: z
+      .enum(["series", "release"])
+      .default("series")
+      .meta({ description: "`release` for a comic with no series page, read from `imagecomics.com/comics/releases/<name>`." }),
     runs: z
       .array(
         z.object({
@@ -180,7 +184,7 @@ export const serverActions = [
       "Add runs from an Image Comics series to the catalogue, with a copy of the main cover of each issue you own, all or nothing. Adding again updates the runs and adds no second copy.",
     input: addImageSeriesInput,
     returns: addImageSeriesResult,
-    usedBy: "Add on an Image Comics preview"
+    usedBy: "Add on an Image Comics series or comic preview"
   },
   { name: "setTheme", summary: "Save the theme in a cookie for a year, or clear it for System.", input: themeInput, returns: undefined, usedBy: "Settings" }
 ] as const;

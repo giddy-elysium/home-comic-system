@@ -2,7 +2,7 @@ import { FetchError } from "../fetcher";
 import type { CatalogueSource, Fetcher, ImportProblem, ImportResult, ReadOptions } from "../types";
 
 import { decodePart, imageComicsOrigin, parseReleaseList, parseReleasePage, type ListEntry } from "./parse";
-import { buildRuns, titleCase, type Release } from "./runs";
+import { buildRuns, parseHeading, titleCase, type Release } from "./runs";
 
 const listMaxAgeMs = 12 * 60 * 60 * 1000;
 const releaseMaxAgeMs = 30 * 24 * 60 * 60 * 1000;
@@ -18,7 +18,24 @@ export function seriesSlug(ref: string) {
 
 export const seriesUrl = (slug: string) => `${imageComicsOrigin}/comics/series/${slug}`;
 
+export function releaseSlug(ref: string) {
+  const fromUrl = /imagecomics\.com\/comics\/releases\/([^/?#\s]+)/i.exec(ref)?.[1];
+  const value = decodePart(fromUrl ?? ref)
+    .trim()
+    .toLowerCase();
+  if (!/^[\p{Ll}\p{N}]+(-[\p{Ll}\p{N}]+)*$/u.test(value)) throw new Error(`“${ref}” isn't an Image Comics release name or address.`);
+  return value;
+}
+
+export const releaseUrl = (slug: string) => `${imageComicsOrigin}/comics/releases/${slug}`;
+
 const describe = (error: unknown) => (error instanceof Error ? error.message : String(error));
+
+function unreadable(error: unknown, url: string, what: "series" | "release") {
+  if (error instanceof FetchError && error.status === 404) return `Image Comics has no ${what} at ${url}.`;
+  if (error instanceof FetchError) return `Image Comics couldn't be reached${error.status ? ` (it answered ${error.status})` : ""}. Try again in a minute.`;
+  return describe(error);
+}
 
 export function imageComicsSource(fetchPage: Fetcher): CatalogueSource {
   async function readList(url: string, signal?: AbortSignal) {
@@ -53,13 +70,7 @@ export function imageComicsSource(fetchPage: Fetcher): CatalogueSource {
         ]);
       } catch (error) {
         if (signal?.aborted) throw error;
-        const missing = error instanceof FetchError && error.status === 404;
-        const message = missing
-          ? `Image Comics has no series at ${url}.`
-          : error instanceof FetchError
-            ? `Image Comics couldn't be reached${error.status ? ` (it answered ${error.status})` : ""}. Try again in a minute.`
-            : describe(error);
-        return { runs: [], problems: [{ url, message }] };
+        return { runs: [], problems: [{ url, message: unreadable(error, url, "series") }] };
       }
 
       const entries = [...new Map([...lists[0].entries, ...lists[1].entries].map((entry) => [entry.url, entry])).values()];
@@ -98,6 +109,27 @@ export function imageComicsSource(fetchPage: Fetcher): CatalogueSource {
       });
 
       return { runs, problems };
+    },
+
+    async readRelease(ref, { onProgress, signal }: ReadOptions = {}) {
+      const slug = releaseSlug(ref);
+      const url = releaseUrl(slug);
+      onProgress?.({ done: 0, total: 1 });
+
+      let page;
+      try {
+        page = parseReleasePage(await fetchPage(url, { maxAgeMs: releaseMaxAgeMs }));
+      } catch (error) {
+        return { runs: [], problems: [{ url, message: unreadable(error, url, "release") }] };
+      }
+      signal?.throwIfAborted();
+      onProgress?.({ done: 1, total: 1 });
+
+      if (page.seriesUrl) return { runs: [], problems: [], seriesRef: seriesSlug(page.seriesUrl) };
+      if (!page.heading) return { runs: [], problems: [{ url, message: `${url} isn't a comic's page on Image Comics.` }] };
+
+      const release: Release = { url, heading: page.heading, releaseDate: page.releaseDate, coverUrl: page.coverUrl, variants: page.variants };
+      return buildRuns({ seriesName: titleCase(parseHeading(page.heading)?.runTitle || page.heading), seriesUrl: url, releases: [release] });
     }
   };
 }

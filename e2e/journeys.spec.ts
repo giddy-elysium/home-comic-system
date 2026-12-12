@@ -169,3 +169,27 @@ test("6. Choose the issues I own from an Image page with two runs", async ({ pag
   await page.goto("/find?q=mask");
   await expect(page.getByRole("region", { name: "From Image Comics" }).getByRole("link", { name: "M.A.S.K.", exact: true })).toBeVisible();
 });
+
+test("7. Paste an Image link: a one-shot with no series, a series, and a link from elsewhere", async ({ page }) => {
+  const paste = async (link: string) => {
+    await page.goto("/find");
+    await page.getByRole("searchbox", { name: "Find a run" }).fill(link);
+    await page.getByRole("button", { name: "Find", exact: true }).click();
+  };
+
+  await paste("https://imagecomics.com/comics/releases/gray-lady-1");
+  await expect(page).toHaveURL("/find/image/releases/gray-lady-1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gray Lady");
+  await expect(page.getByText("24 December 2025")).toBeVisible();
+  await page.getByText("All released (1)").click();
+  await page.getByRole("button", { name: "Add Gray Lady" }).click();
+  await expect(page).toHaveURL("/runs/gray-lady-2025");
+  await expect(page.getByRole("heading", { name: "Annuals, specials and one-shots" })).toBeVisible();
+  await expect(page.getByRole("progressbar", { name: "Gray Lady progress" })).toHaveAttribute("aria-valuenow", "1");
+
+  await paste("https://imagecomics.com/comics/series/final-boss");
+  await expect(page).toHaveURL("/find/image/final-boss");
+
+  await paste("https://www.marvel.com/comics/issue/1");
+  await expect(page.getByRole("main").getByRole("alert")).toHaveText(/^Only Image Comics links work for now\..*Nothing was saved\.$/);
+});

@@ -44,19 +44,30 @@ export function ownedKeys(run: PreviewRun, choice: Choice) {
   return [];
 }
 
-type Props = { series: string; name: string; backHref: string };
+type Props = {
+  series: string;
+  name: string;
+  backHref: string;
+  /** `release` for a comic with no series page, read on the server and passed in `initial`. */
+  from?: "series" | "release";
+  initial?: { runs: PreviewRun[]; problems: Problem[] };
+};
 
-export function SeriesPreview({ series, name, backHref }: Props) {
+const startChoices = (runs: PreviewRun[]): Record<string, Choice> =>
+  Object.fromEntries(runs.map((run) => [run.key, { add: true, owned: "none", chosen: new Set<string>() }]));
+
+export function SeriesPreview({ series, name, backHref, from = "series", initial }: Props) {
   const router = useRouter();
   const [attempt, setAttempt] = useState(0);
-  const [state, setState] = useState<State>({ phase: "reading", done: 0, total: null });
-  const [choices, setChoices] = useState<Record<string, Choice>>({});
+  const [state, setState] = useState<State>(initial ? { phase: "ready", ...initial } : { phase: "reading", done: 0, total: null });
+  const [choices, setChoices] = useState<Record<string, Choice>>(() => (initial ? startChoices(initial.runs) : {}));
   const [adding, startAdding] = useTransition();
   const [addError, setAddError] = useState<string | null>(null);
   const reading = useRef<AbortController | null>(null);
   const readyHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
+    if (initial) return;
     const controller = new AbortController();
     reading.current = controller;
     fetch(`/api/image-comics/series/${encodeURIComponent(series)}`, { signal: controller.signal })
@@ -66,7 +77,7 @@ export function SeriesPreview({ series, name, backHref }: Props) {
           if (event.type === "progress") setState({ phase: "reading", done: event.done, total: event.total });
           else if (event.type === "error") setState({ phase: "error", message: event.message });
           else {
-            setChoices(Object.fromEntries(event.runs.map((run) => [run.key, { add: true, owned: "none", chosen: new Set() }])));
+            setChoices(startChoices(event.runs));
             setState({ phase: "ready", runs: event.runs, problems: event.problems });
           }
         });
@@ -75,7 +86,7 @@ export function SeriesPreview({ series, name, backHref }: Props) {
         if (!controller.signal.aborted) setState({ phase: "error", message: error instanceof Error ? error.message : "This series couldn't be read." });
       });
     return () => controller.abort();
-  }, [series, attempt]);
+  }, [series, attempt, initial]);
 
   useEffect(() => {
     if (state.phase === "ready") readyHeading.current?.focus();
@@ -143,7 +154,7 @@ export function SeriesPreview({ series, name, backHref }: Props) {
   function add() {
     setAddError(null);
     startAdding(async () => {
-      const result = await addImageSeries({ series, runs: toAdd.map((run) => ({ key: run.key, owned: ownedKeys(run, choices[run.key]) })) });
+      const result = await addImageSeries({ series, from, runs: toAdd.map((run) => ({ key: run.key, owned: ownedKeys(run, choices[run.key]) })) });
       if (result.href) router.push(result.href);
       else setAddError(result.error ?? "Nothing was saved. Try again.");
     });

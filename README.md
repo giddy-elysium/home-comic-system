@@ -65,7 +65,7 @@ Issue and cover data for the sample runs is committed in `src/db/seed/catalog/`,
 npm run sync:series
 ```
 
-The easiest way to add an Image Comics series is in the app: search on **Find**, then **Preview and add**. To add series from the command line instead, give the name from its address on imagecomics.com:
+The easiest way to add an Image Comics series is in the app: search on **Find**, then **Preview and add**. Pasting a link from imagecomics.com works too, including a one-shot that has no series page. To add series from the command line instead, give the name from its address on imagecomics.com:
 
 ```bash
 npm run import:image -- final-boss m-a-s-k --dry-run   # report only

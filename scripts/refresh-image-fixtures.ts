@@ -9,7 +9,7 @@ import { seriesIndexUrl } from "@/lib/sources/image-comics/series-index";
 
 /**
  * Saves the parts of Image's pages that the reader uses, for offline tests. Run it again when Image changes its pages.
- * `series-index` saves Image's list of every series.
+ * `series-index` saves Image's list of every series, and `release:<name>` one release, such as `release:gray-lady-1`.
  */
 const keep = [
   ".cell:has(> a.cover-image)",
@@ -56,8 +56,11 @@ const live = politeFetcher({ cacheDir: path.join(process.cwd(), "data", "cache",
       continue;
     }
     const pages: Record<string, string> = {};
-    await imageComicsSource(async (url, options) => (pages[url] = trim(await live(url, options)))).readSeries(slug);
-    await writeFile(path.join(outDir, `${slug}.json`), `${JSON.stringify(pages, null, 2)}\n`, "utf8");
+    const source = imageComicsSource(async (url, options) => (pages[url] = trim(await live(url, options))));
+    const release = /^release:(.+)$/.exec(slug)?.[1];
+    if (release) await source.readRelease!(release);
+    else await source.readSeries(slug);
+    await writeFile(path.join(outDir, `${release ?? slug}.json`), `${JSON.stringify(pages, null, 2)}\n`, "utf8");
     console.log(`Saved ${Object.keys(pages).length} pages for ${slug}`);
   }
 })();

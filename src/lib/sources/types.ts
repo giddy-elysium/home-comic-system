@@ -18,6 +18,11 @@ export interface CatalogueSource {
   readonly name: string;
   /** Reads one series, given its address or the source's own name for it, as runs ready for the catalogue. */
   readSeries(ref: string, options?: ReadOptions): Promise<ImportResult>;
+  /**
+   * Reads one release. A release with no series becomes a run of its own. One that belongs to a series reads
+   * nothing more, and gives the series' name in `seriesRef` instead.
+   */
+  readRelease?(ref: string, options?: ReadOptions): Promise<ImportResult & { seriesRef?: string }>;
 }
 
 export type Fetcher = (url: string, options?: { maxAgeMs?: number }) => Promise<string>;

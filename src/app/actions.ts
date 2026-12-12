@@ -35,9 +35,10 @@ export async function setTheme(input: unknown) {
 }
 
 export async function addImageSeries(input: z.input<typeof addImageSeriesInput>): Promise<z.infer<typeof addImageSeriesResult>> {
-  const { series, runs } = addImageSeriesInput.parse(input);
+  const { series, from, runs } = addImageSeriesInput.parse(input);
+  const source = liveImageComics();
   try {
-    const written = await addSeries(getDb(), liveImageComics(), series, runs);
+    const written = await addSeries(getDb(), () => (from === "release" ? source.readRelease!(series) : source.readSeries(series)), runs);
     revalidatePath("/", "layout");
     return { href: runHref(written[0]) };
   } catch (error) {

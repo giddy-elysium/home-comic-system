@@ -6,7 +6,7 @@ import type { SeedRun } from "@/db/seed";
 
 import { normaliseTitle } from "./image-comics/runs";
 import { importRuns } from "./import";
-import type { CatalogueSource } from "./types";
+import type { ImportResult } from "./types";
 
 export type RunChoice = {
   /** The run's key as the source read it. */
@@ -59,9 +59,9 @@ export function saveRuns(db: Db, runs: SeedRun[], owned: Map<string, string[]>) 
   });
 }
 
-/** Reads the series again (its pages are cached from the preview), then saves the runs you chose. */
-export async function addSeries(db: Db, source: CatalogueSource, ref: string, choices: RunChoice[]) {
-  const result = await source.readSeries(ref);
+/** Reads the series or release again (its pages are cached from the preview), then saves the runs you chose. */
+export async function addSeries(db: Db, read: () => Promise<ImportResult>, choices: RunChoice[]) {
+  const result = await read();
   const chosen = choices.map((choice) => {
     const run = result.runs.find((candidate) => candidate.key === choice.key);
     if (!run) {

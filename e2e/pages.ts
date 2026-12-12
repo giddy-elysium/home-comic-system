@@ -9,6 +9,8 @@ export const pages = [
   "/wishlist",
   "/find",
   "/find?q=mask",
+  "/find/image/releases/gray-lady-1",
+  "/find?q=https%3A%2F%2Fwww.marvel.com%2F",
   "/pull-list",
   "/collection?size=l&status=missing",
   "/runs/new",
