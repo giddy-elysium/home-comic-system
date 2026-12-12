@@ -50,6 +50,22 @@ export const issueStatusInput = z
   })
   .meta({ id: "IssueStatusInput" });
 
+export const coverStatusInput = z
+  .object({
+    issueId: z
+      .number()
+      .int()
+      .positive()
+      .meta({ description: "The issue's id in the catalogue.", examples: [4] }),
+    editionId: z
+      .number()
+      .int()
+      .positive()
+      .meta({ description: "The id of one of the issue's covers.", examples: [12] }),
+    status: status.meta({ description: "`owned`, `wanted`, or `null` to clear the mark, for this cover only." })
+  })
+  .meta({ id: "CoverStatusInput" });
+
 export const themeInput = z.enum(themes).meta({ id: "ThemeInput", description: "`system` follows the computer's setting." });
 
 export const serverActions = [
@@ -60,19 +76,26 @@ export const serverActions = [
     returns: undefined,
     usedBy: "Owned and Wanted buttons, I bought it"
   },
+  {
+    name: "setCoverStatus",
+    summary: "Mark one cover of an issue owned or wanted, or clear it. The issue counts as owned while you own any of its covers.",
+    input: coverStatusInput,
+    returns: undefined,
+    usedBy: "The covers on a run page"
+  },
   { name: "setTheme", summary: "Save the theme in a cookie for a year, or clear it for System.", input: themeInput, returns: undefined, usedBy: "Settings" }
 ] as const;
 
 export const outsideServices = [
   {
-    name: "Marvel and Image websites",
-    url: "https://www.marvel.com/comics",
-    use: "`npm run sync:series` reads issue lists and cover links for the catalogue.",
-    when: "Only when you run the script"
+    name: "Image Comics website",
+    url: "https://imagecomics.com/comics/series",
+    use: "`npm run import:image` and `npm run sync:series` read each series' releases, collections and covers for the catalogue, one page a second, and keep pages in `data/cache/`.",
+    when: "Only when you run the scripts"
   },
   {
     name: "Marvel and Image cover images",
-    url: "https://cdn.marvel.com",
+    url: "https://cdn.imagecomics.com",
     use: "Cover images, loaded through Next.js image optimisation.",
     when: "When a page shows a cover"
   }

@@ -7,6 +7,8 @@ export type SearchGroup = { series: CatalogSeries; hits: SearchHit[]; matchedIss
 const normalise = (text: string) =>
   text
     .toLowerCase()
+    // Dots and apostrophes join a word, so "mask" finds M.A.S.K. and "dorc" finds D'Orc.
+    .replace(/['’.]/g, "")
     .replace(/[^a-z0-9 ]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();

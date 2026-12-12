@@ -74,6 +74,18 @@ test("issues sort #0, #½, #1, #2 and on, with annuals after the main run", () =
   assert.deepEqual(findSeries("x-men-1991")?.issues.map(issueName), ["#0", "#½", "#1", "#2", "#4", "Annual #1"]);
 });
 
+test("only a number gets a # in an issue's name", () => {
+  const names = [
+    { kind: "special", label: "1 Black White and Blood Reprint" },
+    { kind: "collected", label: "Vol. 1 TP" },
+    { kind: "collected", label: "TP" },
+    { kind: "one-shot", label: "Masked Vigilante" },
+    { kind: "one-shot", label: "One-shot" },
+    { kind: "annual", label: "Annual 2" }
+  ] as const;
+  assert.deepEqual(names.map(issueName), ["#1 Black White and Blood Reprint", "Vol. 1 TP", "TP", "Masked Vigilante", "One-shot", "Annual #2"]);
+});
+
 test("a 3rd printing is an edition of its issue, and the default edition gives the cover", () => {
   const issue = findIssue("x-men-1991", "4")!.issue;
   const rows = getDb()

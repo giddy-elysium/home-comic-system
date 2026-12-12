@@ -42,7 +42,8 @@ Your collection (which issues are owned or wanted) is saved in a SQLite database
 | `npm run test:coverage` | Run the tests and check code coverage against the minimums                                                                                         |
 | `npm run test:pages`    | After `npm run build`, open every page in Chrome, in light and dark, check it for accessibility problems, and click through the four main journeys |
 | `npm run docs:api`      | Write the OpenAPI document to `docs/openapi.json` after changing a route                                                                           |
-| `npm run sync:series`   | Refresh series data from the publishers' sites                                                                                                     |
+| `npm run import:image`  | Read Image Comics series into the catalogue, such as `npm run import:image -- final-boss` (add `--dry-run` to only report)                         |
+| `npm run sync:series`   | Refresh the Image runs in the committed catalogue seed from Image's site                                                                           |
 | `npm run db:generate`   | Create a database migration after changing `src/db/schema.ts`                                                                                      |
 
 CI runs `lint`, `format:check`, `typecheck`, `test:coverage`, `build` and `test:pages` on every pull request, and shows the test count, coverage and documented API routes in the run summary.
@@ -55,11 +56,20 @@ Copy `.env.example` to `.env.local` to override settings. The only setting today
 
 ### Refreshing series data
 
-Issue and cover data for the supported series is committed in `src/db/seed/catalog/`, one file per run, and loaded into the database when the app starts ([Database](docs/database.md#the-catalogue-seed)). To refresh A Man Among Ye from Image's site, keeping each issue's key:
+Issue and cover data for the sample runs is committed in `src/db/seed/catalog/`, one file per run, and loaded into the database when the app starts ([Database](docs/database.md#the-catalogue-seed)). To refresh A Man Among Ye from Image's site, keeping each issue's key:
 
 ```bash
 npm run sync:series
 ```
+
+To add any Image Comics series to your catalogue, give the name from its address on imagecomics.com:
+
+```bash
+npm run import:image -- final-boss m-a-s-k --dry-run   # report only
+npm run import:image -- final-boss m-a-s-k
+```
+
+One Image page can hold several runs, so M.A.S.K. and M.A.S.K. Origins come in as two. Each run gets its issues, one-shots, specials and collected editions, with portrait covers and variant covers. Reading a series again updates it in place: copies, the wishlist and reading are never changed, and a value Image no longer gives is kept. Anything that couldn't be read is listed at the end. Pages are kept in `data/cache/` and fetched again after 12 hours for lists and 30 days for releases.
 
 ## Documentation
 

@@ -1,0 +1,47 @@
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+import * as cheerio from "cheerio";
+
+import { politeFetcher } from "@/lib/sources/fetcher";
+import { imageComicsSource } from "@/lib/sources/image-comics";
+
+/** Saves the parts of Image's pages that the reader uses, for offline tests. Run it again when Image changes its pages. */
+const keep = [
+  ".cell:has(> a.cover-image)",
+  ".pagination",
+  "h1",
+  "p:has(strong:contains('Series:'))",
+  ".entry-meta",
+  ".entry-cover-image",
+  ".variant-covers",
+  ".credits"
+];
+
+function trim(html: string) {
+  const $ = cheerio.load(html);
+  $("svg, script, style, .buy-popup, .button, .credits img").remove();
+  $(".credits .role")
+    .filter((_, role) => !/^Cover [A-Z]$/i.test($(role).find("h2").text().trim()))
+    .remove();
+  if ($("h1").length) $(".cell:has(> a.cover-image)").remove();
+  const parts = keep.flatMap((selector) =>
+    $(selector)
+      .toArray()
+      .map((element) => $.html(element))
+  );
+  return `<html><head>${$.html($("title").first())}</head><body>${parts.join("\n")}</body></html>`;
+}
+
+const outDir = path.join(process.cwd(), "tests", "fixtures", "image-comics");
+const live = politeFetcher({ cacheDir: path.join(process.cwd(), "data", "cache", "image-comics") });
+
+(async () => {
+  await mkdir(outDir, { recursive: true });
+  for (const slug of process.argv.slice(2)) {
+    const pages: Record<string, string> = {};
+    await imageComicsSource(async (url, options) => (pages[url] = trim(await live(url, options)))).readSeries(slug);
+    await writeFile(path.join(outDir, `${slug}.json`), `${JSON.stringify(pages, null, 2)}\n`, "utf8");
+    console.log(`Saved ${Object.keys(pages).length} pages for ${slug}`);
+  }
+})();
