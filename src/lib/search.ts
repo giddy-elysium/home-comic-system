@@ -13,17 +13,21 @@ export const normaliseSearchText = (text: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+/** A half issue can be typed as ½ or 1/2. */
+const half = /(^|[\s#])(½|1\/2)(?=\s|$)/;
+
 export function parseQuery(query: string) {
-  const words = normaliseSearchText(query.replace(/#/g, " ")).split(" ").filter(Boolean);
+  const halfIssue = half.test(query);
+  const words = normaliseSearchText(query.replace(half, " ").replace(/#/g, " ")).split(" ").filter(Boolean);
   const year = words.find((word) => /^(19|20)\d{2}$/.test(word));
-  const issueWord = [...words].reverse().find((word) => /^\d{1,3}$/.test(word));
+  const issueWord = halfIssue ? undefined : [...words].reverse().find((word) => /^\d{1,3}$/.test(word));
   const text = words.filter((word) => word !== year && word !== issueWord);
-  return { text, year, issueNumber: issueWord ? Number(issueWord) : undefined };
+  return { text, year, issueLabel: halfIssue ? "½" : issueWord ? String(Number(issueWord)) : undefined };
 }
 
 export function searchCatalog(query: string, series: CatalogSeries[], collection: CollectionState): SearchGroup[] {
-  const { text, year, issueNumber } = parseQuery(query);
-  if (text.length === 0 && !year && issueNumber === undefined) return [];
+  const { text, year, issueLabel } = parseQuery(query);
+  if (text.length === 0 && !year && issueLabel === undefined) return [];
 
   return series.flatMap((entry) => {
     const title = normaliseSearchText(`${entry.title} ${entry.publisher}`);
@@ -31,13 +35,13 @@ export function searchCatalog(query: string, series: CatalogSeries[], collection
 
     if (year && !(Number(year) >= entry.startYear && Number(year) <= (entry.endYear ?? Number.POSITIVE_INFINITY))) return [];
 
-    const issues = issueNumber === undefined ? entry.issues : entry.issues.filter((issue) => issue.kind === "main" && issue.label === String(issueNumber));
+    const issues = issueLabel === undefined ? entry.issues : entry.issues.filter((issue) => issue.kind === "main" && issue.label === issueLabel);
     if (issues.length === 0) return [];
 
     return [
       {
         series: entry,
-        matchedIssue: issueNumber !== undefined,
+        matchedIssue: issueLabel !== undefined,
         hits: issues.map((issue) => ({ issue, status: collection[issue.id] ?? null }))
       }
     ];

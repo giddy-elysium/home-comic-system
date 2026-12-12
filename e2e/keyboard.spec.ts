@@ -59,3 +59,15 @@ for (const url of pages) {
     if (url === "/api-docs") expect(enteredScalar, "Tab moves into the API reference and back out").toBe(true);
   });
 }
+
+for (const url of pages) {
+  test(`${url}: / moves to the search box`, async ({ page }) => {
+    await page.goto(url);
+    await expect(page.locator("h1")).toBeVisible();
+    const search = page.getByRole("banner").getByRole("combobox");
+    await expect(async () => {
+      await page.keyboard.press("/");
+      await expect(search).toBeFocused({ timeout: 500 });
+    }).toPass({ timeout: 5000 });
+  });
+}

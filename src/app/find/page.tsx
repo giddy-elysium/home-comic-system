@@ -41,7 +41,7 @@ export default async function FindPage({ searchParams }: Props) {
       <form action="/find" role="search" aria-label="Find comics" className="mt-6 flex gap-3">
         <label className="flex-1">
           <span className="sr-only">Find a run</span>
-          <TextInput name="q" type="search" defaultValue={query} placeholder="Title, issue number or an Image Comics link" autoFocus />
+          <TextInput name="q" type="search" defaultValue={query} placeholder="Title, issue number or an Image Comics link" />
         </label>
         <button type="submit" className={buttonVariants({ variant: "primary" })}>
           <Search aria-hidden className="size-4" />
