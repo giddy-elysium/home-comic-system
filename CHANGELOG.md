@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-16
+
 ### Added
 
 - **Add a series from Image Comics in the app** (#26). Search on Find and the From Image Comics section lists Image's matching series, with a link to any already in your catalogue. Image's list of about 690 series is read once a day.
@@ -20,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ### Changed
 
+- **The licence is now the [PolyForm Noncommercial License 1.0.0](LICENSE)**, in place of MIT. You may use, change and share the app for any noncommercial purpose; commercial use needs a separate licence from the author. Copies taken under MIT before this release keep their MIT terms.
 - Image series whose names Image writes in capitals show in title case on Find, such as Regicide and D'Orc. When no Image series matches, Find suggests fewer words or pasting the comic's link, since a one-shot such as Gehenna in Tokyo sits on its series' page.
 - Find no longer takes the focus when it opens, so `/` moves to the search box on every page, Find included (#18).
 - Refreshing a series is safer (#44). Issues are matched by key and by their address on Image, and an issue that could be either of two stored ones is left alone and listed. A refresh with no date or no portrait cover for an issue keeps the stored one, and a failure part-way writes nothing. `npm run sync:series` checks every run before writing, and replaces each file in one step.
@@ -219,7 +222,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Import of a League of Comic Geeks pull list through the API.
 - Script to download issue and cover data from publisher sites.
 
-[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.4.0...v0.5.0
