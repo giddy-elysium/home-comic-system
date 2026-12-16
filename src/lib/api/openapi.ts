@@ -28,7 +28,7 @@ export function openApiDocument() {
       title: "Comic Collection API",
       version: packageJson.version,
       description: "The routes the app serves. Saving goes through Server Actions, listed on the API page in the app.",
-      license: { name: "MIT", identifier: "MIT" }
+      license: { name: "PolyForm Noncommercial License 1.0.0", identifier: "PolyForm-Noncommercial-1.0.0" }
     },
     tags: [
       { name: "Search", description: "Find runs and issues in the catalogue." },

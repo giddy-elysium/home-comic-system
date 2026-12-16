@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/giddy-elysium/home-comic-system/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/giddy-elysium/home-comic-system/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/tag/giddy-elysium/home-comic-system?label=version&sort=semver)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue.svg)](LICENSE)
 [![Node.js 24](https://img.shields.io/badge/node-%E2%89%A524.23.0-339933?logo=node.js&logoColor=white)](.nvmrc)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)](https://nextjs.org/)
 [![Dependabot](https://img.shields.io/badge/Dependabot-enabled-025E8C?logo=dependabot&logoColor=white)](.github/dependabot.yml)
@@ -97,4 +97,4 @@ Pull request titles and commit messages start with a [Keep a Changelog](https://
 
 ## License
 
-Copyright (c) 2026 Desmond Collins. Released under the [MIT License](LICENSE).
+Copyright (c) 2026 Desmond Collins. Released under the [PolyForm Noncommercial License 1.0.0](LICENSE): you may use, change and share it for any noncommercial purpose. Commercial use needs a separate licence from the author.

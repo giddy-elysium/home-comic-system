@@ -1,13 +1,13 @@
 {
   "name": "comic-collection-portal",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "description": "A home comic collection app: see what you own, what you want and what's missing from each run.",
   "author": {
     "name": "Desmond Collins",
     "url": "https://github.com/giddy-elysium"
   },
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "homepage": "https://github.com/giddy-elysium/home-comic-system#readme",
   "repository": {
     "type": "git",

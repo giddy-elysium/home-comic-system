@@ -2,11 +2,11 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Comic Collection API",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "description": "The routes the app serves. Saving goes through Server Actions, listed on the API page in the app.",
     "license": {
-      "name": "MIT",
-      "identifier": "MIT"
+      "name": "PolyForm Noncommercial License 1.0.0",
+      "identifier": "PolyForm-Noncommercial-1.0.0"
     }
   },
   "tags": [
