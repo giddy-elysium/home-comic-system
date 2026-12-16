@@ -30,7 +30,7 @@ export default defineConfig({
   webServer: servers.map(({ port, baseURL, databasePath }) => ({
     command: `node node_modules/next/dist/bin/next start -p ${port}`,
     url: `${baseURL}/collection`,
-    env: { DATABASE_PATH: databasePath, NEXT_TELEMETRY_DISABLED: "1" },
+    env: { DATABASE_PATH: databasePath, IMAGE_COMICS_FIXTURES: "tests/fixtures/image-comics", NEXT_TELEMETRY_DISABLED: "1" },
     reuseExistingServer: false
   }))
 });

@@ -8,7 +8,7 @@ import Database from "better-sqlite3";
 
 import { fixtureSql, issueId, tempDatabase } from "./helpers";
 import { closeDb, defaultMigrationsFolder, getDb, openDatabase } from "@/db";
-import { seedCatalogue, type SeedRun } from "@/db/seed";
+import { catalogueSeed, seedRun, type SeedRun } from "@/db/seed";
 import { readCatalog } from "@/lib/catalog";
 import { readCollection } from "@/lib/collection-store";
 
@@ -27,10 +27,34 @@ function migrationsUpTo(count: number, extra?: { name: string; sql: string }) {
 
 type Mark = { issueId: number; status: "owned" | "wanted"; updatedAt: number };
 
-function databaseBeforeVariants(marks: (ids: number[]) => Mark[], runs?: SeedRun[]) {
+/** Fills the catalogue as the tables were before variants, with plain SQL, so later schema changes don't affect it. */
+function seedBeforeVariants(sqlite: Database.Database, runs: SeedRun[]) {
+  const publisher = sqlite.prepare("INSERT INTO publishers (key, name) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET name = excluded.name RETURNING id");
+  const series = sqlite.prepare(
+    "INSERT INTO series (key, publisher_id, title, start_year, end_year, source, source_url) VALUES (?, ?, ?, ?, ?, 'catalogue', ?) RETURNING id"
+  );
+  const issue = sqlite.prepare(
+    "INSERT INTO issues (series_id, key, label, kind, sort_key, title, release_date, source, source_url) VALUES (?, ?, ?, ?, ?, ?, ?, 'catalogue', ?) RETURNING id"
+  );
+  const edition = sqlite.prepare("INSERT INTO editions (issue_id, key, name, printing, is_default, image_url, source) VALUES (?, ?, ?, ?, ?, ?, 'catalogue')");
+  sqlite.transaction(() => {
+    for (const run of runs.map((entry) => seedRun.parse(entry))) {
+      const publisherId = (publisher.get(run.publisher.key, run.publisher.name) as { id: number }).id;
+      const seriesId = (series.get(run.key, publisherId, run.title, run.startYear, run.endYear, run.sourceUrl ?? null) as { id: number }).id;
+      for (const entry of run.issues) {
+        const issueId = (
+          issue.get(seriesId, entry.key, entry.label, entry.kind, entry.sortKey, entry.title, entry.releaseDate, entry.issueUrl ?? null) as { id: number }
+        ).id;
+        for (const cover of entry.editions) edition.run(issueId, cover.key, cover.name, cover.printing, cover.default ? 1 : 0, cover.imageUrl ?? null);
+      }
+    }
+  })();
+}
+
+function databaseBeforeVariants(marks: (ids: number[]) => Mark[], runs: SeedRun[] = []) {
   const file = tempDatabase();
-  const db = openDatabase(file, migrationsUpTo(beforeVariants));
-  if (runs) seedCatalogue(db, runs);
+  const db = openDatabase(file, migrationsUpTo(beforeVariants), { seed: false });
+  seedBeforeVariants(db.$client, [...catalogueSeed, ...runs]);
   const ids = db.$client.prepare("SELECT id FROM issues ORDER BY id").pluck().all() as number[];
   const insert = db.$client.prepare("INSERT INTO issue_statuses (issue_id, status, updated_at) VALUES (?, ?, ?)");
   const rows = marks(ids);

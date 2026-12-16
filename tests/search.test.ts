@@ -22,6 +22,7 @@ const run = (key: string, title: string, publisher: string, startYear: number, e
   publisher,
   startYear,
   endYear,
+  sourceUrl: null,
   issues
 });
 
@@ -46,9 +47,11 @@ const four = newMutants.issues[3];
 const collection = { [four.id]: "owned" as const, [newMutants.issues[4].id]: "wanted" as const };
 
 test("reads the title, the issue number and a year from what's typed", () => {
-  assert.deepEqual(parseQuery("New Mutants #4"), { text: ["new", "mutants"], year: undefined, issueNumber: 4 });
-  assert.deepEqual(parseQuery("mutants 2020 12"), { text: ["mutants"], year: "2020", issueNumber: 12 });
-  assert.deepEqual(parseQuery("  A-Man  among "), { text: ["a", "man", "among"], year: undefined, issueNumber: undefined });
+  assert.deepEqual(parseQuery("New Mutants #4"), { text: ["new", "mutants"], year: undefined, issueLabel: "4" });
+  assert.deepEqual(parseQuery("mutants 2020 012"), { text: ["mutants"], year: "2020", issueLabel: "12" });
+  assert.deepEqual(parseQuery("  A-Man  among "), { text: ["a", "man", "among"], year: undefined, issueLabel: undefined });
+  assert.deepEqual(parseQuery("x-men #½"), { text: ["x", "men"], year: undefined, issueLabel: "½" });
+  assert.deepEqual(parseQuery("x-men 1/2"), { text: ["x", "men"], year: undefined, issueLabel: "½" });
 });
 
 test("finds one issue in the right run, with its status", () => {
@@ -129,6 +132,17 @@ test("keeps two runs with the same title apart, and a year picks one", () => {
     searchCatalog("x-men 1991 4", [x1963, x1991], marks).map((group) => group.series.key),
     ["x-men-1991"]
   );
+});
+
+test("½ and 1/2 both find the half issue, and only the half issue", () => {
+  const xmen = run("x-men-1991", "X-Men", "Marvel", 1991, 2001, [issue("½"), issue("1"), issue("2")]);
+  for (const query of ["x-men ½", "x-men #½", "x-men 1/2", "½"]) {
+    assert.deepEqual(
+      searchCatalog(query, [xmen], {}).flatMap((group) => group.hits.map((hit) => hit.issue.label)),
+      ["½"],
+      query
+    );
+  }
 });
 
 test("dots and apostrophes don't split a title, so mask finds M.A.S.K. and dorc finds D'Orc", () => {

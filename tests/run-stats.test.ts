@@ -48,6 +48,19 @@ test("a run that is only a one-shot counts the one-shot", () => {
   assert.equal(runStats({ issues: [] }, {}, on).complete, false);
 });
 
+test("10 released issues, 2 upcoming and an annual: owning #1 and the annual is 1 of 10, with the annual counted apart", () => {
+  const main = Array.from({ length: 12 }, (_, index) => issue("main", index < 10 ? "2026-01-15" : "2027-03-01"));
+  const annual = issue("annual", "2026-05-01");
+  const stats = runStats({ issues: [...main, annual] }, { [main[0].id]: "owned", [annual.id]: "owned" }, on);
+  assert.deepEqual(stats, { released: 10, owned: 1, missing: 9, wanted: 0, upcoming: 2, extrasOwned: 1, complete: false });
+});
+
+test("an issue moves from upcoming into the count on the day it comes out", () => {
+  const issues = [issue("main", "2026-01-15"), issue("main", "2026-12-10")];
+  assert.partialDeepStrictEqual(runStats({ issues }, {}, "2026-12-09"), { released: 1, upcoming: 1, missing: 1 });
+  assert.partialDeepStrictEqual(runStats({ issues }, {}, "2026-12-10"), { released: 2, upcoming: 0, missing: 2 });
+});
+
 test("an issue without a date counts as out", () => {
   assert.equal(isReleased({ releaseDate: null }, on), true);
   assert.equal(isReleased({ releaseDate: on }, on), true);

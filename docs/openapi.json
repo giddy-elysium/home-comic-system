@@ -2,17 +2,21 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Comic Collection API",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "description": "The routes the app serves. Saving goes through Server Actions, listed on the API page in the app.",
     "license": {
-      "name": "MIT",
-      "identifier": "MIT"
+      "name": "PolyForm Noncommercial License 1.0.0",
+      "identifier": "PolyForm-Noncommercial-1.0.0"
     }
   },
   "tags": [
     {
       "name": "Search",
       "description": "Find runs and issues in the catalogue."
+    },
+    {
+      "name": "Image Comics",
+      "description": "Read series from imagecomics.com to add them."
     }
   ],
   "paths": {
@@ -57,6 +61,82 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/image-comics/series/{series}": {
+      "get": {
+        "operationId": "readImageSeries",
+        "tags": [
+          "Image Comics"
+        ],
+        "summary": "Read a series for its preview",
+        "description": "Reads every release of an Image Comics series, one page a second, and streams one JSON object a line: a progress event before each page, then the preview, or an error. Pages are kept, so reading the series again is quick. Closing the request stops the reading.",
+        "parameters": [
+          {
+            "name": "series",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 120,
+              "pattern": "^[\\p{Ll}\\p{N}]+(-[\\p{Ll}\\p{N}]+)*$",
+              "description": "The series' name in its Image Comics address, as in `imagecomics.com/comics/series/final-boss`.",
+              "examples": [
+                "final-boss",
+                "m-a-s-k"
+              ]
+            },
+            "example": "final-boss"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Progress events, then a preview or an error event.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Always `no-store`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/x-ndjson": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SeriesProgressEvent"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SeriesPreviewEvent"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SeriesErrorEvent"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The name isn't a valid series name.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
                 }
               }
             }
@@ -145,6 +225,206 @@
         ],
         "additionalProperties": false,
         "description": "One issue in the quick results under the search box."
+      },
+      "SeriesProgressEvent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "progress"
+          },
+          "done": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`null` until the release lists are read."
+          }
+        },
+        "required": [
+          "type",
+          "done",
+          "total"
+        ],
+        "additionalProperties": false,
+        "description": "Sent before each page is read."
+      },
+      "SeriesPreviewEvent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "preview"
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PreviewRun"
+            }
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            "description": "Anything to look at, such as a release that couldn't be read."
+          }
+        },
+        "required": [
+          "type",
+          "runs",
+          "problems"
+        ],
+        "additionalProperties": false,
+        "description": "Sent once, last, when the series is read."
+      },
+      "PreviewRun": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "title": {
+            "type": "string",
+            "examples": [
+              "Final Boss"
+            ]
+          },
+          "startYear": {
+            "type": "integer"
+          },
+          "endYear": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "catalogueHref": {
+            "description": "The run's page when it is already in your catalogue. Adding it again updates it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PreviewIssue"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "startYear",
+          "endYear",
+          "catalogueHref",
+          "issues"
+        ],
+        "additionalProperties": false
+      },
+      "PreviewIssue": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "examples": [
+              "#1",
+              "Vol. 1 TP"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "main",
+              "annual",
+              "special",
+              "one-shot",
+              "collected"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "releaseDate": {
+            "description": "ISO date, or `null` when Image gives none.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "The main cover. Empty when Image has none."
+          },
+          "variants": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many other covers the issue has."
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "kind",
+          "title",
+          "releaseDate",
+          "imageUrl",
+          "variants"
+        ],
+        "additionalProperties": false
+      },
+      "SeriesErrorEvent": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "error"
+          },
+          "message": {
+            "type": "string",
+            "examples": [
+              "Image Comics couldn't be reached. Try again in a minute."
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "message"
+        ],
+        "additionalProperties": false,
+        "description": "Sent instead of the preview when the series can't be read."
       }
     }
   }

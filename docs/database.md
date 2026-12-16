@@ -45,6 +45,10 @@ Correcting a title or a printed label changes neither, so links and marks keep w
 
 Each catalogue row records its `source`: `catalogue` for rows from the seed, and `user` for ones you add later, which a catalogue refresh will leave alone.
 
+Your corrections sit beside the catalogue's values: `series.corrected_title`, `issues.corrected_title` and `issues.corrected_release_date`. The app shows a correction when there is one, and a refresh only ever writes the catalogue's columns, so a correction survives it. Saving a correction that matches the catalogue, or an empty one, clears it.
+
+A refresh from a source matches each issue to a stored one by key, then by its address on the source. When the two point at different stored issues, neither is changed and the refresh lists it. An issue with no date in the refresh keeps its stored date, and one without a portrait cover keeps its stored cover. The whole refresh is one transaction, so a failure part-way writes nothing.
+
 ## The catalogue seed
 
 The catalogue comes from one JSON file per run in `src/db/seed/catalog/`, named after the run's key. Each time the app opens the database, it checks the files and adds or updates rows by key, inside one transaction. It never duplicates a row or changes an id, and if any file is invalid, it writes nothing. Dates such as `February 16, 2022` are stored as `2022-02-16`.

@@ -39,7 +39,8 @@ export function backupDatabase(sqlite: Database.Database, file: string) {
   return target;
 }
 
-export function openDatabase(file: string, migrationsFolder = defaultMigrationsFolder()): Db {
+/** Opens the database, upgrading it first. `seed: false` skips loading the catalogue, for a database kept at an older version. */
+export function openDatabase(file: string, migrationsFolder = defaultMigrationsFolder(), { seed = true } = {}): Db {
   mkdirSync(path.dirname(file), { recursive: true });
 
   const sqlite = new Database(file);
@@ -57,7 +58,7 @@ export function openDatabase(file: string, migrationsFolder = defaultMigrationsF
     throw new Error(`Upgrading the database failed, so ${file} was left as it was.${saved}`, { cause });
   }
 
-  seedCatalogue(db);
+  if (seed) seedCatalogue(db);
   return db;
 }
 

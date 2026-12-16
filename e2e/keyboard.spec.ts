@@ -26,7 +26,9 @@ for (const url of pages) {
     const reached = new Set<number>();
     let enteredScalar = false;
     const withoutRing: string[] = [];
-    for (let press = 0; press < expected.length * 3 + 20 && reached.size < expected.length; press++) {
+    // Presses inside the API reference don't count, so documenting another route doesn't use up the budget.
+    const budget = expected.length * 3 + 20;
+    for (let press = 0, ownPresses = 0; ownPresses < budget && press < 1000 && reached.size < expected.length; press++) {
       await page.keyboard.press("Tab");
       const focused = await page.evaluate(() => {
         const element = document.activeElement as HTMLElement | null;
@@ -39,6 +41,7 @@ for (const url of pages) {
         }
         return { index: Number(element.dataset.keyboardCheck), hasRing, name: element.outerHTML.slice(0, 120) };
       });
+      if (!focused || !("scalar" in focused)) ownPresses++;
       if (!focused) continue;
       if ("scalar" in focused) {
         enteredScalar = true;
@@ -54,5 +57,17 @@ for (const url of pages) {
     ).toEqual([]);
     expect(withoutRing, "controls with no visible focus ring").toEqual([]);
     if (url === "/api-docs") expect(enteredScalar, "Tab moves into the API reference and back out").toBe(true);
+  });
+}
+
+for (const url of pages) {
+  test(`${url}: / moves to the search box`, async ({ page }) => {
+    await page.goto(url);
+    await expect(page.locator("h1")).toBeVisible();
+    const search = page.getByRole("banner").getByRole("combobox");
+    await expect(async () => {
+      await page.keyboard.press("/");
+      await expect(search).toBeFocused({ timeout: 500 });
+    }).toPass({ timeout: 5000 });
   });
 }

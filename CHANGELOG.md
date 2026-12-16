@@ -6,6 +6,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-16
+
+### Added
+
+- **Add a series from Image Comics in the app** (#26). Search on Find and the From Image Comics section lists Image's matching series, with a link to any already in your catalogue. Image's list of about 690 series is read once a day.
+  - **Preview and add** reads the series with its progress showing, and Cancel stops it. Each run on the Image page is shown with its years, and its issues grouped into the main run, specials and one-shots, and collected editions, each with its cover, date and number of covers.
+  - Choose which runs to add and what you own in each: none (the default), all released, or a choice of issues. **Add** saves the runs and your copies together, then opens the run page. Each owned issue is recorded with its main cover, which you can change on the run page.
+  - Adding a series again updates it, and adds no second run or copy. An issue you wanted and now own is marked bought.
+  - When Image can't be reached, Find says so and still searches your catalogue, and adding saves nothing.
+  - Series whose address has accents, such as Stillwater by Zdarsky & Pérez, can be read too.
+- **How a run's completion is counted** is written down in [docs/run-completion.md](docs/run-completion.md) (#45). A run page says what its figure counts, with a link to the rules.
+- **Paste an Image Comics link on Find** (#102). A comic's link opens its preview, so a one-shot with no series page, such as Gray Lady, can be added as a run of its own. A comic that belongs to a series opens the series, and a series link opens its preview. A link from another site, or one that isn't a series or a comic, says so and saves nothing.
+- **Correct a run's title, or an issue's title and release date**, on their pages (#44). The page shows what the catalogue has, and Undo my correction goes back to it. Corrections are kept when the catalogue is refreshed.
+
+### Changed
+
+- **The licence is now the [PolyForm Noncommercial License 1.0.0](LICENSE)**, in place of MIT. You may use, change and share the app for any noncommercial purpose; commercial use needs a separate licence from the author. Copies taken under MIT before this release keep their MIT terms.
+- Image series whose names Image writes in capitals show in title case on Find, such as Regicide and D'Orc. When no Image series matches, Find suggests fewer words or pasting the comic's link, since a one-shot such as Gehenna in Tokyo sits on its series' page.
+- Find no longer takes the focus when it opens, so `/` moves to the search box on every page, Find included (#18).
+- Refreshing a series is safer (#44). Issues are matched by key and by their address on Image, and an issue that could be either of two stored ones is left alone and listed. A refresh with no date or no portrait cover for an issue keeps the stored one, and a failure part-way writes nothing. `npm run sync:series` checks every run before writing, and replaces each file in one step.
+
+### Fixed
+
+- Search results count a run the same way as everywhere else, so an issue not out yet no longer lowers its figure (#45, #21).
+- Searching for `½` or `1/2`, such as `X-Men ½`, finds the half issue (#32).
+
 ## [0.7.0] - 2026-12-12
 
 ### Added
@@ -196,7 +222,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Import of a League of Comic Geeks pull list through the API.
 - Script to download issue and cover data from publisher sites.
 
-[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/giddy-elysium/home-comic-system/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/giddy-elysium/home-comic-system/compare/v0.4.0...v0.5.0

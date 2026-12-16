@@ -1,7 +1,10 @@
 import { Link2, Plus, Search } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { Suspense } from "react";
 
+import { ImageResults, ImageResultsLoading } from "@/components/find/image-results";
 import { buttonVariants } from "@/components/ui/button";
 import { CoverImage } from "@/components/ui/cover-image";
 import { TextInput } from "@/components/ui/field";
@@ -12,6 +15,7 @@ import { readCollection } from "@/lib/collection-store";
 import { pickString } from "@/lib/query";
 import { runCover, runStats } from "@/lib/run-stats";
 import { searchCatalog } from "@/lib/search";
+import { imageLinkTarget } from "@/lib/sources/image-comics/links";
 
 export const metadata = { title: "Find · Comic Collection" };
 
@@ -23,6 +27,8 @@ export default async function FindPage({ searchParams }: Props) {
   await connection();
   const query = (pickString((await searchParams).q) ?? "").trim().slice(0, 300);
   const link = isLink(query);
+  const target = link ? imageLinkTarget(query) : null;
+  if (target && "href" in target) redirect(target.href);
   const collection = readCollection();
   const catalog = readCatalog();
   const runs = query && !link ? searchCatalog(query, catalog, collection).map((group) => group.series) : [];
@@ -35,7 +41,7 @@ export default async function FindPage({ searchParams }: Props) {
       <form action="/find" role="search" aria-label="Find comics" className="mt-6 flex gap-3">
         <label className="flex-1">
           <span className="sr-only">Find a run</span>
-          <TextInput name="q" type="search" defaultValue={query} placeholder="Title, issue number or an Image Comics link" autoFocus />
+          <TextInput name="q" type="search" defaultValue={query} placeholder="Title, issue number or an Image Comics link" />
         </label>
         <button type="submit" className={buttonVariants({ variant: "primary" })}>
           <Search aria-hidden className="size-4" />
@@ -43,16 +49,19 @@ export default async function FindPage({ searchParams }: Props) {
         </button>
       </form>
 
-      {link && (
-        <PreviewSection
-          title="Open a link"
-          note="Coming next: an Image Comics series or release link opens its preview, so you can add it, even a one-shot with no series page (#102)."
-        >
-          <p className="flex items-center gap-2 rounded-control border border-border bg-surface p-4 text-small">
+      {target && "message" in target && (
+        <section aria-labelledby="open-link" className="mt-10">
+          <h2 id="open-link" className="font-display text-h2 font-semibold">
+            Open a link
+          </h2>
+          <p className="mt-3 flex items-center gap-2 rounded-control border border-border bg-surface p-4 text-small">
             <Link2 aria-hidden className="size-4 shrink-0" />
             <span className="truncate">{query}</span>
           </p>
-        </PreviewSection>
+          <p role="alert" className="mt-3 text-small">
+            {target.message} Nothing was saved.
+          </p>
+        </section>
       )}
 
       {!link && (
@@ -95,14 +104,18 @@ export default async function FindPage({ searchParams }: Props) {
       )}
 
       {!link && (
-        <PreviewSection
-          title="From Image Comics"
-          note="Coming next: search all of Image's series, preview a run with its covers and issues, and add the ones you own in one go (#26)."
-        >
-          <div className="rounded-control border border-dashed border-border-strong p-5 text-small text-muted">
-            {query ? `Image Comics series matching “${query}” will show here.` : "Image Comics series that match your search will show here."}
-          </div>
-        </PreviewSection>
+        <section aria-labelledby="from-image" className="mt-10">
+          <h2 id="from-image" className="font-display text-h2 font-semibold">
+            From Image Comics
+          </h2>
+          {query ? (
+            <Suspense key={query} fallback={<ImageResultsLoading />}>
+              <ImageResults query={query} catalogue={catalog} />
+            </Suspense>
+          ) : (
+            <p className="mt-3 text-muted">Search for a title to find it among Image&apos;s series, then preview and add it.</p>
+          )}
+        </section>
       )}
 
       <PreviewSection title="New releases" note="Coming soon: this week's and upcoming Image releases, with a way to add a run to your Pull List.">

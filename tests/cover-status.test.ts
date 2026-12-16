@@ -3,9 +3,11 @@ import { beforeEach, test } from "node:test";
 
 import { issueId, tempDatabase } from "./helpers";
 import { getDb } from "@/db";
+import { editions } from "@/db/schema";
 import { seedCatalogue } from "@/db/seed";
 import { isEditionOf, readCatalog, readRunEditions } from "@/lib/catalog";
 import { CopiesHaveDetailsError, readCollection, readCoverState, writeCoverStatus, writeIssueStatus } from "@/lib/collection-store";
+import { runStats } from "@/lib/run-stats";
 
 const rows = (sql: string, ...params: unknown[]) =>
   getDb()
@@ -53,6 +55,19 @@ test("owning #1 Cover A and Cover C is two copies of one issue", () => {
 
   assert.deepEqual(readCoverState(seriesId), { owned: { [cover.a]: 1, [cover.c]: 1 }, wanted: {}, unknown: {} });
   assert.equal(readCollection()[one], "owned");
+});
+
+test("owning only a 2nd printing counts the issue as owned, once", () => {
+  const reprint = getDb()
+    .insert(editions)
+    .values({ issueId: one, key: "a-2nd", name: "Cover A, 2nd printing", printing: 2, source: "catalogue" })
+    .returning({ id: editions.id })
+    .get().id;
+  writeCoverStatus(one, reprint, "owned");
+
+  assert.equal(readCollection()[one], "owned");
+  const run = readCatalog().find((series) => series.key === "dorc-2026")!;
+  assert.partialDeepStrictEqual(runStats(run, readCollection()), { released: 1, owned: 1, complete: true });
 });
 
 test("the default cover is listed first, and a cover only belongs to its own issue", () => {

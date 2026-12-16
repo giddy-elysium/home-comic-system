@@ -28,6 +28,14 @@ export function parseDate(text: string): string | null {
   return new Date(`${iso}T00:00:00Z`).getUTCDate() === Number(match[2]) ? iso : null;
 }
 
+export function decodePart(text: string) {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+}
+
 export const absoluteUrl = (href: string) => new URL(href, imageComicsOrigin).href;
 
 const squash = (text: string) => text.replace(/\s+/g, " ").trim();

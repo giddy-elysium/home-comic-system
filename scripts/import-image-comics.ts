@@ -1,4 +1,4 @@
-import { readdir, readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
 
@@ -7,7 +7,7 @@ import type { SeedRun } from "@/db/seed";
 import { politeFetcher } from "@/lib/sources/fetcher";
 import { imageComicsSource } from "@/lib/sources/image-comics";
 import { normaliseTitle } from "@/lib/sources/image-comics/runs";
-import { importRuns } from "@/lib/sources/import";
+import { importRuns, refreshSeedRun } from "@/lib/sources/import";
 import type { ImportProblem } from "@/lib/sources/types";
 
 const usage = `Reads series from imagecomics.com into the catalogue.
@@ -62,6 +62,7 @@ async function importSeries(refs: string[], dryRun: boolean) {
 
 async function syncSeed(dryRun: boolean) {
   const problems: ImportProblem[] = [];
+  const updates: { target: string; run: SeedRun }[] = [];
   for (const file of (await readdir(seedDir)).filter((name) => name.endsWith(".json"))) {
     const target = path.join(seedDir, file);
     const current = JSON.parse(await readFile(target, "utf8")) as SeedRun;
@@ -75,10 +76,19 @@ async function syncSeed(dryRun: boolean) {
       continue;
     }
 
-    // Image doesn't say when an open-ended series has finished, so a known end year is kept.
-    const updated: SeedRun = { ...fresh, key: current.key, title: current.title, endYear: fresh.endYear ?? current.endYear ?? null };
+    const updated = refreshSeedRun(current, fresh, problems);
+    if (!updated) continue;
     console.log(summary(updated));
-    if (!dryRun) await writeFile(target, `${JSON.stringify(updated, null, 2)}\n`, "utf8");
+    updates.push({ target, run: updated });
+  }
+
+  // Nothing is written until every series is read and checked, and each file is replaced whole, so stopping
+  // part-way leaves the seed files as they were.
+  if (!dryRun) {
+    for (const { target, run } of updates) {
+      await writeFile(`${target}.tmp`, `${JSON.stringify(run, null, 2)}\n`, "utf8");
+      await rename(`${target}.tmp`, target);
+    }
   }
   report(problems);
 }

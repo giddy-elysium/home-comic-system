@@ -5,8 +5,12 @@ import * as cheerio from "cheerio";
 
 import { politeFetcher } from "@/lib/sources/fetcher";
 import { imageComicsSource } from "@/lib/sources/image-comics";
+import { seriesIndexUrl } from "@/lib/sources/image-comics/series-index";
 
-/** Saves the parts of Image's pages that the reader uses, for offline tests. Run it again when Image changes its pages. */
+/**
+ * Saves the parts of Image's pages that the reader uses, for offline tests. Run it again when Image changes its pages.
+ * `series-index` saves Image's list of every series, and `release:<name>` one release, such as `release:gray-lady-1`.
+ */
 const keep = [
   ".cell:has(> a.cover-image)",
   ".pagination",
@@ -15,7 +19,8 @@ const keep = [
   ".entry-meta",
   ".entry-cover-image",
   ".variant-covers",
-  ".credits"
+  ".credits",
+  "ul.all-series"
 ];
 
 function trim(html: string) {
@@ -39,9 +44,23 @@ const live = politeFetcher({ cacheDir: path.join(process.cwd(), "data", "cache",
 (async () => {
   await mkdir(outDir, { recursive: true });
   for (const slug of process.argv.slice(2)) {
+    if (slug === "series-index") {
+      const index = { [seriesIndexUrl]: trim(await live(seriesIndexUrl)) };
+      await writeFile(
+        path.join(outDir, "series-index.json"),
+        `${JSON.stringify(index, null, 2)}
+`,
+        "utf8"
+      );
+      console.log("Saved the series index");
+      continue;
+    }
     const pages: Record<string, string> = {};
-    await imageComicsSource(async (url, options) => (pages[url] = trim(await live(url, options)))).readSeries(slug);
-    await writeFile(path.join(outDir, `${slug}.json`), `${JSON.stringify(pages, null, 2)}\n`, "utf8");
+    const source = imageComicsSource(async (url, options) => (pages[url] = trim(await live(url, options))));
+    const release = /^release:(.+)$/.exec(slug)?.[1];
+    if (release) await source.readRelease!(release);
+    else await source.readSeries(slug);
+    await writeFile(path.join(outDir, `${release ?? slug}.json`), `${JSON.stringify(pages, null, 2)}\n`, "utf8");
     console.log(`Saved ${Object.keys(pages).length} pages for ${slug}`);
   }
 })();

@@ -12,6 +12,8 @@ export type CatalogIssue = {
   releaseDate: string | null;
   imageUrl: string;
   issueUrl: string;
+  /** The catalogue's own values, when you have corrected the title or release date. */
+  catalogue?: { title: string; releaseDate: string | null };
 };
 
 export type CatalogSeries = {
@@ -21,6 +23,10 @@ export type CatalogSeries = {
   publisher: string;
   startYear: number;
   endYear: number | null;
+  /** Where the run was read from, such as its Image Comics series page. */
+  sourceUrl: string | null;
+  /** The catalogue's own title, when you have corrected it. */
+  catalogueTitle?: string;
   issues: CatalogIssue[];
 };
 
@@ -41,19 +47,24 @@ export function readCatalog(): CatalogSeries[] {
   return rows.map((row) => ({
     id: row.id,
     key: row.key,
-    title: row.title,
+    title: row.correctedTitle ?? row.title,
+    ...(row.correctedTitle !== null && { catalogueTitle: row.title }),
     publisher: row.publisher.name,
     startYear: row.startYear,
     endYear: row.endYear,
+    sourceUrl: row.sourceUrl,
     issues: row.issues.sort(compareIssues).map((issue) => ({
       id: issue.id,
       key: issue.key,
       label: issue.label,
       kind: issue.kind,
-      title: issue.title,
-      releaseDate: issue.releaseDate,
+      title: issue.correctedTitle ?? issue.title,
+      releaseDate: issue.correctedReleaseDate ?? issue.releaseDate,
       imageUrl: issue.editions[0]?.imageUrl ?? "",
-      issueUrl: issue.sourceUrl ?? ""
+      issueUrl: issue.sourceUrl ?? "",
+      ...((issue.correctedTitle !== null || issue.correctedReleaseDate !== null) && {
+        catalogue: { title: issue.title, releaseDate: issue.releaseDate }
+      })
     }))
   }));
 }
@@ -97,8 +108,6 @@ export function isEditionOf(editionId: number, issueId: number) {
   return getDb().$client.prepare("SELECT 1 FROM editions WHERE id = ? AND issue_id = ?").get(editionId, issueId) !== undefined;
 }
 
-export const mainRun = (series: CatalogSeries) => series.issues.filter((issue) => issue.kind === "main");
-
 export const yearsLabel = (series: Pick<CatalogSeries, "startYear" | "endYear">) =>
   series.endYear === null
     ? `${series.startYear}-present`
@@ -109,10 +118,7 @@ export const yearsLabel = (series: Pick<CatalogSeries, "startYear" | "endYear">)
 export const runName = (series: Pick<CatalogSeries, "title" | "startYear">) => `${series.title} (${series.startYear})`;
 
 /** "#4", "Annual #1" and "#1 Reprint", but "Vol. 1 TP" and "Masked Vigilante" have no number to mark. */
-export function issueName(issue: Pick<CatalogIssue, "kind" | "label">) {
-  if (issue.kind === "main" || /^(\d|½)/.test(issue.label)) return `#${issue.label}`;
-  return issue.label.replace(/\s(\d[\d.]*|½)$/, " #$1");
-}
+export { issueName } from "./issue-name";
 
 export const runHref = (series: Pick<CatalogSeries, "key">) => `/runs/${series.key}`;
 

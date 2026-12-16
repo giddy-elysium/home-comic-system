@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
+import { Correction } from "@/components/collection/correction";
 import { CoverTile } from "@/components/collection/cover-tile";
 import { KeptIssues, NoneShown, Shown } from "@/components/collection/kept-issues";
 import { Breadcrumbs } from "@/components/shell/breadcrumbs";
@@ -86,15 +87,27 @@ export default async function RunPage({ params, searchParams }: Props) {
               {series.publisher} · {yearsLabel(series)}
             </p>
             <h1 className="mt-2 font-display text-display font-semibold">{series.title}</h1>
+            <Correction target="run" id={series.id} title={series.title} catalogue={series.catalogueTitle ? { title: series.catalogueTitle } : undefined} />
 
             <p className="mt-5 text-body">
               <span className="font-display text-h2 font-semibold">{stats.owned}</span>
               <span className="text-muted"> of {plural(stats.released, "issue")} out</span>
+              <a
+                href="https://github.com/giddy-elysium/home-comic-system/blob/main/docs/run-completion.md"
+                className="ml-3 text-small text-muted underline underline-offset-3"
+              >
+                How this is counted
+              </a>
               {stats.complete && <span className="ml-3 rounded-full bg-owned px-2.5 py-1 text-caption font-bold text-on-owned">Complete</span>}
             </p>
             <div className="mt-2 max-w-[520px]">
               <Progress value={stats.owned} max={stats.released} label={`${series.title} progress`} />
             </div>
+            <p className="mt-1.5 text-small text-muted">
+              {series.issues.some((issue) => issue.kind === "main")
+                ? "Counts the main run's released issues, once each however many covers you own. Annuals, one-shots and collections are counted separately."
+                : "This run has no numbered issues, so it counts its released one-shots and specials, once each however many covers you own."}
+            </p>
             <ul aria-label="In this run" className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-small">
               <li>
                 <span className="font-semibold">{plural(copies, "copy", "copies")}</span>

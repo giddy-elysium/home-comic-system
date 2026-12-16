@@ -35,3 +35,10 @@ test("the wishlist with wanted issues, and search with quick results open, have 
   await expect(page.getByRole("listbox")).toBeVisible();
   expect(await problems(page)).toEqual([]);
 });
+
+test("an Image Comics preview, with issues to choose, has no accessibility problems", async ({ page }) => {
+  await page.goto("/find/image/m-a-s-k?q=mask");
+  await expect(page.getByRole("heading", { name: "2 runs on this Image page" })).toBeVisible();
+  await page.getByRole("region", { name: "M.A.S.K.", exact: true }).getByText("Let me choose").click();
+  expect(await problems(page)).toEqual([]);
+});
